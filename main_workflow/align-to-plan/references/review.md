@@ -26,8 +26,8 @@ and fail the other, and a merged list lets one axis mask the other.
      spec does not ask for; (c) requirements that look implemented but
      wrongly; (d) acceptance criteria with no test at the spec's seam. Quote
      the spec line for each finding. Under 400 words."
-   - **Standards reviewer**: also paste the "Coding guidelines" section of
-     `/xiuqi-engineering-guide`, the "Minimal design" section of `/formulating-plan`, the test failure modes
+   - **Standards reviewer**: also paste the Coding guidelines reference and the Minimal design section from
+     `/xiuqi-engineering-guide`, the test failure modes
      from [test-first](test-first.md#failure-modes), and the smell list below.
      Brief: "Report (a) every breach of a guideline, citing the guideline and
      quoting the hunk; (b) any smell, named and quoted. Guideline breaches are
