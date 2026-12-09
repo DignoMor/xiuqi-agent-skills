@@ -1,13 +1,4 @@
----
-name: formulating-plan
-description: >-
-  Formulate or sharpen an analysis plan's scopes, contracts, data flow,
-  dependencies, deliverables, boundaries, mutual understanding, and open
-  questions. Use when defining what an analysis plan means or reasoning about
-  its structure and completeness.
----
-
-# Formulating Plan
+# Plan writing
 
 An analysis plan is a self-contained execution model: it states the question,
 the evidence available, the decisions already made, the ordered work, and the
@@ -46,16 +37,6 @@ outputs, during migration.
 | Scopes, Dependency graph, Data flow, Per scope workflow | Workflow and data flow, one ordered entry per scope |
 | Input contracts, Artifacts, Deliverables (all categories) | Artifacts, one entry per item the workflow consumes or produces |
 | Local Scripts, External dependencies, Out of scope or Boundaries, Glossary, Open questions | Execution notes, under the corresponding label |
-
-## Minimal design
-
-Design the smallest workflow that satisfies the scientific and artifact
-contracts. Each proposed check must enforce a stated requirement or address a
-concrete failure that could produce an incorrect result. Reuse guarantees
-supplied by existing tools. Add provenance artifacts, checksums, manifests,
-compatibility layers, or repeated verification only when required by the
-contract or justified by a specific use case. Keep optional hardening outside
-the required workflow unless explicitly requested.
 
 ## Data flow
 
@@ -100,44 +81,7 @@ When a scope opts in:
 Scopes that do not opt in keep the default single live output; do not add run
 folders, symlinks, or run manifests to them.
 
-## Local program boundary
-
-Plan reusable scope-owned Python logic, logic executed by pipeline jobs, and
-logic producing required deliverables as a CLI under the leaf's `script/`
-directory, with its observable behavior tested under `test/`. This includes
-probes, smoke checks, validation, checksums, provenance, transformations, staging,
-and publication when they serve those roles. Shell workflows invoke documented
-file entrypoints; inline forms such as `python -c`, Python heredocs, and Python
-piped through stdin are not valid implementations of those pipeline programs.
-
-Temporary read-only inspection used only to understand existing inputs or
-diagnose a question, such as a one-time schema inspection, may run directly
-without a Local Scripts entry, specification, or acceptance tests. The exemption
-applies only while the command changes no pipeline artifacts or data, is not
-part of job execution or reusable workflow logic, and produces no required
-deliverable. If its role changes, apply the script-and-spec workflow before
-integrating it into the pipeline.
-
-Keep each local program's public interface focused. Allow small supporting
-modules when they separate computation from the command-line interface or share
-logic across identified callers. Specify and test observable behavior through
-the public interface. Shared code has one explicit owning scope; record its
-callers and any cross-scope dependency in the relevant plans. Choose an external
-tool when the capability warrants an independently maintained package; file
-count or session length alone does not determine that boundary. Introduce
-abstractions for actual reuse, following the minimal-design rule above.
-
-For every local program, record its `script/<script_name>.py` path, required
-capability, PLAN artifact contracts, runtime constraints, and intended
-`spec/<script_name>.md`. Write `None` only when the workflow needs no
-scope-owned local program logic. The PLAN establishes why the script is needed;
-the later local-script grill and spec own its interface. If the required
-capability or artifact contract is unknown, record that PLAN gap as a blocking
-`OPEN:` item.
-
-Record run-specific choices in the workflow, following the "Python and Bash
-responsibilities" section of `/xiuqi-engineering-guide`; local specifications
-own the corresponding reusable interface.
+For scope-owned code, apply the [local program boundary](local-script-boundaries.md).
 
 ## Formulation
 

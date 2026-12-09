@@ -54,15 +54,13 @@ in terms of what the user can learn or do. Review is optional.
 
 ## Vocabulary underneath
 
-- **`/formulating-plan`** owns analysis-plan boundaries, contracts, scope
+- **`/xiuqi-engineering-guide`** owns analysis-plan boundaries, contracts, scope
   decomposition, ordered workflows and scope handoffs, mutual
   understanding, deliverables, required local capabilities, spec paths, and
-  open questions.
+  open questions. It also owns CLI interface design and coding guidelines.
 - **`/scope-modeling`** owns scope roles and tree semantics, local script/spec
   ownership, runtime environments, abstract data paths, and the Git guide: one
   repository per top-level scope and the commit types with their gates.
-- **`/xiuqi-engineering-guide`** owns local script interface design at the
-  CLI seam and the coding guidelines checked at review.
 - **`/migrate-scope-git`** flattens a top-level scope that still carries nested
   per-scope repositories.
 - **`/pipeline-finish`** owns completion markers, deliverable checks, and run

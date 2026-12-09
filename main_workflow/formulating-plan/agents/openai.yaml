@@ -1,4 +1,0 @@
-interface:
-  display_name: "Formulating Plan"
-  short_description: "Shape analysis plan scopes, contracts, and deliverables"
-  default_prompt: "Use Skill '$formulating-plan' to sharpen this analysis plan."

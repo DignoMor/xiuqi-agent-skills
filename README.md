@@ -73,4 +73,4 @@ the workflows need none of the four skills installed.
 | `main_workflow/am-i-crazy/references/interview.md` | [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
 | `main_workflow/align-to-plan/references/test-first.md` | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) |
 | `main_workflow/align-to-plan/references/review.md` | [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) |
-| `main_workflow/xiuqi-engineering-guide/SKILL.md`, interface design section | [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |
+| `main_workflow/xiuqi-engineering-guide/references/interface-design.md` | [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |

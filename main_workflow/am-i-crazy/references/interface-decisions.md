@@ -23,7 +23,7 @@ it affects the required contract and cannot be established from evidence.
 This skill owns its question filter and completion rule; it does not invoke the
 exhaustive [interview](interview.md). Zero questions is a valid outcome.
 
-Apply the "Minimal design" section of `/formulating-plan` to the
+Apply the "Minimal design" section of `/xiuqi-engineering-guide` to the
 interface and acceptance criteria. Apply the blocker discipline below to
 optional hardening instead of treating it as a routine choice.
 

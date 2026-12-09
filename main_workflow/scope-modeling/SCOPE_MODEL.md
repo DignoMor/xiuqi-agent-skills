@@ -80,7 +80,7 @@ By default a scope has one live output, the resolved data path of the scope,
 and rerunning overwrites it. An **analysis run** is one dated execution of a
 scope whose results are kept for reference. Use it only when the user indicates
 that an old analysis should be kept; the owning PLAN records the opt-in under
-**Approaches** following the "Analysis runs" section of `/formulating-plan`.
+**Approaches** following the "Analysis runs" section of `/xiuqi-engineering-guide`.
 
 A run has one identifier, `<run>`, shared by its two sides:
 
@@ -149,7 +149,7 @@ satisfies, entrypoint, arguments, inputs, outputs, observable behavior,
 invariants, errors, side effects, runtime dependencies, acceptance criteria,
 and test seam. Private helpers are covered by the public interface's
 specification. The
-the "Local program boundary" section of `/formulating-plan`
+the Local program boundary reference in `/xiuqi-engineering-guide`
 owns the rules for supporting modules, shared-code ownership, and choosing an
 external tool.
 

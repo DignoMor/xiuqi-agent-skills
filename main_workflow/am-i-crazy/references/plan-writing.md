@@ -1,7 +1,7 @@
 # Plan writing
 
 Consolidate knowledge the agent already holds into a `PLAN.md` for the
-working subscope and every active subscope below it. Load `/formulating-plan`
+working subscope and every active subscope below it. Load the Plan writing reference in `/xiuqi-engineering-guide`
 for the plan definition and `/scope-modeling` for scope semantics and its Git
 guide.
 For every missing, committed `Draft`, or contradictory committed local-script
@@ -38,7 +38,7 @@ commit in step 8, and the specification stage without further approval.
    local specs, tests,
    implementations, and read-only data-path resolutions. Inventory scope-owned
    Python expressed as files, `python -c`, heredocs, or piped stdin. Apply the
-   "Local program boundary" section of `/formulating-plan`
+   Local program boundary reference in `/xiuqi-engineering-guide`
    to decide which Python is inventoried and which is exempt.
    Build one working evidence inventory mapping each scope, artifact contract,
    dependency, and local script to its inspected sources and current Git/worktree
@@ -61,7 +61,7 @@ commit in step 8, and the specification stage without further approval.
    every inventoried pipeline operation maps to a small script or external tool, and no
    relevant evidence remains unchecked.
 
-4. **Formulate.** Pass the complete scope tree through `/formulating-plan`.
+4. **Formulate.** Pass the complete scope tree through `/xiuqi-engineering-guide`.
    Apply the "Python and Bash responsibilities" section of
    `/xiuqi-engineering-guide`: record run-specific configuration
    in the workflow and describe local Python capabilities independently of the
@@ -77,14 +77,14 @@ commit in step 8, and the specification stage without further approval.
    Done when: every known fact has one owning plan location, every missing fact
    is open, and no parent and child plans contradict one another.
 
-5. **Write affected plans.** Use `PLAN_TEMPLATE.md` in `/formulating-plan`
+5. **Write affected plans.** Use `references/PLAN_TEMPLATE.md` in `/xiuqi-engineering-guide`
    to create missing plans and update affected sections of existing plans.
    Leave them uncommitted until step 8.
    Write only plans whose content changes; preserve unchanged files. Give every
    plan the frontmatter naming the top-level scope, its role, and
    `plan_contract: 3`. When a plan to be written still uses the earlier layout,
    rewrite the whole plan into the current layout following the migration
-   table in `/formulating-plan`, and report that migration explicitly. Every
+   table in `/xiuqi-engineering-guide`, and report that migration explicitly. Every
    discovered scope must still have a complete plan. Mark unknowns as `OPEN:`
    under the relevant section.
    Done when: every template section is non-empty (`OPEN:` counts), Local
@@ -110,7 +110,7 @@ commit in step 8, and the specification stage without further approval.
    unavailable, name it as missing and present the three items in chat with
    the handoffs numbered in dependency order.
 
-   Ask once and wait for approval; `/formulating-plan` does not ask on its
+   Ask once and wait for approval; `/xiuqi-engineering-guide` does not ask on its
    own. A handoff from an earlier session is a proposal; it does not stand in
    for this approval. Fold requested changes back
    through steps 4 and 5, rebuild the page, and present again until approved.

@@ -31,7 +31,7 @@ ends with one migration commit.
    state and bare origin, and each PLAN.md with its intended `scope_role`.
 
 3. **Annotate every PLAN.md.** Prepend the frontmatter from
-   `PLAN_TEMPLATE.md` in `/formulating-plan` to each PLAN.md
+   `references/PLAN_TEMPLATE.md` in `/xiuqi-engineering-guide` to each PLAN.md
    lacking it: `top_level_scope` is the pinned path; `scope_role` is `top-level`
    for the pinned scope, `leaf` for a scope holding workflow sources, and
    `intermediate` otherwise, following the rule of thumb in

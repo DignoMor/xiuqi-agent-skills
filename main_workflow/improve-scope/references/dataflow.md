@@ -1,6 +1,6 @@
 # Improve the data flow
 
-Load `/scope-modeling` and `/formulating-plan`. Read the data flow of the
+Load `/scope-modeling` and `/xiuqi-engineering-guide`. Read the data flow of the
 requested scope, then propose ways to simplify it by adjusting subscope
 workflows and data handoff contracts. This review proposes; `/am-i-crazy`
 decides and writes. Leave plans, specs, scripts, tests, workflow sources, data,
@@ -82,7 +82,7 @@ intermediate scope pass through files it does not use.
    Shape the findings into two to four **options**. Each option is one
    coherent change set that stands alone, preserves every confirmed
    deliverable and aim, and follows the "Minimal design" section of
-   `/formulating-plan`. Order them from smallest change to largest. If the
+   `/xiuqi-engineering-guide`. Order them from smallest change to largest. If the
    flow already meets the goals, say so, show the evidence, and finish without
    writing a deck.
 

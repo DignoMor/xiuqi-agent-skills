@@ -31,7 +31,7 @@ justification. Record only choices that are hard to reverse, surprising
 without context, and involve a real tradeoff; operational settings, cutoffs,
 and tool parameters belong in **Workflow and data flow**. When the user asked to
 keep an old analysis for reference, state here that the analysis keeps runs
-and why, following the Analysis runs section in `/formulating-plan`.>
+and why, following [Analysis runs](plan-writing.md#analysis-runs).>
 
 ### Aim 1: <Aim title>
 <approach paragraph>
@@ -75,7 +75,7 @@ runtime constraints, and intended `spec/<script_name>.md`. Supporting modules
 may serve that public interface without separate Local Scripts entries. For
 shared code, name its owning scope, identified callers, and cross-scope
 dependencies where applicable. Every scope-owned
-Python operation inside the local program boundary in `/formulating-plan` must
+Python operation inside the [local program boundary](local-script-boundaries.md) must
 map to one entry; that section lists what is included and what is exempt.
 The PLAN must not pre-decide CLI arguments or the test seam; the local-script
 grill and spec own that interface. Record an unknown capability or artifact
