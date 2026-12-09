@@ -7,9 +7,9 @@ Two branches are persistent. Never delete, rename, or force-push either.
 | Branch | Holds | Receives changes from |
 | --- | --- | --- |
 | `main` | Released versions only. Installs and updates through `npx skills` and the plugin installers track it. | Release pull requests from `dev` |
-| `dev` | The next release in progress | Direct commits and pull requests from topic branches |
+| `dev` | The next release in progress | Pull requests from topic branches |
 
-- Every change lands on `dev` first. Branch topic branches from `dev` and
+- Every change goes through a pull request to `dev` first. Branch topic branches from `dev` and
   open their pull requests against `dev`.
 - Commit to `main` only by merging a release pull request. A fix for a
   released version also goes through `dev` and a patch release.
@@ -30,9 +30,9 @@ behavior-changing change set.
      behavior.
 2. On `dev`, run `python3 scripts/check_skills.py` and fix every problem it
    reports (see [development.md](development.md#checks)).
-3. On `dev`, set `version` in `.claude-plugin/plugin.json` to match, so plugin
+3. On a topic branch from `dev`, set `version` in `.claude-plugin/plugin.json` to match, so plugin
    installs pick up the release. Commit that change alone as
-   `chore(release): vX.Y.Z` and push `dev`.
+   `chore(release): vX.Y.Z` and merge it through a pull request to `dev`.
 4. Open a pull request from `dev` to `main` titled `Release vX.Y.Z`.
 5. Merge it with a merge commit. Squashing or rebasing rewrites the commits
    and makes `main` and `dev` diverge.
@@ -45,5 +45,4 @@ behavior-changing change set.
    git push origin vX.Y.Z
    ```
 
-7. Bring the merge commit back so `dev` contains `main`:
-   `git switch dev && git merge --ff-only main && git push`.
+7. Open a pull request from a topic branch at the tagged release commit to `dev` and merge it with a merge commit to bring the release history back into `dev`.

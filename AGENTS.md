@@ -9,8 +9,7 @@
 Follow `docs/version-control.md`. In short:
 
 - `main` and `dev` are persistent. Never delete, rename, or force-push either.
-- Commit work to `dev` or to a topic branch that merges into `dev`. Never
-  commit directly to `main`.
+- Branch from dev and submit every change through a pull request to dev.
 - Cut a release only when asked: pull request from `dev` to `main`, then tag
   `vX.Y.Z` on `main` after the merge.
 
