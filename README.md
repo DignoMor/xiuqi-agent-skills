@@ -19,6 +19,10 @@ installs every skill twice.
 - Claude Code: `claude plugin marketplace add DignoMor/xiuqi-agent-skills`, then
   `claude plugin install xp-agent-skills@xp-agent-skills`.
 
+**Experimental skills are not ready for public use.** A full install includes
+the skills in `experimental/`. These skills are still in development or depend
+on private tools.
+
 ### 2. Set up the workspace
 
 Run `/setup-xiuqi-workspace` once in each workspace. It installs the shared
@@ -51,9 +55,7 @@ Suggestions, feedback, and bug reports go to
 [GitHub issues](https://github.com/DignoMor/xiuqi-agent-skills/issues). Name the
 skill, say what you ran, and say what you expected instead.
 
-Open an issue before a pull request so the change can be agreed on first.
-Pull requests target `dev`, not `main`; see
-[docs/version-control.md](docs/version-control.md).
+Submit each change on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
 
 ## License
 
@@ -71,4 +73,4 @@ the workflows need none of the four skills installed.
 | `main_workflow/am-i-crazy/references/interview.md` | [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
 | `main_workflow/align-to-plan/references/test-first.md` | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) |
 | `main_workflow/align-to-plan/references/review.md` | [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) |
-| `main_workflow/xiuqi-engineering-guide/SKILL.md`, interface design section | [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |
+| `main_workflow/xiuqi-engineering-guide/references/interface-design.md` | [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |

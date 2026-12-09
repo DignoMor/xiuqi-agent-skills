@@ -19,6 +19,21 @@ unavailable, name it and the affected stage.
 2. Use `/align-to-plan <scope>` to implement ready specifications, integrate the scope, submit jobs, and check them after ten minutes. Route contract changes back to `/am-i-crazy`.
 3. Once results exist, the user invokes `/present-results <results-folder>` to build the results deck for review. No workflow starts it; name it as the next step.
 
+## Human review points
+
+When the user asks what comes next, use the conversation and available artifacts
+to say where they are in the workflow. At these handoffs, offer both options
+in terms of what the user can learn or do. Review is optional.
+
+- **After planning.** When the PLAN and committed specifications are ready,
+  suggest `/align-to-plan <scope>` to implement and run the work. Also offer
+  `/audit-scope` to read the aims and check what each scope hands to the next
+  while there is still time to revisit the plan before running it.
+- **After alignment.** Offer `/audit-scope` to see how the run stands against
+  the plan, and `/present-results <results-folder>` to inspect the findings
+  together. If results are still pending, say what the audit can show now and
+  suggest the results deck once the outputs are ready. Let the user choose.
+
 ## Entry points
 
 - Existing plans and proposed changes to them → a fresh `/am-i-crazy`
@@ -28,7 +43,7 @@ unavailable, name it and the affected stage.
   for the chosen option.
 - Outdated data and stale outputs in a scope → `/improve-scope` cleanup review.
 - Settled analysis without trustworthy plans → `/am-i-crazy`.
-- Scope with committed `Ready` or `Implemented` specifications → `/align-to-plan`.
+- Scope with committed `Ready` or `Implemented` specifications → `/align-to-plan <scope>`.
 - Implementation or repair of one committed specification → `/align-to-plan <spec-path>`.
 - Review existing PLAN aims, scope handoffs, and job status together → `/audit-scope`.
 - Read-only run or deliverable status, including detached runs → `/summarize-job`.
@@ -39,15 +54,13 @@ unavailable, name it and the affected stage.
 
 ## Vocabulary underneath
 
-- **`/formulating-plan`** owns analysis-plan boundaries, contracts, scope
+- **`/xiuqi-engineering-guide`** owns analysis-plan boundaries, contracts, scope
   decomposition, ordered workflows and scope handoffs, mutual
   understanding, deliverables, required local capabilities, spec paths, and
-  open questions.
+  open questions. It also owns CLI interface design and coding guidelines.
 - **`/scope-modeling`** owns scope roles and tree semantics, local script/spec
   ownership, runtime environments, abstract data paths, and the Git guide: one
   repository per top-level scope and the commit types with their gates.
-- **`/xiuqi-engineering-guide`** owns local script interface design at the
-  CLI seam and the coding guidelines checked at review.
 - **`/migrate-scope-git`** flattens a top-level scope that still carries nested
   per-scope repositories.
 - **`/pipeline-finish`** owns completion markers, deliverable checks, and run

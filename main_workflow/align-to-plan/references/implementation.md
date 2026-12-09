@@ -10,7 +10,7 @@ completion contract.
 Load `/scope-modeling` for PLAN/spec ownership and the runtime contract, and
 `/xiuqi-engineering-guide` for interface design and the coding guidelines.
 
-Apply the "Minimal design" section of `/formulating-plan` during
+Apply the "Minimal design" section of `/xiuqi-engineering-guide` during
 implementation and review.
 Resolve decisions about new durable artifacts or stronger guarantees through
 `references/specification.md` in `/am-i-crazy`, or through its
@@ -32,7 +32,7 @@ Resolve decisions about new durable artifacts or stronger guarantees through
    specified behavior in red-green slices at the seam the committed spec's
    acceptance criteria name. Apply the coding guidelines in
    `/xiuqi-engineering-guide` through the committed interface. Allow small supporting modules under
-   `/formulating-plan`'s local program boundary, respecting planned ownership and
+   `/xiuqi-engineering-guide`'s local program boundary, respecting planned ownership and
    dependencies and testing observable behavior through the public interface.
    If the committed specification requires a conflicting interface, route the
    revision through `references/specification.md` in `/am-i-crazy` first.

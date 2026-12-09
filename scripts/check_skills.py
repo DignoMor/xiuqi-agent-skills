@@ -310,7 +310,14 @@ def main():
     args = parser.parse_args()
     skills = find_skills()
     check_manifest(skills)
-    names = {check_skill(skill_dir, skill_md) for skill_dir, skill_md in sorted(skills.items())}
+    dirs_by_name = {}
+    for skill_dir, skill_md in sorted(skills.items()):
+        name = check_skill(skill_dir, skill_md)
+        dirs_by_name.setdefault(name, []).append(skill_dir)
+    for name, dirs in dirs_by_name.items():
+        if len(dirs) > 1:
+            report(", ".join(dirs), f"duplicate installed skill name `{name}`")
+    names = set(dirs_by_name)
 
     for md_rel in tracked_markdown():
         skill_dir = "/".join(Path(md_rel).parts[:2])

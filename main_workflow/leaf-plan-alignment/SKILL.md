@@ -29,7 +29,7 @@ scope. Settle implementation details from the PLAN and spec contracts without
 asking for per-edit confirmation. Refer operations needing additional authority
 to the coordinator.
 
-Apply the "Minimal design" section of `/formulating-plan` during
+Apply the "Minimal design" section of `/xiuqi-engineering-guide` during
 alignment and repairs.
 New durable artifacts or stronger guarantees require a contract decision;
 return those proposals to the coordinator instead of treating them as routine

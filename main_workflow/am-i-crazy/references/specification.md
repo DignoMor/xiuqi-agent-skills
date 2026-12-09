@@ -15,7 +15,7 @@ After establishing the owning scope under step 1, proceed automatically through 
 minor PLAN corrections defined in step 3, commits, and handoff cleanup.
 No additional confirmation is needed for these steps.
 
-Apply the "Minimal design" section of `/formulating-plan` when
+Apply the "Minimal design" section of `/xiuqi-engineering-guide` when
 synthesizing requirements and acceptance criteria; preserve explicitly settled
 requirements.
 
@@ -42,7 +42,7 @@ requirements.
    evidence, and unrelated worktree changes are identified and preserved.
 
 2. **Check the local boundary.** Apply the
-   "Local program boundary" section of `/formulating-plan`
+   Local program boundary reference in `/xiuqi-engineering-guide`
    to the public interface, supporting modules, and shared code. Keep acceptance criteria at the public interface; private
    helper files do not each require a separate specification. Confirm shared-code
    ownership and cross-scope dependencies against the PLAN. If the boundary

@@ -24,9 +24,8 @@ Planning continues in one conversation through interface decisions and specifica
 
 | Skill | Owns |
 | --- | --- |
-| `/formulating-plan` | Plan structure: a human-facing Proposal of rationale, aims, and approaches, followed by an agent-facing Execution model (`plan_contract: 3` in the frontmatter) |
 | `/scope-modeling` | Scope and artifact ownership, and the Git guide (one repository per top-level scope, declared in PLAN frontmatter) |
-| `/xiuqi-engineering-guide` | Local script interface design and coding guidelines |
+| `/xiuqi-engineering-guide` | Analysis plan structure (contract 3), local script boundaries, CLI design, and coding guidelines |
 | `/pipeline-finish` (model-invoked) | The Bash completion marker and its interpretation. A marker-absent run may be green with a warning when deliverable and file-time sanity checks pass. |
 
 ## Tool skills

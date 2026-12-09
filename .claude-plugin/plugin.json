@@ -1,6 +1,6 @@
 {
   "name": "xp-agent-skills",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Skills for planning, implementing, integrating, and auditing YuLab pipelines, plus guidance for the XP analysis tools.",
   "author": {
     "name": "Xiuqi Pan"
@@ -25,7 +25,6 @@
     "./main_workflow/ask-xiuqi",
     "./main_workflow/audit-scope",
     "./main_workflow/improve-scope",
-    "./main_workflow/formulating-plan",
     "./main_workflow/leaf-plan-alignment",
     "./main_workflow/migrate-scope-git",
     "./main_workflow/morning-brief",

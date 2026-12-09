@@ -61,7 +61,7 @@ runs; the user need not confirm that jobs finished.
 
 ## Tree
 <root>/
-├── <step-or-job>/          [sidecar: .artifacts/ …]   # optional note
+├── <step-or-job>/          [sidecar: .scratch/ …]   # optional note
 │   └── <leaf>/
 │       ├── <generated job>  ✅
 │       └── <generated job>  <inconsistency one-liner>

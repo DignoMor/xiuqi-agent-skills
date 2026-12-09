@@ -5,8 +5,12 @@ description: Create or revise a presentation of analysis results in a selected r
 
 # Present results
 
-Work in the user-selected results folder. It has a fixed layout so every deck
-is reproducible and every run leaves the same files behind.
+For a scoped analysis, resolve the owning top-level scope from the nearest
+PLAN's `top_level_scope` or the scope repository root. Use a deck folder
+under its shared, gitignored `.artifacts/` directory as the results folder.
+Use the selected deck name, defaulting to `presentation/`. Resolve analysis
+inputs from their original locations. For work outside a scope, use the
+user-selected results folder.
 
 ## Folder layout
 
@@ -31,7 +35,7 @@ is reproducible and every run leaves the same files behind.
 Rules:
 
 - Nothing else at the top level. No deck-builder scripts, notes files, baselines,
-  or deck backups. Keep prior versions in version control.
+  or deck backups.
 - `slide.md` is the only outline name. Rename a legacy `slides.md` before
   continuing and note the rename in `README.md`. Never keep two outlines.
 - Figures live in `figures/`. `plot.md` names each output by bare filename;
