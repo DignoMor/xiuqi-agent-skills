@@ -51,9 +51,7 @@ Suggestions, feedback, and bug reports go to
 [GitHub issues](https://github.com/DignoMor/xiuqi-agent-skills/issues). Name the
 skill, say what you ran, and say what you expected instead.
 
-Open an issue before a pull request so the change can be agreed on first.
-Pull requests target `dev`, not `main`; see
-[docs/version-control.md](docs/version-control.md).
+Submit each change on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
 
 ## License
 
