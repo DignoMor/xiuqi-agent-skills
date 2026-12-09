@@ -28,6 +28,15 @@ Codex and must not contradict it.
 
 ## Checks
 
+Pull requests targeting `dev` run the following checks on Linux. Run the
+same commands from the repository root to reproduce them locally.
+
+```bash
+python3 scripts/check_skills.py
+python3 -m unittest discover -s main_workflow/present-results/scripts -v
+python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
+```
+
 Run `python3 scripts/check_skills.py` before every commit that touches a skill
 and before cutting a release. It verifies the invariants on this page: the
 `plugin.json` skill list, `SKILL.md` frontmatter, the `agents/openai.yaml`
