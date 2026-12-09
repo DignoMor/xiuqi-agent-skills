@@ -197,7 +197,7 @@ These are not active jobs. Exclude them from the recursive job tree:
 | Name | Role |
 |------|------|
 | `.archive` | Old job copies, including the code side of analysis runs (`.archive/<run>/`) |
-| `.artifacts` | Notebooks and other artifacts for human audits|
+| `.artifacts` | One gitignored directory at the top-level scope, shared by all subscopes. Store audit HTML, audit notebooks, and presentation folders here. |
 | `.scratch` | Ignored, reconstructable tickets, prototypes, and temporary state |
 
 Note a sidecar once under its parent if it helps orientation; do not recurse

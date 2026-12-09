@@ -94,7 +94,8 @@ commit in step 8, and the specification stage without further approval.
 6. **Get approval on the review page.** This is the one human approval gate
    and the last human revision point. Run `/audit-scope` on the working scope
    as a plan-only request and save the page to
-   `<working scope>/.artifacts/scope-audit.html`. The page carries, for every
+   `<top-level scope>/.artifacts/<working scope name>_audit_<YYYYMMDD>.html`.
+   Keep this path for the final audit. The page carries, for every
    plan under the working scope:
 
    - its numbered, testable Aims;
