@@ -1,0 +1,6 @@
+interface:
+  display_name: "XP Genomic Tools"
+  short_description: "Use RGTools and genomic, sequence, and motif CLIs"
+  default_prompt: "Use $xp-genomic-tools to perform this genomic analysis, including motif generation or TSS-relative mutagenesis when applicable."
+policy:
+  allow_implicit_invocation: false

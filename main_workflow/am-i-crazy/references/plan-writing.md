@@ -1,0 +1,214 @@
+# Plan writing
+
+Consolidate knowledge the agent already holds into a `PLAN.md` for the
+working subscope and every active subscope below it. Load `/formulating-plan`
+for the plan definition and `/scope-modeling` for scope semantics and its Git
+guide.
+For every missing, committed `Draft`, or contradictory committed local-script
+spec, also create the disposable scope-local handoff for interrupted or
+separate-session specification work. Continue specification gap checks in this
+conversation by default. Preserve uncommitted spec work as described in step 7.
+The planning stage (steps 1 to 8) writes no specs, implementations, tests,
+workflow sources, or data. The specification stage (step 9) runs
+[interface decisions](interface-decisions.md) and [specification](specification.md) as part of this skill.
+
+After establishing the scope under step 1, the Aims, data-flow, and Glossary
+approval in step 6 is the one human approval gate. The user approves against
+the review page built from the written, uncommitted PLANs. After it, proceed
+automatically through reconstructable `.scratch/handoffs/` changes, the PLAN
+commit in step 8, and the specification stage without further approval.
+
+## Steps
+
+1. **Discover.** Pin the working subscope under
+   the "Pin the scope" section of `/scope-modeling`. Read
+   `top_level_scope` from its PLAN.md frontmatter and state both the working
+   subscope and the top-level scope; a missing frontmatter or nested `.git`
+   routes to `/migrate-scope-git` before planning. Then recursively build the
+   active scope tree below the working subscope from the conversation, existing
+   plans, and scope-bearing workspace directories. Exclude `.archive`,
+   `.artifacts`, and `.scratch` sidecars. Treat a path as a subscope only when
+   evidence identifies it as a logical pipeline scope.
+   Done when: the top-level scope is named, every active scope at or below the
+   working subscope appears exactly once, and every exclusion agrees with
+   `/scope-modeling`.
+
+2. **Gather.** For every scope, assemble the conversation, its existing
+   `PLAN.md`, every other PLAN.md under the top-level scope, pipeline sources,
+   local specs, tests,
+   implementations, and read-only data-path resolutions. Inventory scope-owned
+   Python expressed as files, `python -c`, heredocs, or piped stdin. Apply the
+   "Local program boundary" section of `/formulating-plan`
+   to decide which Python is inventoried and which is exempt.
+   Build one working evidence inventory mapping each scope, artifact contract,
+   dependency, and local script to its inspected sources and current Git/worktree
+   state. Reuse it through formulation, handoff reconciliation, and verification;
+   refresh entries when their sources change or evidence is incomplete. Keep
+   this inventory in task context; it requires no new durable artifact.
+   Done when: every fact considered for the plan traces to the conversation or
+   inspected evidence and every Python operation within that boundary is inventoried.
+
+3. **Resolve PLAN gaps.** Locate every gap in its owning scope and template
+   section. Fill evidence-backed omissions and preserve unsupported choices as
+   one precise `OPEN:` item. Map each inventoried pipeline Python operation to one small
+   `script/<script_name>.py` entry with its required capability, artifact
+   contracts, runtime constraints, and intended `spec/<script_name>.md`. Apply the
+   same boundary to supporting modules and shared code, and record shared-code
+   ownership and dependencies. When the boundary calls for an external tool,
+   record external tool selection and its runtime and artifact contract as a
+   PLAN question.
+   Done when: every gap is evidence-backed or represented once as `OPEN:`,
+   every inventoried pipeline operation maps to a small script or external tool, and no
+   relevant evidence remains unchecked.
+
+4. **Formulate.** Pass the complete scope tree through `/formulating-plan`.
+   Apply the "Python and Bash responsibilities" section of
+   `/xiuqi-engineering-guide`: record run-specific configuration
+   in the workflow and describe local Python capabilities independently of the
+   scope directory layout. Leave exact interface arguments to local specifications.
+   Formulate each scope from its own point of view and keep shared artifact
+   contracts, dependency edges, and open questions consistent with every plan
+   under the top-level scope, including siblings outside the working subscope. For revisions, use the evidence inventory to identify affected plans,
+   follow changed contracts to their producers and consumers, and include any
+   parent summaries or dependency edges that must change. Edit plans outside
+   the working subscope only to keep a shared contract consistent, and report
+   those edits explicitly. Preserve settled content elsewhere. Continue checking consistency across the complete tree,
+   expanding the affected set when those checks reveal another required change.
+   Done when: every known fact has one owning plan location, every missing fact
+   is open, and no parent and child plans contradict one another.
+
+5. **Write affected plans.** Use `PLAN_TEMPLATE.md` in `/formulating-plan`
+   to create missing plans and update affected sections of existing plans.
+   Leave them uncommitted until step 8.
+   Write only plans whose content changes; preserve unchanged files. Give every
+   plan the frontmatter naming the top-level scope, its role, and
+   `plan_contract: 3`. When a plan to be written still uses the earlier layout,
+   rewrite the whole plan into the current layout following the migration
+   table in `/formulating-plan`, and report that migration explicitly. Every
+   discovered scope must still have a complete plan. Mark unknowns as `OPEN:`
+   under the relevant section.
+   Done when: every template section is non-empty (`OPEN:` counts), Local
+   Scripts is `None` or contains every required capability entry, and every
+   discovered scope has one self-contained `PLAN.md`.
+
+6. **Get approval on the review page.** This is the one human approval gate
+   and the last human revision point. Run `/audit-scope` on the working scope
+   as a plan-only request and save the page to
+   `<working scope>/.artifacts/scope-audit.html`. The page carries, for every
+   plan under the working scope:
+
+   - its numbered, testable Aims;
+   - each scope's inputs, outputs, and numbered handoffs from Workflow and
+     data flow; and
+   - its Glossary, either its numbered term list or an explicit `None`.
+
+   In chat, give the page's absolute path, name the plans that changed and
+   the handoff numbers they touch, and present the same three items directly
+   for any changed plan outside the working scope. Refer to handoffs by their
+   page numbers from here on, as the user will. If `/audit-scope` is
+   unavailable, name it as missing and present the three items in chat with
+   the handoffs numbered in dependency order.
+
+   Ask once and wait for approval; `/formulating-plan` does not ask on its
+   own. A handoff from an earlier session is a proposal; it does not stand in
+   for this approval. Fold requested changes back
+   through steps 4 and 5, rebuild the page, and present again until approved.
+   That approval confirms mutual understanding of the Aims, the data flow,
+   and the Glossary. If the user stops without approving, leave the PLAN
+   edits uncommitted and report their paths.
+   Done when: the user has approved the Aims, scope handoffs, and
+   Glossaries on the page.
+
+7. **Reconcile local handoffs.** For each Local Scripts entry, derive the script
+   stem and inspect its intended spec plus the top-level repository's state.
+   Handle uncommitted spec changes first; for committed specs, check agreement
+   with the PLAN before routing by status. Reuse unchanged evidence from the
+   inventory. Create missing handoffs, refresh those whose launch context has
+   changed, and remove stale handoffs under the rules below; preserve handoffs
+   already current. An unchanged plan does not exempt a missing or stale
+   handoff from reconciliation.
+
+   - Missing spec or committed `Draft` consistent with the PLAN — write or refresh
+     `.scratch/handoffs/<script_name>.md`. Include the owning scope and PLAN,
+     the exact Local Scripts entry, evidence already inspected, unresolved
+     interface decisions, and this resume instruction: read the handoff and
+     sources, run
+     [interface decisions](interface-decisions.md) for consequential gaps, then continue to [specification](specification.md).
+     The handoff supports interruption; it does not require a session break.
+   - Committed, clean `Ready` spec consistent with the PLAN — remove a stale
+     grill handoff and route implementation through `/align-to-plan <scope>`
+     according to the final branch readiness check.
+   - Committed, clean `Implemented` spec consistent with the PLAN — remove a
+     stale grill handoff; no development session is needed.
+   - Contradictory committed spec — create or refresh
+     `.scratch/handoffs/<script_name>.md` in the owning scope. Reference both
+     durable PLAN and spec paths and the relevant Local Scripts entry, explain
+     the contradiction, preserve known settled decisions with their sources,
+     and identify unresolved interface questions. Continue with
+     [interface decisions](interface-decisions.md) to resolve the contradiction, then
+     [specification](specification.md). For a resumed session, instruct it to read the handoff
+     and both durable sources first.
+   - Uncommitted spec — preserve the spec and any existing handoff unchanged.
+     Report reconciliation of that worktree change as the next action before a
+     specification gap check can begin.
+
+   Handoffs summarize launch context but never become the sole source of a
+   requirement or decision.
+   Done when: every required local script has exactly one next action, every
+   missing-spec, committed `Draft`, or contradictory committed-spec grill route
+   has a current handoff, and no committed, clean `Ready` or `Implemented` spec
+   consistent with the PLAN retains a stale handoff. Uncommitted specs and
+   their existing handoffs remain unchanged.
+
+8. **Check and commit.** Re-read every written plan and refresh its
+   inventory entries. Verify contracts and dependencies across the complete
+   scope tree using that inventory; reread other sources only when changed,
+   incomplete, or needed to resolve a contradiction. Confirm that each written
+   plan's Aims, scope handoffs, and Glossary still match what the user approved
+   in step 6; a plan edited since then returns to step 6 for a new approval
+   instead of being committed.
+   Then make one PLAN commit in the top-level repository following the Git
+   guide in `/scope-modeling`, with a subject such as
+   `feat(spec): update analysis plan`, and push to origin. Report the PLAN
+   diff summary with the commit; do not wait for approval of it. Keep
+   `.scratch/handoffs/` ignored and out of commits. Preserve unrelated staged
+   and unstaged changes; include only this run's plans.
+   Done when: the changed plans match the approved Aims, data flow, and Glossaries
+   and are committed, pushed, and clean.
+
+9. **Report and run the specification stage.** Report PLAN paths and commits,
+   blocking `OPEN:` items, and each script's next action. After the planning
+   commit, continue directly through [interface decisions](interface-decisions.md) and [specification](specification.md)
+   for eligible scripts in this conversation, reusing the evidence inventory.
+   Each specification lands as its own commit without an approval gate. Process producer
+   contracts before dependent consumers and reuse decisions shared by scripts.
+   Unresolved PLAN requirements block only the scripts that depend on them;
+   preserve the uncommitted-spec boundary from step 7. A clean `Ready` spec
+   goes to `/align-to-plan <scope>` for delegated implementation when its branch is ready; an `Implemented` spec needs only alignment readiness verification.
+   If the user requested plans only, or work is interrupted or intentionally
+   split into sessions, return the exact resume actions and scratch handoff paths.
+   Done when: plans are committed and consistent, and eligible specification
+   work has continued or has an explicit reason and actionable resume path.
+
+10. **Check readiness for alignment.** After the final specification commit,
+    or after inventorying existing contracts when no edits are needed, compare
+    the requested tree with the "Check PLANs and inventory local scripts" step
+    of `/align-to-plan`.
+    Reuse the inventory and verify the final repository state, including staged
+    and unstaged changes to affected paths.
+
+    For each active leaf, verify that its PLAN and the upstream contracts it
+    relies on are clean and committed. Trace each required local script to its
+    owner and a clean, consistent, committed `Ready` or `Implemented` spec.
+    Check producer and consumer agreement, ownership, dependency edges, and
+    consequential open requirements. Uncommitted edits to affected implementations
+    or tests block their worker. A `Ready` spec may still need all its code and tests.
+
+    Resolve planning gaps within the existing planning and approval rules, then
+    recheck affected branches. Report ready leaves and blocked leaves, including
+    downstream consumers. For each blocker give the path, reason, and next
+    action. If the graph cannot establish independence, hold the requested
+    scope. When any branch is ready, give the actual `/align-to-plan <scope>`
+    invocation and identify which branches it can start. Alignment verifies
+    runtime prerequisites and acceptance evidence on entry. End with the
+    handoff; the user invokes alignment separately.

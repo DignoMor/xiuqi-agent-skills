@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ask Xiuqi"
+  short_description: "Choose the YuLab pipeline workflow that fits"
+  default_prompt: "Use Skill '$ask-xiuqi' to choose the pipeline workflow for this situation."
+policy:
+  allow_implicit_invocation: false

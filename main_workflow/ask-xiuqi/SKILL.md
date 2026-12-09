@@ -1,0 +1,66 @@
+---
+name: ask-xiuqi
+description: Ask which YuLab pipeline skill or workflow fits your situation.
+disable-model-invocation: true
+---
+
+# Ask Xiuqi
+
+Route by where the work is in the analysis lifecycle. A **flow** crosses
+multiple skills; an **entry point** joins at the latest stage whose inputs are
+already trustworthy.
+
+Use the selected workflow's dependency instructions. If a required skill is
+unavailable, name it and the affected stage.
+
+## Main flow: question → plan → local scripts → aligned results
+
+1. Use `/am-i-crazy` to stress-test an analysis, agree on Aims, data flow, and Glossaries, write the PLAN tree, and commit local specifications. Resume settled work from the conversation or scope handoff.
+2. Use `/align-to-plan <scope>` to implement ready specifications, integrate the scope, submit jobs, and check them after ten minutes. Route contract changes back to `/am-i-crazy`.
+3. Once results exist, the user invokes `/present-results <results-folder>` to build the results deck for review. No workflow starts it; name it as the next step.
+
+## Entry points
+
+- Existing plans and proposed changes to them → a fresh `/am-i-crazy`
+  session on the scope.
+- Existing plans whose data flow has too many dependency edges or crowded
+  scopes → `/improve-scope` data flow review, then its `/am-i-crazy` handoff
+  for the chosen option.
+- Outdated data and stale outputs in a scope → `/improve-scope` cleanup review.
+- Settled analysis without trustworthy plans → `/am-i-crazy`.
+- Scope with committed `Ready` or `Implemented` specifications → `/align-to-plan`.
+- Implementation or repair of one committed specification → `/align-to-plan <spec-path>`.
+- Review existing PLAN aims, scope handoffs, and job status together → `/audit-scope`.
+- Read-only run or deliverable status, including detached runs → `/summarize-job`.
+- Results ready for human review or sharing → `/present-results` on the
+  results folder.
+- Jobs that ended yesterday and today across scopes → `/morning-brief`, which
+  discovers scopes and delegates one `/summarize-job` audit per scope.
+
+## Vocabulary underneath
+
+- **`/formulating-plan`** owns analysis-plan boundaries, contracts, scope
+  decomposition, ordered workflows and scope handoffs, mutual
+  understanding, deliverables, required local capabilities, spec paths, and
+  open questions.
+- **`/scope-modeling`** owns scope roles and tree semantics, local script/spec
+  ownership, runtime environments, abstract data paths, and the Git guide: one
+  repository per top-level scope and the commit types with their gates.
+- **`/xiuqi-engineering-guide`** owns local script interface design at the
+  CLI seam and the coding guidelines checked at review.
+- **`/migrate-scope-git`** flattens a top-level scope that still carries nested
+  per-scope repositories.
+- **`/pipeline-finish`** owns completion markers, deliverable checks, and run
+  verdicts, including green with warning when file-time fallback checks pass.
+
+## Authorization
+
+Follow the selected skill's authorization rules and applicable workspace
+instructions. Reuse existing approval for the same scope and actions; the router
+adds no confirmation gates. Invoking `/align-to-plan` authorizes its required
+data setup changes and job submission without a further gate; outside that
+workflow, both need explicit approval.
+
+Keep data paths abstract, resolve them at runtime per the workspace data rule,
+and edit job-generation source
+artifacts rather than generated jobs.

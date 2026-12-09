@@ -1,0 +1,74 @@
+# XP Agent Skills
+
+Skills for planning, implementing, integrating, and auditing YuLab pipelines,
+plus guidance for the XP analysis tools.
+
+## Getting started
+
+### 1. Install the skills
+
+Use one method per agent; installing through both the plugin and `npx skills`
+installs every skill twice.
+
+- Any agent: `npx skills@latest add DignoMor/xiuqi-agent-skills`. Add
+  `--skill <name>` to install a subset. This installs only the named skills.
+  If a workflow reports a missing skill, install it explicitly and resume at
+  the affected stage.
+- Codex: `codex plugin marketplace add DignoMor/xiuqi-agent-skills`, then
+  `codex plugin add xp-agent-skills@xp-agent-skills`.
+- Claude Code: `claude plugin marketplace add DignoMor/xiuqi-agent-skills`, then
+  `claude plugin install xp-agent-skills@xp-agent-skills`.
+
+### 2. Set up the workspace
+
+Run `/setup-xiuqi-workspace` once in each workspace. It installs the shared
+rule documents (environment, data, jobs, temporary files) that the other
+skills read and points the workspace `AGENTS.md` at them.
+
+### 3. Ask Xiuqi
+
+Run `/ask-xiuqi` and describe your situation. It names the workflow to use
+and where to join it. The main flow is:
+
+1. `/am-i-crazy` stress-tests the analysis, writes the PLANs, and commits
+   local specifications.
+2. `/align-to-plan <scope>` implements the specifications, integrates the
+   scope, and submits the jobs.
+3. `/present-results <results-folder>` builds a slide deck from the finished
+   results.
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [docs/workflows.md](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
+| [docs/development.md](docs/development.md) | Repository layout, skill metadata, and checks |
+| [docs/version-control.md](docs/version-control.md) | Branches and the release cut |
+
+## Contributing
+
+Suggestions, feedback, and bug reports go to
+[GitHub issues](https://github.com/DignoMor/xiuqi-agent-skills/issues). Name the
+skill, say what you ran, and say what you expected instead.
+
+Open an issue before a pull request so the change can be agreed on first.
+Pull requests target `dev`, not `main`; see
+[docs/version-control.md](docs/version-control.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+Four references are adapted from skills in
+[mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT
+License (Copyright (c) 2026 Matt Pocock), and rewritten for these workflows, so
+the workflows need none of the four skills installed.
+
+| Reference | Adapted from |
+| --- | --- |
+| `main_workflow/am-i-crazy/references/interview.md` | [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) |
+| `main_workflow/align-to-plan/references/test-first.md` | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) |
+| `main_workflow/align-to-plan/references/review.md` | [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) |
+| `main_workflow/xiuqi-engineering-guide/SKILL.md`, interface design section | [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |

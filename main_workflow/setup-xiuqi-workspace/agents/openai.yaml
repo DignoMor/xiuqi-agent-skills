@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Xiuqi Workspace"
+  short_description: "Install .xp-agent-skills/doc rules into a workspace and point AGENTS.md at them"
+  default_prompt: "Use Skill '$setup-xiuqi-workspace' to install or refresh the .xp-agent-skills/doc rules in this workspace."
+policy:
+  allow_implicit_invocation: false

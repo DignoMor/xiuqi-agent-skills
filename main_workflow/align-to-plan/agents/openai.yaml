@@ -1,0 +1,6 @@
+interface:
+  display_name: "Align to Plan"
+  short_description: "Implement, align, and submit a scope's jobs"
+  default_prompt: "Use Skill '$align-to-plan' to align this scope to its plan and submit its jobs."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="present-results-template-version" content="8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation title</title>
+<style id="deck-style">
+
+/* DESIGN: edit these tokens when a theme change is requested.
+   Cornell web palette: https://brand.cornell.edu/design-center/colors/
+   Primary colors dominate: accent for section backgrounds and the shared top
+   border, paper for content backgrounds, ink for text 
+   Surface supports supplementary areas; link is used sparingly for hyperlinks.
+   Cornell's approximate primary/secondary/accent proportions are guidance,
+   not quotas. Keep text contrast >= 4.5:1, or >= 3:1 for large text.
+   Preserve scientific figure color encodings and supplement them with labels
+   or symbols. Use system fonts and keep rendering dependencies embedded. */
+:root {
+  --paper: #ffffff;
+  --ink: #1f2328;
+  --muted: #4a5159;
+  --accent: #b31b1b;
+  --accent-deep: #7a1010;
+  --surface: #f5f4f2;
+  --line: #e4e1dc;
+  --link: #006699;
+  --radius: 14px;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+/* Fixed 16:9 canvas, uniformly scaled to fit the stage by the script. */
+.frame { width: 1600px; height: 900px; flex: none; }
+main { width: 1600px; height: 900px; transform-origin: top left; }
+.slide {
+  position: relative; width: 1600px; height: 900px; padding: 84px 120px 76px;
+  background: var(--paper); overflow: hidden;
+}
+/* Slim accent bar replaces the heavy top border. */
+.slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: var(--accent); }
+.slide[hidden] { display: none; }
+.title, .section { display: flex; flex-direction: column; justify-content: center; }
+.title { background: linear-gradient(135deg, var(--paper) 55%, var(--surface)); }
+.title::after { content: ""; position: absolute; left: 120px; bottom: 76px; width: 96px; height: 6px;
+  border-radius: 3px; background: var(--accent); }
+.section { background: linear-gradient(135deg, var(--accent) 30%, var(--accent-deep)); color: var(--paper); }
+.section::before { display: none; }
+.eyebrow { color: var(--accent); font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin: 0; }
+.section .eyebrow, .section .subtitle, .section a { color: var(--paper); }
+h1 { font-size: 92px; font-weight: 750; line-height: 1.16; letter-spacing: -.025em; margin: 24px 0; max-width: 1300px; }
+h2 { font-size: 54px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 40px; }
+p, li { font-size: 32px; line-height: 1.5; }
+ul, ol { padding-left: 1.4em; }
+li + li { margin-top: 18px; }
+li::marker { color: var(--accent); }
+.subtitle { color: var(--muted); max-width: 1180px; font-size: 36px; font-weight: 400; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+figure { margin: 0; }
+img, svg { max-width: 100%; max-height: 540px; object-fit: contain; }
+figcaption { font-size: 20px; line-height: 1.4; color: var(--muted); }
+/* CONTENT LAYOUT: two direct children, in order: h2, .slide-body. Rows reserve
+   natural heading height before sizing the body. Avoid positioned footers or
+   fixed image heights that consume space needed by wrapped titles and captions.
+   Viewport scaling preserves collisions; it cannot fix content overflow. */
+.content { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 28px; }
+.content > h2 { margin: 0; }
+.slide-body { min-width: 0; min-height: 0; }
+.slide-body > :first-child { margin-top: 0; }
+.slide-body > :last-child { margin-bottom: 0; }
+.slide-body.columns > * { min-width: 0; min-height: 0; margin-top: 0; }
+figure.slide-body, .slide-body figure {
+  height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px;
+}
+.slide-body img, .slide-body svg {
+  display: block; width: 100%; height: 100%; min-height: 0; max-height: 100%; object-fit: contain;
+}
+.slide-body img { border-radius: 10px; }
+a { color: var(--link); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 28px;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+.slide-body.columns > table { align-self: start; }
+th { background: var(--surface); font-weight: 650; font-size: .9em; letter-spacing: .02em; }
+</style>
+<style id="editor-style">
+/* EDITOR CHROME: the window around the slides. It never appears on a slide and
+   is independent of the deck tokens above. Edit only when changing the editor. */
+:root {
+  --e-bg: #faf9f5; --e-panel: #f3f1ea; --e-card: #ffffff; --e-line: #e6e3d9; --e-ink: #1f1e1d; --e-muted: #6b6a68;
+  --e-accent: #c6613f; --e-accent-soft: #f6e4dc; --e-stage: #ebe8de;
+  --e-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --e-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+html, body { height: 100%; }
+body { margin: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: var(--e-bg);
+  color: var(--e-ink); font: 14px/1.4 var(--e-font); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+button { font: inherit; font-size: 14px; color: var(--e-ink); display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  background: var(--e-card); border: 1px solid var(--e-line); border-radius: 8px; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: var(--e-panel); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .thumb:focus-visible { outline: 2px solid var(--e-accent); outline-offset: 1px; }
+button.primary { background: var(--e-accent); border-color: var(--e-accent); color: #fff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: #b4553a; }
+button[aria-pressed=true] { background: var(--e-accent-soft); border-color: var(--e-accent); color: #8f3f24; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--e-line); }
+.brand { font: 600 18px var(--e-serif); display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.brand small { font: 13px var(--e-font); color: var(--e-muted); }
+#deck-title { flex: 1; min-width: 100px; max-width: 420px; padding: 6px 10px; border: 1px solid transparent; background: transparent;
+  border-radius: 8px; font: inherit; font-weight: 600; color: inherit; }
+#deck-title:hover, #deck-title:focus { border-color: var(--e-line); background: var(--e-card); }
+.spacer { flex: 1; }
+#status { color: var(--e-muted); font-size: 13px; }
+#status.dirty { color: var(--e-accent); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--e-line); background: var(--e-panel); }
+.toolbar .sep { width: 1px; height: 22px; background: var(--e-line); margin: 0 6px; }
+.toolbar .label { color: var(--e-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.hint { color: var(--e-muted); font-size: 12px; margin-left: auto; }
+.menu { position: relative; }
+.menu .pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 10; min-width: 200px; padding: 6px; display: none;
+  background: var(--e-card); border: 1px solid var(--e-line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.menu.open .pop { display: grid; gap: 2px; }
+.menu .pop.right { left: auto; right: 0; }
+.menu .pop button { border: 0; background: transparent; justify-content: flex-start; }
+.menu .pop button:hover { background: var(--e-panel); }
+.work { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 0; }
+#rail { overflow-y: auto; padding: 14px 12px; background: var(--e-panel); border-right: 1px solid var(--e-line); display: flex; flex-direction: column; gap: 10px; }
+.thumb { display: grid; grid-template-columns: 22px 1fr; gap: 6px; cursor: pointer; border-radius: 10px; padding: 4px; }
+.thumb .n { color: var(--e-muted); font-size: 12px; text-align: right; padding-top: 2px; }
+.thumb .tf { position: relative; width: 168px; height: 94.5px; overflow: hidden; border: 2px solid var(--e-line); border-radius: 6px; background: #fff; }
+.thumb .host { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale(.105); transform-origin: top left; pointer-events: none; }
+.thumb.active .tf { border-color: var(--e-accent); box-shadow: 0 0 0 3px var(--e-accent-soft); }
+.thumb.drop .tf { border-color: var(--e-ink); }
+.thumb.dragging { opacity: .4; }
+.stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+/* Fixed 16:9 canvas, uniformly scaled to fit the available stage. */
+.viewport { --pad: 24px; position: relative; flex: 1; min-height: 0; padding: var(--pad); display: grid; place-items: center; background: var(--e-stage); overflow: hidden; }
+.frame { box-shadow: 0 6px 30px rgba(0,0,0,.16); border-radius: 4px; overflow: hidden; background: #fff; }
+.slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable] { cursor: text; }
+.slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable]:hover { outline: 2px dashed rgba(198,97,63,.4); outline-offset: 6px; }
+.slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable]:focus { outline: 2px solid var(--e-accent); outline-offset: 6px; border-radius: 2px; }
+.notes { padding: 10px 16px 14px; border-top: 1px solid var(--e-line); background: var(--e-bg); }
+.notes label { font-size: 12px; color: var(--e-muted); text-transform: uppercase; letter-spacing: .06em; }
+.notes #fitwarn { color: #a3361d; font-weight: 600; margin-left: 12px; text-transform: none; letter-spacing: 0; }
+.notes textarea { display: block; width: 100%; height: 72px; resize: vertical; margin-top: 4px; padding: 8px 10px; font: inherit;
+  background: var(--e-card); border: 1px solid var(--e-line); border-radius: 8px; color: inherit; }
+nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 8px 16px;
+  border-top: 1px solid var(--e-line); background: var(--e-bg); }
+#progress { min-width: 64px; text-align: center; color: var(--e-muted); font-variant-numeric: tabular-nums; }
+/* PRESENT MODE: chrome hides; the canvas fills the screen. */
+.presenting { grid-template-rows: minmax(0, 1fr); background: #000; }
+.presenting .top, .presenting .toolbar, .presenting nav, .presenting #rail, .presenting .notes { display: none; }
+.presenting .work { grid-template-columns: minmax(0, 1fr); }
+.presenting .viewport { --pad: 0px; background: #000; cursor: none; }
+.presenting .frame { box-shadow: none; border-radius: 0; }
+/* OUTLINE WORKSPACE: full-screen slide.md editor (left) and rendered outline (right). */
+#outline { --split: 50%; position: fixed; inset: 0; z-index: 30; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--e-bg); }
+#outline > header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--e-line); font-weight: 600; }
+#outline .split { display: grid; grid-template-columns: var(--split) 8px minmax(0, 1fr); min-height: 0; }
+#outline textarea { width: 100%; height: 100%; resize: none; border: 0; padding: 16px; background: var(--e-card); color: inherit; white-space: pre; overflow: auto;
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+#outline-divider { background: var(--e-line); cursor: col-resize; touch-action: none; }
+#outline-divider:hover { background: var(--e-accent); }
+#outline-preview { overflow: auto; padding: 24px 32px; background: var(--e-card); color: var(--e-ink); font: 15px/1.6 var(--e-font); }
+#outline-preview > :first-child { margin-top: 0; }
+#outline-preview h1, #outline-preview h2, #outline-preview h3, #outline-preview h4 { font-family: var(--e-serif); line-height: 1.25; margin: 1.4em 0 .5em; }
+#outline-preview h1 { font-size: 1.9em; border-bottom: 1px solid var(--e-line); padding-bottom: .25em; }
+#outline-preview h2 { font-size: 1.5em; border-bottom: 1px solid var(--e-line); padding-bottom: .2em; }
+#outline-preview h3 { font-size: 1.2em; }
+#outline-preview p, #outline-preview ul, #outline-preview ol, #outline-preview pre, #outline-preview table, #outline-preview blockquote { margin: 0 0 .9em; }
+#outline-preview ul, #outline-preview ol { padding-left: 1.6em; }
+#outline-preview code { font: .88em ui-monospace, Menlo, Consolas, monospace; background: var(--e-panel); padding: .1em .35em; border-radius: 4px; }
+#outline-preview pre { background: var(--e-panel); padding: 12px 14px; border-radius: 8px; overflow: auto; }
+#outline-preview pre code { background: none; padding: 0; }
+#outline-preview blockquote { border-left: 3px solid var(--e-line); padding-left: 14px; color: var(--e-muted); }
+#outline-preview table { border-collapse: collapse; } #outline-preview th, #outline-preview td { border: 1px solid var(--e-line); padding: 6px 10px; text-align: left; }
+#outline-preview img { max-width: 100%; } #outline-preview hr { border: 0; border-top: 1px solid var(--e-line); margin: 1.4em 0; }
+#outline-preview a { color: var(--e-accent); }
+#outline-preview .fm { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0 0 1.4em; padding: 10px 14px; background: var(--e-panel); border-radius: 8px; font-size: 13px; }
+#outline-preview .fm dt { color: var(--e-muted); } #outline-preview .fm dd { margin: 0; }
+/* The deck's global element styles apply to the whole page; undo them inside the preview. */
+#outline-preview :is(p, li, th, td, h1, h2, h3, h4) { letter-spacing: normal; max-width: none; }
+#outline-preview :is(p, li, th, td) { font-size: 15px; line-height: 1.6; font-weight: 400; }
+#outline-preview th { font-weight: 600; background: var(--e-panel); }
+#outline-preview li + li { margin-top: 2px; } #outline-preview li::marker { color: var(--e-muted); }
+#outline-preview table { width: auto; font-size: 15px; border-radius: 0; overflow: visible; border-spacing: 0; }
+#outline-preview :is(h5, h6) { font-size: 1em; }
+#outline-preview .empty { color: var(--e-muted); }
+#outline > footer { display: flex; align-items: center; gap: 12px; padding: 6px 16px; border-top: 1px solid var(--e-line); color: var(--e-muted); font-size: 12px; }
+#vim-mode { font: 600 12px ui-monospace, Menlo, Consolas, monospace; color: var(--e-ink); min-width: 160px; }
+#vim-line { display: flex; align-items: center; gap: 4px; flex: 1; }
+#vim-cmd { flex: 1; font: 13px ui-monospace, Menlo, Consolas, monospace; border: 0; background: transparent; color: var(--e-ink); outline: none; }
+@media (max-width: 700px) { #outline .split { grid-template-columns: minmax(0, 1fr); } #outline-divider, #outline-preview { display: none; } }
+.presenting #outline { display: none; }
+@media (max-width: 900px) { .hint { display: none; } }
+@media (max-width: 600px) { .work { grid-template-columns: minmax(0, 1fr); } #rail { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">xp-agent-skills <small id="where"></small></div>
+  <input id="deck-title" aria-label="Deck title" placeholder="Deck title">
+  <span class="spacer"></span>
+  <span id="status" role="status"></span>
+  <button type="button" id="outline-toggle" aria-pressed="false">Edit slide.md</button>
+  <button type="button" id="export">Export PPTX</button>
+  <button type="button" id="save" class="primary">Save</button>
+</header>
+<div class="toolbar" role="toolbar" aria-label="Slide tools">
+  <div class="menu">
+    <button type="button" data-menu aria-haspopup="true">+ New slide</button>
+    <div class="pop">
+      <button type="button" data-new="content">Content slide</button>
+      <button type="button" data-new="section">Section header</button>
+      <button type="button" data-new="title">Title slide</button>
+    </div>
+  </div>
+  <button type="button" id="duplicate">Duplicate</button>
+  <button type="button" id="delete">Delete</button>
+  <button type="button" id="move-up" aria-label="Move slide up">↑</button>
+  <button type="button" id="move-down" aria-label="Move slide down">↓</button>
+  <span class="sep"></span>
+  <span class="label">Body</span>
+  <button type="button" data-body="bullets">Bullets</button>
+  <button type="button" data-body="columns">Columns</button>
+  <button type="button" data-body="table">Table</button>
+  <button type="button" data-body="figure">Image…</button>
+  <button type="button" id="add-row">+ Row</button>
+  <span class="hint">Click text on the slide to edit · autosaves when served by serve.py · Ctrl/⌘+S saves now</span>
+</div>
+<div class="work">
+  <aside id="rail" aria-label="Slides"></aside>
+  <section class="stage">
+    <div class="viewport">
+      <div class="frame">
+<main aria-label="Presentation">
+<!-- AUTHORING: replace these examples in slide.md order, preserving the slide
+     classes and content-child structure. Use div.slide-body for prose, tables,
+     or columns (add class "columns"); use figure.slide-body with an embedded
+     image and optional figcaption for plots. Images fit the available body area
+     with their aspect ratio preserved. Keep excess detail in speaker notes. -->
+<section class="slide title" aria-label="Presentation title">
+  <p class="eyebrow">Presentation</p>
+  <h1>Presentation title</h1>
+  <p class="subtitle">Audience, presenter, and date</p>
+</section>
+<section class="slide section" aria-label="Section title" hidden>
+  <p class="eyebrow">Section</p>
+  <h1>Section title</h1>
+</section>
+<section class="slide content" aria-label="Content slide title" hidden>
+  <h2>Content slide title</h2>
+  <div class="slide-body">
+    <ul><li>Supporting observation</li><li>Implication or remaining uncertainty</li></ul>
+  </div>
+  <!-- Speaker notes: keep additional explanation here. -->
+</section>
+</main>
+      </div>
+    </div>
+    <div class="notes">
+      <label for="notes">Speaker notes</label><span id="fitwarn" hidden>Text overflows even at the smallest size: shorten this slide.</span>
+      <textarea id="notes" placeholder="Notes are stored in the HTML as a comment and are not shown on the slide."></textarea>
+    </div>
+  </section>
+</div>
+<nav aria-label="Slide navigation">
+  <button type="button" id="previous" aria-label="Previous slide">Previous</button>
+  <span id="progress" aria-live="polite" aria-atomic="true"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+  <button type="button" id="present" class="primary">▶ Present</button>
+</nav>
+<input type="file" id="image-file" accept="image/*" hidden>
+<aside id="outline" aria-label="slide.md workspace" hidden>
+  <header><span>slide.md</span><span class="spacer"></span><span id="outline-status" role="status"></span>
+    <button type="button" id="vim-toggle" aria-pressed="false" title="Vim keys: i/Esc, hjkl, w b e, dd yy p, u, /, :w :q">Vim</button>
+    <button type="button" id="outline-close" aria-label="Close slide.md">Close</button></header>
+  <div class="split">
+    <textarea id="outline-text" wrap="off" spellcheck="true" aria-label="slide.md contents" disabled></textarea>
+    <div id="outline-divider" role="separator" aria-orientation="vertical" aria-label="Resize panes"></div>
+    <div id="outline-preview" aria-label="Rendered Markdown"></div>
+  </div>
+  <footer><span id="vim-mode"></span><label id="vim-line" hidden><span id="vim-prompt">:</span><input id="vim-cmd" autocomplete="off" spellcheck="false" aria-label="Vim command line"></label><span class="spacer"></span><span>Right: slide.md rendered as Markdown. Saved to slide.md by serve.py.</span></footer>
+</aside>
+<script>
+(() => {
+  // EDITOR: this file is both the deck and its editor. Edits happen on the live
+  // slides; Save serializes this document with all editor state removed. When the
+  // page is served by scripts/serve.py, edits autosave to this file in the folder
+  // serve.py was launched from; otherwise Save downloads a copy. Export PPTX
+  // builds a .pptx in the browser with no libraries.
+  const $ = s => document.querySelector(s);
+  const viewport = $('.viewport'), frame = $('.frame'), deck = $('main'), rail = $('#rail');
+  const previous = $('#previous'), next = $('#next'), progress = $('#progress');
+  const notesBox = $('#notes'), statusEl = $('#status'), deckStyle = $('#deck-style');
+  const slides = () => [...deck.querySelectorAll(':scope > .slide')];
+  const EDITABLE = 'h1,h2,h3,p,li,th,td,figcaption';
+  const FIT_PROPS = ['fontSize', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom'];
+  let autosaveTimer, canServe = location.protocol.startsWith('http') ? null : false;
+  let index = 0, dirty = false, presenting = false;
+
+  // FONT FITTING: navigation, resize, edits, image/font loading, and footer toggles
+  // refit text and vertical spacing from authored values, including table text.
+  // Fitting stops at 65% with an 18px floor; already smaller authored text is
+  // unchanged. data-overflow="true" and a console warning mean the author must
+  // condense content or move detail to notes, rather than lower the floor.
+  // Capture authored typography once; always refit from it, never compound shrinkage.
+  const typography = new WeakMap();
+  function resetFit(slide) {
+    slide.querySelectorAll('*').forEach(el => { if (!el.closest('svg')) FIT_PROPS.forEach(p => { if (el.style[p]) el.style[p] = ''; }); });
+    typography.delete(slide);
+  }
+  function fitSlide(slide) {
+    if (!slide || slide.hidden) return;
+    if (!typography.has(slide)) {
+      const elements = [...slide.querySelectorAll('*')].filter(element =>
+        !element.closest('svg') && !['IMG', 'BR'].includes(element.tagName));
+      typography.set(slide, elements.map(element => {
+        const css = getComputedStyle(element);
+        const spacing = {};
+        if (element.matches('h1,h2,h3,p,li,ul,ol,th,td,figcaption')) {
+          for (const key of ['marginTop', 'marginBottom', 'paddingTop', 'paddingBottom']) {
+            spacing[key] = parseFloat(css[key]) || 0;
+          }
+        }
+        return { element, size: parseFloat(css.fontSize), spacing };
+      }));
+    }
+    function apply(factor) {
+      for (const { element, size, spacing } of typography.get(slide)) {
+        // An authored font below 18px stays unchanged; fitting never reduces to it.
+        element.style.fontSize = `${Math.max(Math.min(size, 18), size * factor)}px`;
+        for (const [key, value] of Object.entries(spacing)) {
+          element.style[key] = `${value * factor}px`;
+        }
+      }
+    }
+    function overflows() {
+      const regions = [slide, ...slide.querySelectorAll('.slide-body, .slide-body *')];
+      if (regions.some(el => el.clientHeight && el.clientWidth &&
+          (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1))) return true;
+      const bounds = slide.getBoundingClientRect();
+      const scale = bounds.height / 900;
+      const css = getComputedStyle(slide);
+      const bottom = bounds.bottom - parseFloat(css.paddingBottom) * scale;
+      return [...slide.children].some(el => el.getBoundingClientRect().height &&
+        el.getBoundingClientRect().bottom > bottom + scale);
+    }
+    let factor = 1;
+    apply(factor);
+    while (overflows() && factor > 0.65) {
+      factor = Math.max(0.65, Math.round((factor - 0.025) * 1000) / 1000);
+      apply(factor);
+    }
+    slide.dataset.fit = String(factor);
+    slide.dataset.overflow = String(overflows());
+    $('#fitwarn').hidden = slide.dataset.overflow !== 'true';
+    if (slide.dataset.overflow === 'true') {
+      console.warn('Slide still overflows at the font-size floor; shorten its content:', slide);
+    }
+  }
+  const active = () => slides()[index];
+  const refit = () => { const s = active(); if (s) { resetFit(s); fitSlide(s); } };
+
+  function resize() {
+    const css = getComputedStyle(viewport), pad = parseFloat(css.paddingLeft) || 0;
+    const w = viewport.clientWidth - 2 * pad, h = viewport.clientHeight - 2 * pad;
+    const scale = Math.max(0, Math.min(w / 1600, h / 900));
+    frame.style.width = `${1600 * scale}px`;
+    frame.style.height = `${900 * scale}px`;
+    deck.style.transform = `scale(${scale})`;
+    fitSlide(active());
+  }
+  new ResizeObserver(resize).observe(viewport);
+
+  // ---- selection, editing state, notes -------------------------------------------
+  const noteNode = slide => [...slide.childNodes].find(n => n.nodeType === 8 && /^\s*Speaker notes:/.test(n.data));
+  const noteText = slide => (noteNode(slide)?.data || '').replace(/^\s*Speaker notes:\s*/, '').trim();
+  function setEditable(slide, on) {
+    slide.querySelectorAll(EDITABLE).forEach(el => {
+      if (on && !presenting) { el.setAttribute('contenteditable', 'true'); el.spellcheck = true; }
+      else { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); }
+    });
+  }
+  function show(target) {
+    const all = slides();
+    index = Math.max(0, Math.min(all.length - 1, target));
+    all.forEach((slide, i) => { slide.hidden = i !== index; setEditable(slide, i === index); });
+    previous.disabled = index === 0;
+    next.disabled = index === all.length - 1;
+    progress.textContent = `${index + 1} / ${all.length}`;
+    notesBox.value = noteText(all[index]);
+    updateTools();
+    fitSlide(all[index]);
+    rail.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', i === index));
+    rail.children[index]?.scrollIntoView({ block: 'nearest' });
+  }
+  function updateTools() {
+    const all = slides(), content = active().classList.contains('content');
+    $('#move-up').disabled = index === 0;
+    $('#move-down').disabled = index === all.length - 1;
+    $('#delete').disabled = all.length <= 1;
+    document.querySelectorAll('[data-body]').forEach(b => { b.disabled = !content; });
+    $('#add-row').disabled = !content || !active().querySelector('table');
+  }
+  function setDirty(v = true) {
+    dirty = v;
+    statusEl.textContent = v ? 'Unsaved changes' : '';
+    statusEl.className = v ? 'dirty' : '';
+    clearTimeout(autosaveTimer);
+    if (v && canServe !== false) autosaveTimer = setTimeout(() => save(true), 1200);
+  }
+
+  // ---- thumbnails: shadow-rooted copies, so they never count as deck slides ---------
+  const labelOf = slide => (slide.querySelector('h1,h2')?.textContent || 'Slide').trim().replace(/\s+/g, ' ');
+  function cleanSlide(slide) {
+    slide.removeAttribute('hidden'); slide.removeAttribute('data-fit'); slide.removeAttribute('data-overflow');
+    slide.querySelectorAll('*').forEach(el => {
+      el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck');
+      if (!el.closest('svg')) FIT_PROPS.forEach(p => { el.style[p] = ''; });
+      if (el.getAttribute('style') === '') el.removeAttribute('style');
+    });
+    return slide;
+  }
+  function renderThumbs() {
+    rail.innerHTML = '';
+    slides().forEach((slide, i) => {
+      const d = document.createElement('div');
+      d.className = 'thumb' + (i === index ? ' active' : '');
+      d.draggable = true; d.tabIndex = 0;
+      d.setAttribute('aria-label', `Slide ${i + 1}: ${labelOf(slide)}`);
+      d.innerHTML = '<span class="n"></span><div class="tf"><div class="host"></div></div>';
+      d.querySelector('.n').textContent = i + 1;
+      const shadow = d.querySelector('.host').attachShadow({ mode: 'closed' });
+      const style = document.createElement('style'); style.textContent = deckStyle.textContent;
+      const main = document.createElement('main'); main.className = deck.className;
+      main.append(cleanSlide(slide.cloneNode(true)));
+      shadow.append(style, main);
+      d.addEventListener('click', () => show(i));
+      d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+      d.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', String(i)); d.classList.add('dragging'); });
+      d.addEventListener('dragend', () => d.classList.remove('dragging'));
+      d.addEventListener('dragover', e => { e.preventDefault(); d.classList.add('drop'); });
+      d.addEventListener('dragleave', () => d.classList.remove('drop'));
+      d.addEventListener('drop', e => {
+        e.preventDefault();
+        const from = Number(e.dataTransfer.getData('text/plain'));
+        if (Number.isInteger(from) && from !== i) move(from, i);
+      });
+      rail.appendChild(d);
+    });
+  }
+  let thumbTimer;
+  const renderThumbsSoon = () => { clearTimeout(thumbTimer); thumbTimer = setTimeout(renderThumbs, 500); };
+
+  // ---- structure operations -----------------------------------------------------------
+  const TYPES = {
+    title: '<section class="slide title" aria-label="Title"><p class="eyebrow">Presentation</p><h1>Presentation title</h1><p class="subtitle">Audience, presenter, and date</p></section>',
+    section: '<section class="slide section" aria-label="Section"><p class="eyebrow">Section</p><h1>Section title</h1></section>',
+    content: '<section class="slide content" aria-label="New slide"><h2>New slide title</h2><div class="slide-body"><ul><li>Point</li><li>Point</li></ul></div></section>'
+  };
+  const BODIES = {
+    bullets: '<div class="slide-body"><ul><li>Point</li><li>Point</li><li>Point</li></ul></div>',
+    columns: '<div class="slide-body columns"><ul><li>Left point</li><li>Left point</li></ul><ul><li>Right point</li><li>Right point</li></ul></div>',
+    table: '<div class="slide-body"><table><tr><th>Item</th><th>Value</th><th>Note</th></tr><tr><td>A</td><td>1</td><td>—</td></tr><tr><td>B</td><td>2</td><td>—</td></tr></table></div>'
+  };
+  const make = html => { const t = document.createElement('div'); t.innerHTML = html; return t.firstElementChild; };
+  function changed(slideChanged = true) {
+    if (slideChanged) setEditable(active(), true);
+    refit(); renderThumbs(); setDirty();
+  }
+  function insertAfterActive(section) {
+    section.hidden = true; active().after(section);
+    renderThumbs(); show(index + 1); setDirty();
+  }
+  function move(from, to) {
+    const all = slides(), s = all[from];
+    if (to > from) all[to].after(s); else all[to].before(s);
+    renderThumbs(); show(to); setDirty();
+  }
+  document.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => {
+    closeMenus(); insertAfterActive(make(TYPES[b.dataset.new]));
+  }));
+  $('#duplicate').addEventListener('click', () => insertAfterActive(cleanSlide(active().cloneNode(true))));
+  $('#delete').addEventListener('click', () => {
+    if (slides().length <= 1 || !confirm(`Delete slide ${index + 1}?`)) return;
+    active().remove(); renderThumbs(); show(Math.min(index, slides().length - 1)); setDirty();
+  });
+  $('#move-up').addEventListener('click', () => move(index, index - 1));
+  $('#move-down').addEventListener('click', () => move(index, index + 1));
+  document.querySelectorAll('[data-body]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.body === 'figure') return $('#image-file').click();
+    active().querySelector('.slide-body').replaceWith(make(BODIES[b.dataset.body]));
+    changed();
+  }));
+  $('#image-file').addEventListener('change', event => {
+    const input = event.target, file = input.files[0]; input.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const fig = make('<figure class="slide-body"><img alt="" src=""><figcaption>Caption</figcaption></figure>');
+      fig.querySelector('img').src = reader.result;
+      fig.querySelector('img').alt = file.name.replace(/\.[^.]+$/, '');
+      fig.querySelector('img').addEventListener('load', () => { refit(); renderThumbs(); });
+      active().querySelector('.slide-body').replaceWith(fig);
+      changed();
+    };
+    reader.readAsDataURL(file);
+  });
+  $('#add-row').addEventListener('click', () => {
+    const last = active().querySelector('table tr:last-child'), row = last.cloneNode(true);
+    row.querySelectorAll('td,th').forEach(c => { c.textContent = '—'; });
+    last.after(row); changed();
+  });
+  notesBox.addEventListener('input', () => {
+    const slide = active(), text = notesBox.value.trim().replace(/-{2,}/g, '–'), node = noteNode(slide);
+    if (!text) node?.remove();
+    else if (node) node.data = ` Speaker notes: ${text} `;
+    else slide.append(document.createComment(` Speaker notes: ${text} `));
+    setDirty();
+  });
+
+  // live text edits
+  deck.addEventListener('input', () => { setDirty(); requestAnimationFrame(refit); renderThumbsSoon(); });
+  deck.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.target.closest('li')) e.preventDefault(); });
+  deck.addEventListener('paste', e => {
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  $('#deck-title').value = document.title;
+  $('#deck-title').addEventListener('input', e => { document.title = e.target.value || 'Presentation'; setDirty(); });
+  $('#where').textContent = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+
+  // ---- menus ------------------------------------------------------------------------------
+  const closeMenus = () => document.querySelectorAll('.menu').forEach(m => m.classList.remove('open'));
+  document.querySelectorAll('[data-menu]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const menu = b.parentElement, open = menu.classList.contains('open');
+    closeMenus(); menu.classList.toggle('open', !open);
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.pop')) closeMenus(); });
+
+  // ---- save ------------------------------------------------------------------------------
+  function serialize() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.removeAttribute('style');
+    doc.querySelector('title').textContent = document.title;
+    const main = doc.querySelector('main');
+    ['style', 'class'].forEach(a => main.removeAttribute(a));
+    doc.querySelector('.frame').removeAttribute('style');
+    doc.querySelector('body').removeAttribute('class');
+    [...main.querySelectorAll(':scope > .slide')].forEach((slide, i) => {
+      cleanSlide(slide);
+      slide.setAttribute('aria-label', labelOf(slide));
+      if (i) slide.setAttribute('hidden', '');
+    });
+    doc.querySelector('#rail').innerHTML = '';
+    doc.querySelectorAll('.menu').forEach(m => m.classList.remove('open'));
+    doc.querySelector('#notes').textContent = ''; doc.querySelector('#notes').removeAttribute('style');
+    doc.querySelector('#fitwarn').setAttribute('hidden', '');
+    ['#status', '#progress', '#where'].forEach(s => { doc.querySelector(s).textContent = ''; doc.querySelector(s).removeAttribute('class'); });
+    doc.querySelector('#deck-title').removeAttribute('value');
+    doc.querySelector('#outline').setAttribute('hidden', '');
+    doc.querySelector('#outline').removeAttribute('style'); doc.querySelector('#outline-preview').innerHTML = '';
+    doc.querySelector('#vim-mode').textContent = ''; doc.querySelector('#vim-line').setAttribute('hidden', '');
+    doc.querySelector('#vim-toggle').setAttribute('aria-pressed', 'false');
+    doc.querySelector('#outline-text').value = ''; doc.querySelector('#outline-text').textContent = '';
+    doc.querySelector('#outline-text').setAttribute('disabled', '');
+    doc.querySelector('#outline-status').textContent = '';
+    doc.querySelector('#outline-toggle').setAttribute('aria-pressed', 'false');
+    doc.querySelectorAll('button').forEach(b => b.removeAttribute('disabled'));
+    return '<!doctype html>\n' + doc.outerHTML + '\n';
+  }
+  const fileName = () => decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+  // serve.py accepts PUT to this page's own URL; any other server (or file://) cannot
+  // write, so Save falls back to a download. A refused autosave disables itself.
+  async function save(auto = false) {
+    if (auto !== true) auto = false;
+    clearTimeout(autosaveTimer);
+    if (!auto) statusEl.textContent = 'Saving…';
+    const html = serialize();
+    if (canServe !== false) {
+      try {
+        const res = await fetch(fileName(), { method: 'PUT', body: html, headers: { 'Content-Type': 'text/html' } });
+        if (res.ok) { canServe = true; setDirty(false); statusEl.textContent = 'Saved ' + new Date().toLocaleTimeString(); return; }
+        canServe = false;
+      } catch { canServe = false; }
+      statusEl.textContent = 'Autosave off: start serve.py from the deck folder'; statusEl.className = 'dirty';
+      if (auto) return;
+    }
+    download(new Blob([html], { type: 'text/html' }), fileName());
+    setDirty(false); statusEl.textContent = 'Downloaded';
+  }
+  function download(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $('#save').addEventListener('click', () => save());
+  window.addEventListener('beforeunload', e => { if (dirty || outlineDirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---- export to PowerPoint -------------------------------------------------------------
+  // Builds a .pptx (a zip of OOXML parts) from the rendered slides: positions come from
+  // layout, so the file mirrors what is on screen. Text, tables, and fills stay editable;
+  // images and inline SVG are embedded as PNG. Speaker notes are not exported.
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  function zip(files) {
+    const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+    for (const [name, data] of files) {
+      const n = enc.encode(name), d = typeof data === 'string' ? enc.encode(data) : data, crc = crc32(d);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+      h.setUint16(10, 0x21, true); h.setUint16(12, 0x21, true);
+      h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+      c.setUint16(12, 0x21, true); c.setUint16(14, 0x21, true);
+      c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true);
+      c.setUint32(42, offset, true);
+      parts.push(new Uint8Array(h.buffer), n, d); central.push(new Uint8Array(c.buffer), n);
+      offset += 30 + n.length + d.length;
+    }
+    const size = central.reduce((a, b) => a + b.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, size, true); end.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+  }
+
+  const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+  const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const X = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const rels = list => XML + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([id, type, target]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${target}"/>`).join('')}</Relationships>`;
+  const EMU = 7620; // 1600 px = 13.333 in = 12192000 EMU
+  const emu = px => Math.round(px * EMU);
+  const hexOf = css => {
+    const m = /rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)(?:[ ,/]+([\d.]+%?))?/.exec(css || '');
+    if (!m) return null;
+    const a = m[4] === undefined ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+    return a < 0.05 ? null : [m[1], m[2], m[3]].map(v => Number(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  };
+  const fill = hex => hex ? `<a:solidFill><a:srgbClr val="${hex}"/></a:solidFill>` : '<a:noFill/>';
+
+  function runsOf(node, out = []) {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) {
+        const el = child.parentElement, cs = getComputedStyle(el);
+        let t = child.data.replace(/\s+/g, ' ');
+        if (cs.textTransform === 'uppercase') t = t.toUpperCase();
+        if (t) out.push({ t, cs });
+      } else if (child.nodeType === 1 && !child.matches('ul,ol,svg,img,script,style')) {
+        if (child.tagName === 'BR') out.push({ br: true }); else runsOf(child, out);
+      }
+    }
+    return out;
+  }
+  function runXml(runs) {
+    runs = runs.slice();
+    while (runs.length && runs[0].t !== undefined && !runs[0].t.trim()) runs.shift();
+    if (runs.length && runs[0].t) runs[0] = { ...runs[0], t: runs[0].t.replace(/^\s+/, '') };
+    const last = runs.length - 1;
+    if (last >= 0 && runs[last].t) runs[last] = { ...runs[last], t: runs[last].t.replace(/\s+$/, '') };
+    return runs.map(r => {
+      if (r.br) return '<a:br/>';
+      const cs = r.cs, px = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0;
+      const u = cs.textDecorationLine.includes('underline') ? ' u="sng"' : '';
+      return `<a:r><a:rPr lang="en-US" sz="${Math.max(100, Math.round(px * 60))}" b="${parseInt(cs.fontWeight, 10) >= 600 ? 1 : 0}" i="${cs.fontStyle === 'italic' ? 1 : 0}"${u} spc="${Math.round(ls * 60)}" dirty="0">${fill(hexOf(cs.color))}<a:latin typeface="Arial"/><a:cs typeface="Arial"/></a:rPr><a:t>${X(r.t)}</a:t></a:r>`;
+    }).join('');
+  }
+  function paraXml(el, { bullet = false, first = false } = {}) {
+    const cs = getComputedStyle(el), px = parseFloat(cs.fontSize);
+    const lh = parseFloat(cs.lineHeight) || px * 1.2, pct = Math.round(lh / (px * 1.2) * 100000);
+    const before = first ? 0 : Math.round((parseFloat(cs.marginTop) || 0) * 60);
+    const bu = bullet
+      ? `<a:buClr><a:srgbClr val="${hexOf(getComputedStyle(el, '::marker').color) || '000000'}"/></a:buClr><a:buFont typeface="Arial"/><a:buChar char="•"/>`
+      : '<a:buNone/>';
+    const ind = bullet ? Math.round(px * 0.9 * EMU) : 0;
+    return `<a:p><a:pPr marL="${ind}" indent="${-ind}" algn="l"><a:lnSpc><a:spcPct val="${pct}"/></a:lnSpc><a:spcBef><a:spcPts val="${before}"/></a:spcBef>${bu}</a:pPr>${runXml(runsOf(el))}</a:p>`;
+  }
+
+  async function rasterize(el, box) {
+    const k = 2, canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(box.w * k)); canvas.height = Math.max(1, Math.round(box.h * k));
+    let src, owned = null;
+    if (el.tagName === 'IMG') src = el.currentSrc || el.src;
+    else {
+      const clone = el.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', box.w); clone.setAttribute('height', box.h);
+      owned = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+      src = owned;
+    }
+    const img = new Image(); img.src = src;
+    await img.decode();
+    // object-fit: contain inside the element's box
+    const nw = img.naturalWidth || box.w, nh = img.naturalHeight || box.h, s = Math.min(box.w / nw, box.h / nh);
+    const w = nw * s, h = nh * s;
+    canvas.width = Math.max(1, Math.round(w * k)); canvas.height = Math.max(1, Math.round(h * k));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    if (owned) URL.revokeObjectURL(owned);
+    const blob = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('canvas blocked')), 'image/png'));
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), box: { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h } };
+  }
+
+  async function slideXml(slide, media) {
+    const r0 = slide.getBoundingClientRect(), scale = r0.width / 1600, shapes = [], rid = [];
+    let id = 1;
+    const boxOf = el => { const r = el.getBoundingClientRect(); return { x: (r.left - r0.left) / scale, y: (r.top - r0.top) / scale, w: r.width / scale, h: r.height / scale }; };
+    const xfrm = (b, tag = 'a:xfrm') => `<${tag}><a:off x="${emu(b.x)}" y="${emu(b.y)}"/><a:ext cx="${emu(b.w)}" cy="${emu(b.h)}"/></${tag}>`;
+    const rect = (b, hex) => hex && b.w > 0 && b.h > 0 && shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${++id}" name="Shape ${id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${fill(hex)}<a:ln><a:noFill/></a:ln></p:spPr></p:sp>`);
+    const text = (b, paras, name = 'Text') => shapes.push(`<p:sp><p:nvSpPr><p:cNvPr id="${++id}" name="${name} ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t"><a:noAutofit/></a:bodyPr><a:lstStyle/>${paras}</p:txBody></p:sp>`);
+    // Text area of an element: its box inset by border and padding; paint its own fill and left rule.
+    const inner = el => {
+      const b = boxOf(el), cs = getComputedStyle(el), f = k => parseFloat(cs[k]) || 0;
+      rect(b, hexOf(cs.backgroundColor));
+      if (f('borderLeftWidth')) rect({ x: b.x, y: b.y, w: f('borderLeftWidth'), h: b.h }, hexOf(cs.borderLeftColor));
+      const l = f('borderLeftWidth') + f('paddingLeft'), t = f('paddingTop');
+      return { x: b.x + l, y: b.y + t, w: b.w - l - f('paddingRight'), h: b.h - t - f('paddingBottom') };
+    };
+
+    const cs0 = getComputedStyle(slide);
+    const bg = hexOf((/rgba?\([^)]*\)/.exec(cs0.backgroundImage) || [])[0]) || hexOf(cs0.backgroundColor) || 'FFFFFF';
+    for (const pseudo of ['::before', '::after']) {
+      const ps = getComputedStyle(slide, pseudo);
+      if (ps.content === 'none' || ps.display === 'none') continue;
+      rect({ x: parseFloat(ps.left) || 0, y: parseFloat(ps.top) || 0, w: parseFloat(ps.width) || 0, h: parseFloat(ps.height) || 0 }, hexOf(ps.backgroundColor));
+    }
+
+    const skip = new Set();
+    for (const el of slide.querySelectorAll('h1,h2,h3,p,ul,ol,table,img,svg,figcaption')) {
+      if (skip.has(el) || el.closest('svg') && el.tagName !== 'svg' || !el.getBoundingClientRect().height) continue;
+      if (el.tagName === 'TABLE') {
+        const rows = [...el.rows], b = boxOf(el), cols = [...rows[0].cells].map(c => boxOf(c).w);
+        const grid = cols.map(w => `<a:gridCol w="${emu(w)}"/>`).join('');
+        const trs = rows.map(row => `<a:tr h="${emu(boxOf(row).h)}">${[...row.cells].map(cell => {
+          const cs = getComputedStyle(cell), f = k => emu(parseFloat(cs[k]) || 0), line = hexOf(cs.borderBottomColor);
+          const bottom = parseFloat(cs.borderBottomWidth) ? `<a:lnB w="12700">${fill(line)}</a:lnB>` : '<a:lnB w="0"><a:noFill/></a:lnB>';
+          return `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${paraXml(cell, { first: true })}</a:txBody><a:tcPr marL="${f('paddingLeft')}" marR="${f('paddingRight')}" marT="${f('paddingTop')}" marB="${f('paddingBottom')}" anchor="ctr"><a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR><a:lnT w="0"><a:noFill/></a:lnT>${bottom}${fill(hexOf(cs.backgroundColor))}</a:tcPr></a:tc>`;
+        }).join('')}</a:tr>`).join('');
+        shapes.push(`<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${++id}" name="Table ${id}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>${xfrm(b, 'p:xfrm')}<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr/><a:tblGrid>${grid}</a:tblGrid>${trs}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`);
+        el.querySelectorAll('*').forEach(n => skip.add(n));
+      } else if (el.tagName === 'IMG' || el.tagName === 'svg') {
+        try {
+          const { bytes, box } = await rasterize(el, boxOf(el));
+          const name = `image${media.length + 1}.png`; media.push([`ppt/media/${name}`, bytes]);
+          rid.push(['rId' + (rid.length + 2), 'image', `../media/${name}`]);
+          shapes.push(`<p:pic><p:nvPicPr><p:cNvPr id="${++id}" name="Picture ${id}" descr="${X(el.getAttribute('alt') || el.getAttribute('aria-label') || '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid.at(-1)[0]}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${xfrm(box)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`);
+        } catch (err) { console.warn('Image skipped in PPTX export:', el, err); skipped++; }
+      } else if (el.matches('ul,ol')) {
+        const items = [...el.children].filter(c => c.tagName === 'LI');
+        if (!items.length) continue;
+        text(boxOf(el), items.map((li, i) => paraXml(li, { bullet: true, first: i === 0 })).join(''), 'List');
+        el.querySelectorAll('*').forEach(n => skip.add(n));
+      } else {
+        text(inner(el), paraXml(el, { first: true }));
+      }
+    }
+    const xml = XML + `<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${fill(bg)}<a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${shapes.join('')}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+    return { xml, rels: rels([['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml'], ...rid]) };
+  }
+
+  const THEME = XML + `<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Deck"><a:themeElements><a:clrScheme name="Deck"><a:dk1><a:srgbClr val="1F2328"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="4A5159"/></a:dk2><a:lt2><a:srgbClr val="F5F4F2"/></a:lt2><a:accent1><a:srgbClr val="B31B1B"/></a:accent1><a:accent2><a:srgbClr val="7A1010"/></a:accent2><a:accent3><a:srgbClr val="006699"/></a:accent3><a:accent4><a:srgbClr val="4A5159"/></a:accent4><a:accent5><a:srgbClr val="E4E1DC"/></a:accent5><a:accent6><a:srgbClr val="1F2328"/></a:accent6><a:hlink><a:srgbClr val="006699"/></a:hlink><a:folHlink><a:srgbClr val="4A5159"/></a:folHlink></a:clrScheme><a:fontScheme name="Deck"><a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Deck"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="28575"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`;
+  const EMPTY_TREE = '<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree>';
+  let skipped = 0;
+
+  async function exportPptx() {
+    if (presenting) return;
+    const button = $('#export'), keep = index;
+    button.disabled = true; skipped = 0; statusEl.textContent = 'Exporting…'; statusEl.className = '';
+    try {
+      const all = slides(), media = [], built = [];
+      for (let i = 0; i < all.length; i++) {
+        show(i); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        built.push(await slideXml(all[i], media));
+      }
+      const n = built.length, ct = XML + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${built.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('')}</Types>`;
+      const files = [
+        ['[Content_Types].xml', ct],
+        ['_rels/.rels', rels([['rId1', 'officeDocument', 'ppt/presentation.xml']])],
+        ['ppt/presentation.xml', XML + `<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${built.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 3}"/>`).join('')}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`],
+        ['ppt/_rels/presentation.xml.rels', rels([['rId1', 'slideMaster', 'slideMasters/slideMaster1.xml'], ['rId2', 'theme', 'theme/theme1.xml'], ...built.map((_, i) => [`rId${i + 3}`, 'slide', `slides/slide${i + 1}.xml`])])],
+        ['ppt/slideMasters/slideMaster1.xml', XML + `<p:sldMaster ${NS}><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>${EMPTY_TREE}</p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>`],
+        ['ppt/slideMasters/_rels/slideMaster1.xml.rels', rels([['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml'], ['rId2', 'theme', '../theme/theme1.xml']])],
+        ['ppt/slideLayouts/slideLayout1.xml', XML + `<p:sldLayout ${NS} type="blank" preserve="1"><p:cSld name="Blank">${EMPTY_TREE}</p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`],
+        ['ppt/slideLayouts/_rels/slideLayout1.xml.rels', rels([['rId1', 'slideMaster', '../slideMasters/slideMaster1.xml']])],
+        ['ppt/theme/theme1.xml', THEME],
+        ...built.flatMap((b, i) => [[`ppt/slides/slide${i + 1}.xml`, b.xml], [`ppt/slides/_rels/slide${i + 1}.xml.rels`, b.rels]]),
+        ...media
+      ];
+      download(zip(files), (document.title.trim().replace(/[\\/:*?"<>|]+/g, '_') || 'presentation') + '.pptx');
+      statusEl.textContent = `Exported ${n} slides` + (skipped ? ` (${skipped} image${skipped > 1 ? 's' : ''} skipped)` : '');
+      if (skipped) statusEl.className = 'dirty';
+      else if (dirty) { statusEl.textContent += ' · unsaved changes'; statusEl.className = 'dirty'; }
+    } catch (err) {
+      statusEl.textContent = `Export failed: ${err.message}`; statusEl.className = 'dirty';
+    } finally {
+      button.disabled = false; show(keep);
+    }
+  }
+  $('#export').addEventListener('click', exportPptx);
+
+  // ---- slide.md workspace: full-screen split editor + rendered outline ----------------------
+  // Served mode only: serve.py answers GET and PUT for slide.md. The outline is an
+  // authoring input; the deck never reads it to render. Left: editor (optional Vim
+  // keys); right: slide.md rendered as Markdown.
+  function createVim(ta, { onWrite, onQuit, status }) {
+    let on = false, mode = 'insert', pending = '', pos = 0, anchor = 0, want = 0, reg = { t: '', line: false };
+    let undo = [], redo = [], lastSearch = '';
+    const cmdBox = $('#vim-cmd'), prompt = $('#vim-prompt');
+    const T = () => ta.value, len = () => ta.value.length;
+    const ls = i => i <= 0 ? 0 : T().lastIndexOf('\n', i - 1) + 1;
+    const le = i => { const j = T().indexOf('\n', i); return j < 0 ? len() : j; };
+    const lastOf = i => { const s = ls(i), e = le(i); return e > s ? e - 1 : s; };
+    const cls = c => c === undefined || /\s/.test(c) ? 0 : /\w/.test(c) ? 1 : 2;
+    const lineNo = i => T().slice(0, i).split('\n').length - 1;
+    const lineAt = n => { let i = 0; while (n-- > 0) { const j = T().indexOf('\n', i); if (j < 0) return ls(len()); i = j + 1; } return i; };
+    const label = () => status(on ? `-- ${{ normal: 'NORMAL', insert: 'INSERT', visual: 'VISUAL', vline: 'VISUAL LINE' }[mode]} --  ${pending}` : '');
+    function snap() { undo.push({ v: T(), p: pos }); if (undo.length > 300) undo.shift(); redo = []; }
+    function set(value, p) { ta.value = value; pos = Math.max(0, Math.min(p, value.length)); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+    function sync() {
+      if (!on) return;
+      if (mode === 'normal') { const c = T()[pos]; ta.setSelectionRange(pos, c && c !== '\n' ? pos + 1 : pos); }
+      else if (mode === 'visual') { const a = Math.min(anchor, pos), b = Math.max(anchor, pos); ta.setSelectionRange(a, Math.min(len(), b + 1)); }
+      else if (mode === 'vline') { const a = Math.min(anchor, pos), b = Math.max(anchor, pos); ta.setSelectionRange(ls(a), le(b)); }
+      const lh = parseFloat(getComputedStyle(ta).lineHeight) || 20, y = lineNo(pos) * lh;
+      if (y < ta.scrollTop) ta.scrollTop = y; else if (y + lh * 2 > ta.scrollTop + ta.clientHeight) ta.scrollTop = y + lh * 2 - ta.clientHeight;
+      label();
+    }
+    function enter(m) {
+      mode = m; pending = '';
+      if (m === 'insert') ta.setSelectionRange(pos, pos);
+      else if (m === 'normal') pos = Math.min(pos, lastOf(pos));
+      sync();
+    }
+    function word(p, n, fwd) {
+      for (; n > 0; n--) {
+        let i = p, k;
+        if (fwd) { k = cls(T()[i]); if (k) while (i < len() && cls(T()[i]) === k) i++; while (i < len() && !cls(T()[i])) i++; }
+        else { if (i > 0) i--; while (i > 0 && !cls(T()[i])) i--; k = cls(T()[i]); while (i > 0 && cls(T()[i - 1]) === k) i--; }
+        p = i;
+      }
+      return p;
+    }
+    function wordEnd(p, n) {
+      for (; n > 0; n--) { let i = p + 1; while (i < len() && !cls(T()[i])) i++; const k = cls(T()[i]); while (i + 1 < len() && cls(T()[i + 1]) === k) i++; p = Math.min(i, Math.max(0, len() - 1)); }
+      return p;
+    }
+    // A motion returns { p, line?, incl? }; operators then work on the span from pos to p.
+    function motion(cmd, n, hasCount, op) {
+      switch (cmd) {
+        case 'h': return { p: Math.max(ls(pos), pos - n) };
+        case 'l': return { p: Math.min(op ? le(pos) : lastOf(pos), pos + n) };
+        case 'j': case 'k': {
+          const t = lineNo(pos) + (cmd === 'j' ? n : -n), max = T().split('\n').length - 1, ln = Math.max(0, Math.min(max, t));
+          const s = lineAt(ln), e = le(s); return { p: Math.min(s + want, Math.max(s, e - (op ? 0 : 1))), line: true };
+        }
+        case 'w': { if (op === 'c') return { p: wordEnd(Math.max(0, pos - 1), n), incl: true }; const q = word(pos, n, true); return { p: op && n === 1 ? Math.min(q, le(pos)) : q }; }
+        case 'b': return { p: word(pos, n, false) };
+        case 'e': return { p: wordEnd(pos, n), incl: true };
+        case '0': return { p: ls(pos) };
+        case '^': { let i = ls(pos); while (T()[i] === ' ' || T()[i] === '\t') i++; return { p: i }; }
+        case '$': return { p: op ? le(pos) : lastOf(pos) };
+        case 'G': return { p: lineAt(hasCount ? n - 1 : Infinity), line: true };
+        case 'gg': return { p: lineAt(hasCount ? n - 1 : 0), line: true };
+        default: return null;
+      }
+    }
+    function lineSpan(a, b) { // whole lines containing [a,b], with trailing newline when present
+      let s = ls(Math.min(a, b)), e = le(Math.max(a, b)) + 1;
+      if (e > len()) { e = len(); if (s > 0 && T()[s - 1] === '\n' && s === e) s--; }
+      return [s, e];
+    }
+    function apply(op, a, b, line) {
+      let s = a, e = b;
+      if (line) { [s, e] = lineSpan(a, b); }
+      if (e < s) [s, e] = [e, s];
+      const text = T().slice(s, e);
+      if (op === 'y') { reg = { t: line && !text.endsWith('\n') ? text + '\n' : text, line }; pos = line ? Math.min(a, b) : s; if (line) pos = ls(pos); return enter('normal'); }
+      snap();
+      if (op === '>' || op === '<') {
+        const lines = T().slice(ls(Math.min(a, b)), le(Math.max(a, b))).split('\n').map(l => op === '>' ? (l ? '  ' + l : l) : l.replace(/^( {1,2}|\t)/, ''));
+        const s0 = ls(Math.min(a, b)); set(T().slice(0, s0) + lines.join('\n') + T().slice(le(Math.max(a, b))), s0); return enter('normal');
+      }
+      reg = { t: line && !text.endsWith('\n') ? text + '\n' : text, line };
+      if (op === 'c' && line) { const keep = text.endsWith('\n') ? '\n' : ''; set(T().slice(0, s) + keep + T().slice(e), s); return enter('insert'); }
+      set(T().slice(0, s) + T().slice(e), s);
+      if (op === 'c') return enter('insert');
+      pos = Math.min(s, lastOf(Math.min(s, len()))); enter('normal');
+    }
+    function paste(before) {
+      if (!reg.t) return; snap();
+      if (reg.line) {
+        const at = before ? ls(pos) : le(pos) + 1, atEnd = at > len();
+        const text = atEnd ? '\n' + reg.t.replace(/\n$/, '') : reg.t;
+        set(T().slice(0, Math.min(at, len())) + text + T().slice(Math.min(at, len())), atEnd ? len() + 1 : at);
+      } else {
+        const at = before || !T()[pos] || T()[pos] === '\n' ? pos : pos + 1;
+        set(T().slice(0, at) + reg.t + T().slice(at), at + reg.t.length - 1);
+      }
+      enter('normal');
+    }
+    function find(dir) {
+      if (!lastSearch) return;
+      let i = dir > 0 ? T().indexOf(lastSearch, pos + 1) : T().lastIndexOf(lastSearch, pos - 1);
+      if (i < 0) i = dir > 0 ? T().indexOf(lastSearch) : T().lastIndexOf(lastSearch);
+      if (i >= 0) { pos = i; sync(); }
+    }
+    function openCmd(ch) { prompt.textContent = ch; cmdBox.value = ''; cmdBox.parentElement.hidden = false; cmdBox.focus(); }
+    function closeCmd() { cmdBox.parentElement.hidden = true; ta.focus(); sync(); }
+    cmdBox.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCmd(); return; }
+      if (e.key !== 'Enter') return;
+      e.preventDefault(); const kind = prompt.textContent, text = cmdBox.value.trim(); closeCmd();
+      if (kind === '/') { lastSearch = text || lastSearch; find(1); return; }
+      if (/^\d+$/.test(text)) { pos = lineAt(+text - 1); return sync(); }
+      if (text === 'w') onWrite(); else if (text === 'q') onQuit(); else if (text === 'wq' || text === 'x') { onWrite(); onQuit(); }
+      else if (text) status('Not an editor command: ' + text);
+    });
+    function run(op, n, cmd, hasCount) {
+      const visual = mode === 'visual' || mode === 'vline';
+      if (visual) {
+        const line = mode === 'vline', a = Math.min(anchor, pos), b = Math.max(anchor, pos);
+        const act = { d: 'd', x: 'd', y: 'y', c: 'c', '>': '>', '<': '<', s: 'c' }[cmd];
+        if (act) return apply(act, a, line ? b : b + 1, line);
+        if (cmd === 'o') { [anchor, pos] = [pos, anchor]; return sync(); }
+        if (cmd === 'v' || cmd === 'V') { const m = cmd === 'v' ? 'visual' : 'vline'; return mode === m ? enter('normal') : (mode = m, sync()); }
+        const m = motion(cmd, n, hasCount, null); if (m) { pos = m.p; if (cmd !== 'j' && cmd !== 'k') want = pos - ls(pos); sync(); }
+        return;
+      }
+      if (op) {
+        if (cmd === op) { const end = lineAt(lineNo(pos) + n - 1); return apply(op, pos, end, true); }
+        const m = motion(cmd, n, hasCount, op); if (!m) return;
+        if (m.line) return apply(op, pos, m.p, true);
+        const a = Math.min(pos, m.p), b = Math.max(pos, m.p) + (m.incl ? 1 : 0);
+        return apply(op, a, b, false);
+      }
+      const m = motion(cmd, n, hasCount, null);
+      if (m) { pos = m.p; if (cmd !== 'j' && cmd !== 'k') want = pos - ls(pos); return sync(); }
+      switch (cmd[0]) {
+        case 'i': snap(); return enter('insert');
+        case 'a': snap(); pos = T()[pos] && T()[pos] !== '\n' ? pos + 1 : pos; return enter('insert');
+        case 'I': snap(); pos = ls(pos); return enter('insert');
+        case 'A': snap(); pos = le(pos); return enter('insert');
+        case 'o': snap(); { const e = le(pos); set(T().slice(0, e) + '\n' + T().slice(e), e + 1); } return enter('insert');
+        case 'O': snap(); { const s = ls(pos); set(T().slice(0, s) + '\n' + T().slice(s), s); } return enter('insert');
+        case 'x': return apply('d', pos, Math.min(le(pos), pos + n), false);
+        case 'X': return apply('d', Math.max(ls(pos), pos - n), pos, false);
+        case 's': return apply('c', pos, Math.min(le(pos), pos + n), false);
+        case 'D': return apply('d', pos, le(pos), false);
+        case 'C': return apply('c', pos, le(pos), false);
+        case 'S': return apply('c', pos, lineAt(lineNo(pos) + n - 1), true);
+        case 'Y': return apply('y', pos, lineAt(lineNo(pos) + n - 1), true);
+        case 'p': return paste(false);
+        case 'P': return paste(true);
+        case 'u': { const s = undo.pop(); if (!s) return; redo.push({ v: T(), p: pos }); set(s.v, s.p); return enter('normal'); }
+        case 'J': { const e = le(pos); if (e >= len()) return; snap(); const rest = T().slice(e + 1).replace(/^\s+/, ''); set(T().slice(0, e) + (e > ls(pos) && rest ? ' ' : '') + rest, e); return enter('normal'); }
+        case '~': { const c = T()[pos]; if (!c || c === '\n') return; snap(); const p0 = pos; set(T().slice(0, p0) + (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()) + T().slice(p0 + 1), p0); pos = Math.min(p0 + 1, lastOf(p0)); return enter('normal'); }
+        case 'r': { const c = cmd[1]; if (!c || !T()[pos] || T()[pos] === '\n') return; snap(); const p0 = pos; set(T().slice(0, pos) + c + T().slice(pos + 1), p0); return enter('normal'); }
+        case 'v': anchor = pos; return (mode = 'visual', sync());
+        case 'V': anchor = pos; return (mode = 'vline', sync());
+        case ':': return openCmd(':');
+        case '/': return openCmd('/');
+        case 'n': return find(1);
+        case 'N': return find(-1);
+      }
+      if (cmd === '>' || cmd === '<') return;
+    }
+    function key(e) {
+      if (!on) return;
+      if (mode === 'insert') {
+        if (e.key === 'Escape' || (e.ctrlKey && e.key === '[')) { e.preventDefault(); e.stopImmediatePropagation(); pos = Math.max(ls(ta.selectionStart), ta.selectionStart - 1); enter('normal'); }
+        return;
+      }
+      if (e.ctrlKey && e.key === 'r') { e.preventDefault(); const s = redo.pop(); if (s) { undo.push({ v: T(), p: pos }); set(s.v, s.p); enter('normal'); } return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      let k = e.key;
+      const named = { ArrowLeft: 'h', ArrowRight: 'l', ArrowUp: 'k', ArrowDown: 'j', Backspace: 'h' };
+      if (k === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); pending = ''; return mode === 'normal' ? sync() : enter('normal'); }
+      if (named[k]) k = named[k]; else if (k.length !== 1) return;
+      e.preventDefault();
+      pending += k;
+      const visual = mode === 'visual' || mode === 'vline';
+      let s = pending, i = 0;
+      const num = () => { const r = /^[1-9]\d*/.exec(s.slice(i)); if (r) { i += r[0].length; return +r[0]; } return null; };
+      const c1 = num(); let op = null, c2 = null;
+      if (!visual && s[i] && 'dcy<>'.includes(s[i])) { op = s[i++]; c2 = num(); }
+      const cmd = s.slice(i);
+      if (!cmd || cmd === 'g' || (cmd[0] === 'r' && cmd.length < 2)) return label();
+      pending = '';
+      if (cmd.length > 2 || (cmd.length === 2 && cmd !== 'gg' && cmd[0] !== 'r')) return label();
+      run(op, (c1 || 1) * (c2 || 1), cmd, c1 !== null || c2 !== null);
+      label();
+    }
+    ta.addEventListener('keydown', key);
+    ta.addEventListener('click', () => { if (on && mode !== 'insert') { pos = ta.selectionStart; want = pos - ls(pos); enter(mode === 'normal' ? 'normal' : mode); } });
+    return {
+      enable(v) { on = v; pending = ''; if (v) { pos = ta.selectionStart; want = pos - ls(pos); enter('normal'); } else { mode = 'insert'; ta.setSelectionRange(ta.selectionStart, ta.selectionStart); label(); } },
+      get on() { return on; }
+    };
+  }
+
+  const outline = $('#outline'), outlineText = $('#outline-text'), outlineStatus = $('#outline-status'), preview = $('#outline-preview');
+  let outlineDirty = false, outlineLoaded = false, outlineTimer, previewTimer;
+  async function saveOutline() {
+    clearTimeout(outlineTimer);
+    try {
+      const res = await fetch('slide.md', { method: 'PUT', body: outlineText.value, headers: { 'Content-Type': 'text/markdown' } });
+      if (!res.ok) throw new Error(res.status);
+      outlineDirty = false; outlineStatus.textContent = 'Saved ' + new Date().toLocaleTimeString(); outlineStatus.className = '';
+    } catch (err) { outlineStatus.textContent = 'Save failed: ' + err.message; outlineStatus.className = 'dirty'; }
+  }
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Small Markdown renderer for the preview pane: headings, paragraphs, nested lists,
+  // block quotes, fenced code, pipe tables, rules, and inline code/bold/italic/links/images.
+  // Front matter shows as a key/value block; HTML comments are hidden.
+  function inline(text) {
+    const codes = [];
+    let t = esc(text).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(`<code>${c}</code>`) - 1}\u0000`);
+    const safe = u => /^(https?:|mailto:|#|[\w./%~-]+$)/i.test(u) ? u : '#';
+    t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, u) => `<img alt="${alt}" src="${safe(u)}">`)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, u) => `<a href="${safe(u)}" target="_blank" rel="noopener">${label}</a>`)
+      .replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (_, a, b) => `<strong>${a || b}</strong>`)
+      .replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?!\w)|(^|[^\w])_([^_\s][^_]*)_(?!\w)/g, (_, p1, a, p2, b) => `${p1 || p2}<em>${a || b}</em>`);
+    return t.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[i]);
+  }
+  function renderMarkdown(src) {
+    const lines = src.replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n'), out = [];
+    let i = 0;
+    if (lines[0] === '---') {
+      const end = lines.indexOf('---', 1);
+      if (end > 0) {
+        out.push('<dl class="fm">' + lines.slice(1, end).filter(l => l.trim()).map(l => { const k = l.indexOf(':'); return k < 0 ? `<dd>${inline(l)}</dd>` : `<dt>${inline(l.slice(0, k))}</dt><dd>${inline(l.slice(k + 1).trim())}</dd>`; }).join('') + '</dl>');
+        i = end + 1;
+      }
+    }
+    const listRe = /^(\s*)([-*+]|\d+[.)])\s+(.*)/, isBlock = l => /^(#{1,6}\s|\s*([-*+]|\d+[.)])\s|>|```|~~~|\s*([-*_])\s*(\3\s*){2,}$|\|)/.test(l);
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      let m;
+      if (/^\s*(```|~~~)/.test(l)) {
+        const buf = []; i++;
+        while (i < lines.length && !/^\s*(```|~~~)/.test(lines[i])) buf.push(lines[i++]);
+        i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
+      } else if ((m = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l))) { out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; }
+      else if (/^\s*([-*_])\s*(\1\s*){2,}$/.test(l)) { out.push('<hr>'); i++; }
+      else if (/^>/.test(l)) {
+        const buf = []; while (i < lines.length && /^>/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+        out.push(`<blockquote>${renderMarkdown(buf.join('\n'))}</blockquote>`);
+      } else if (listRe.test(l)) {
+        const stack = []; // [{ tag, indent }]
+        while (i < lines.length && (m = listRe.exec(lines[i]))) {
+          const indent = m[1].replace(/\t/g, '  ').length, tag = /\d/.test(m[2]) ? 'ol' : 'ul';
+          while (stack.length && indent < stack.at(-1).indent) out.push(`</li></${stack.pop().tag}>`);
+          if (stack.length && indent === stack.at(-1).indent && tag !== stack.at(-1).tag) out.push(`</li></${stack.pop().tag}>`);
+          if (stack.length && indent === stack.at(-1).indent) out.push('</li>');
+          else if (!stack.length || indent > stack.at(-1).indent) { out.push(`<${tag}>`); stack.push({ tag, indent }); }
+          out.push(`<li>${inline(m[3])}`); i++;
+        }
+        while (stack.length) out.push(`</li></${stack.pop().tag}>`);
+      } else if (/^\|/.test(l) && /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(lines[i + 1] || '')) {
+        const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim()));
+        const head = cells(l); i += 2; const rows = [];
+        while (i < lines.length && /^\|/.test(lines[i])) rows.push(cells(lines[i++]));
+        out.push(`<table><thead><tr>${head.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+      } else {
+        const buf = [];
+        while (i < lines.length && lines[i].trim() && (!buf.length || !isBlock(lines[i]))) buf.push(lines[i++].trim());
+        out.push(`<p>${inline(buf.join(' '))}</p>`);
+      }
+    }
+    return out.join('');
+  }
+  const renderPreview = () => { preview.innerHTML = renderMarkdown(outlineText.value) || '<p class="empty">Nothing to render yet.</p>'; };
+  const renderPreviewSoon = () => { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 150); };
+
+  let vimPref = false;
+  try { vimPref = localStorage.getItem('present-results-vim') === '1'; } catch {}
+  const vim = createVim(outlineText, { onWrite: saveOutline, onQuit: () => closeOutline(true), status: t => { $('#vim-mode').textContent = t; } });
+  function setVim(on) {
+    vimPref = on; $('#vim-toggle').setAttribute('aria-pressed', String(on)); vim.enable(on);
+    try { localStorage.setItem('present-results-vim', on ? '1' : '0'); } catch {}
+  }
+  $('#vim-toggle').addEventListener('click', () => { setVim(!vim.on); outlineText.focus(); });
+
+  async function openOutline() {
+    outline.hidden = false; $('#outline-toggle').setAttribute('aria-pressed', 'true');
+    if (outlineLoaded) { outlineText.focus(); return renderPreview(); }
+    try {
+      const res = await fetch('slide.md', { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status);
+      outlineText.value = await res.text(); outlineText.disabled = false; outlineLoaded = true;
+      outlineStatus.textContent = ''; outlineText.focus(); setVim(vimPref); renderPreview();
+    } catch {
+      outlineStatus.textContent = 'Unavailable: run serve.py in the deck folder'; outlineStatus.className = 'dirty';
+    }
+  }
+  function closeOutline(force) {
+    if (outlineDirty && force === true) saveOutline();
+    outline.hidden = true; $('#outline-toggle').setAttribute('aria-pressed', 'false');
+  }
+  $('#outline-toggle').addEventListener('click', () => outline.hidden ? openOutline() : closeOutline());
+  $('#outline-close').addEventListener('click', () => closeOutline(true));
+  outlineText.addEventListener('input', () => {
+    outlineDirty = true; outlineStatus.textContent = 'Unsaved changes'; outlineStatus.className = 'dirty';
+    clearTimeout(outlineTimer); outlineTimer = setTimeout(saveOutline, 1200); renderPreviewSoon();
+  });
+  outlineText.addEventListener('keydown', e => { if (e.key === 'Escape' && !vim.on) closeOutline(true); });
+  // draggable centre divider
+  const divider = $('#outline-divider');
+  divider.addEventListener('pointerdown', e => {
+    divider.setPointerCapture(e.pointerId);
+    const move = ev => { const r = outline.querySelector('.split').getBoundingClientRect(); outline.style.setProperty('--split', `${Math.max(20, Math.min(80, (ev.clientX - r.left) / r.width * 100))}%`); };
+    const up = () => { divider.removeEventListener('pointermove', move); divider.removeEventListener('pointerup', up); };
+    divider.addEventListener('pointermove', move); divider.addEventListener('pointerup', up);
+  });
+
+  // ---- navigation, footers, present ----------------------------------------------------
+  previous.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  function setPresenting(on) {
+    presenting = on;
+    document.body.classList.toggle('presenting', on);
+    show(index); resize();
+  }
+  $('#present').addEventListener('click', () => {
+    setPresenting(true);
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && presenting) setPresenting(false); });
+  viewport.addEventListener('click', e => {
+    if (!presenting) return;
+    show(e.clientX < innerWidth / 4 ? index - 1 : index + 1);
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); if (outline.contains(event.target)) saveOutline(); else save(); return; }
+    if (event.key === 'Escape' && presenting) {
+      event.preventDefault(); setPresenting(false);
+      if (document.fullscreenElement) document.exitFullscreen();
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey ||
+        event.target.closest('a, button, input, textarea, select, [contenteditable]')) return;
+    const targets = { ArrowRight: index + 1, ArrowDown: index + 1,
+      ' ': index + 1, PageDown: index + 1, ArrowLeft: index - 1,
+      ArrowUp: index - 1, PageUp: index - 1, Home: 0, End: slides().length - 1 };
+    if (Object.hasOwn(targets, event.key)) {
+      event.preventDefault();
+      show(targets[event.key]);
+    }
+  });
+  window.addEventListener('load', () => fitSlide(active()));
+  document.fonts.ready.then(() => fitSlide(active()));
+  deck.querySelectorAll('img').forEach(img => img.addEventListener('load', () => { refit(); renderThumbs(); }));
+  renderThumbs(); resize(); show(0);
+  if (location.hash === '#present') setPresenting(true);
+})();
+</script>
+</body>
+</html>

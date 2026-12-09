@@ -1,0 +1,4 @@
+interface:
+  display_name: "Present Results"
+  short_description: "Build figures and an offline HTML presentation"
+  default_prompt: "Use Skill '$present-results' to build the figures and presentation for these results."

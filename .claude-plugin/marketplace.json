@@ -1,0 +1,22 @@
+{
+  "name": "xp-agent-skills",
+  "owner": {
+    "name": "Xiuqi Pan"
+  },
+  "description": "YuLab pipeline and XP analysis tool skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "xp-agent-skills",
+      "source": "./",
+      "description": "Skills for planning, implementing, integrating, and auditing YuLab pipelines, plus guidance for the XP analysis tools.",
+      "category": "bioinformatics",
+      "keywords": [
+        "yulab",
+        "pipeline",
+        "slurm",
+        "genomics",
+        "skills"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pipeline Finish"
+  short_description: "Install and interpret pipeline completion markers"
+  default_prompt: "Use Skill '$pipeline-finish' to add or interpret the completion markers for this job."

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCOPE_TITLE · Scope audit</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      line-height: 1.55;
+      color: #202c29;
+      background: #f5f7f4;
+    }
+
+    body { margin: 0; }
+
+    .audit-layout {
+      display: grid;
+      grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+      max-width: 94rem;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 3rem);
+    }
+
+    .audit-nav {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      display: grid;
+      gap: 0.25rem;
+      margin-top: 2rem;
+      padding: 0.45rem;
+      border: 1px solid #d2ddd6;
+      border-radius: 0.5rem;
+      background: #fff;
+    }
+
+    .audit-nav a {
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.3rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .audit-nav a:hover, .audit-nav a:focus-visible {
+      background: #edf4ee;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 48rem) {
+      .audit-layout { display: block; padding-inline: 0; }
+      .audit-nav {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 1rem 1rem 0;
+      }
+    }
+
+    header, main {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: 1.5rem clamp(1rem, 4vw, 3rem);
+    }
+
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin-block: 0 0.4rem; font-size: clamp(2rem, 5vw, 3.75rem); text-wrap: balance; }
+    section { margin-block-end: 2.5rem; scroll-margin-top: 1.5rem; }
+    a { color: #075a49; }
+    code { overflow-wrap: anywhere; }
+    li + li { margin-block-start: 0.35rem; }
+    .muted { color: #425751; }
+
+    .state {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.25rem;
+      background: #e8eeeb;
+      color: #354645;
+      font-weight: 650;
+    }
+
+    .state.healthy { background: #d9eee2; color: #0d532d; }
+    .state.active { background: #dcebf9; color: #15466e; }
+    .state.queued { background: #fff0d0; color: #654000; }
+    .state.failed { background: #f9e3e0; color: #752915; }
+
+    details {
+      margin-block-start: 0.8rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid #d2ddd6;
+      border-radius: 0.4rem;
+    }
+
+    summary { cursor: pointer; color: #075a49; font-weight: 650; }
+
+    article {
+      margin-block: 1rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid #d2ddd6;
+      border-radius: 0.5rem;
+      background: #fff;
+    }
+
+    article > :first-child { margin-block-start: 0; }
+
+    .glossary-children {
+      margin-inline-start: 0.5rem;
+      padding-inline-start: clamp(0.85rem, 2vw, 1.5rem);
+      border-inline-start: 2px solid #d2ddd6;
+    }
+
+    .glossary-scope + .glossary-scope { margin-block-start: 1.5rem; }
+    .glossary-scope :is(h3, h4, h5, h6) { margin-block: 1rem 0.5rem; }
+    .glossary-scope ol { padding-inline-start: 1.8rem; }
+    .glossary-shared li { scroll-margin-top: 1.5rem; }
+    .glossary-shared li:target { background: #e3f2eb; }
+    .glossary-references { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.65rem; }
+
+    .table-scroll {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #d2ddd6;
+      border-radius: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #d2ddd6;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    th { background: #edf4ee; }
+
+    .flow-graph {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #d2ddd6;
+      border-radius: 0.55rem;
+    }
+
+    .flow-graph svg { display: block; width: 100%; min-width: 54rem; }
+    .flow-graph a { cursor: pointer; }
+    .flow-graph a:focus-visible { filter: drop-shadow(0 0 3px #547f6d); }
+    .flow-graph .edge-target { fill: none; stroke: transparent; stroke-width: 17; }
+    .flow-graph .edge-line { fill: none; stroke: #557368; stroke-width: 2; pointer-events: none; }
+    .flow-graph .flow-edge circle { fill: #fff; stroke: #557368; stroke-width: 1.5; }
+    .flow-graph .edge-number {
+      fill: #24483c;
+      font-size: 12px;
+      font-weight: 750;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .flow-graph .flow-node rect { fill: #f7faf8; stroke: #9bb2a7; stroke-width: 1.2; }
+    .flow-graph .flow-node.step rect { fill: #e3f2eb; stroke: #547f6d; stroke-width: 1.4; }
+    .flow-graph text { pointer-events: none; }
+    .flow-graph .node-title { fill: #203d34; font-size: 15px; font-weight: 720; }
+    .flow-graph .node-role { fill: #435950; font-size: 12px; }
+    .flow-graph .flow-edge:focus-visible .edge-line,
+    .flow-graph .flow-edge:hover .edge-line { stroke: #075a49; stroke-width: 3.5; }
+    .flow-graph a:focus-visible rect, .flow-graph a:hover rect,
+    .flow-graph a:focus-visible circle, .flow-graph a:hover circle {
+      stroke: #075a49;
+      stroke-width: 3;
+    }
+
+    .flow-dialog {
+      box-sizing: border-box;
+      width: min(38rem, calc(100vw - 2rem));
+      max-height: 85vh;
+      padding: clamp(1.1rem, 4vw, 1.8rem);
+      color: #202c29;
+      border: 1px solid #9db5a9;
+      border-radius: 0.65rem;
+    }
+
+    .flow-dialog::backdrop { background: rgb(19 35 31 / 55%); }
+    .flow-dialog h3 { margin-top: 0; }
+    .flow-dialog dt { font-weight: 650; margin-top: 0.7rem; }
+    .flow-dialog dd { margin: 0.1rem 0 0; overflow-wrap: anywhere; }
+    .flow-dialog button { padding: 0.4rem 0.8rem; font: inherit; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="audit-layout">
+    <nav class="audit-nav" aria-label="Audit sections">
+      <a href="#jobs">Job status</a>
+      <a href="#aims">Aims</a>
+      <a href="#flow">Data flow</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+    <div>
+      <header>
+        <h1>SCOPE_TITLE</h1>
+      </header>
+      <main>
+        <section id="jobs" aria-labelledby="jobs-title">
+          <h2 id="jobs-title">Job status</h2>
+          <!-- AUDIT_JOBS -->
+        </section>
+        <section id="aims" aria-labelledby="aims-title">
+          <h2 id="aims-title">Aims</h2>
+          <!-- AUDIT_AIMS -->
+        </section>
+        <section id="flow" aria-labelledby="flow-title">
+          <h2 id="flow-title">Data flow</h2>
+          <!-- AUDIT_FLOW -->
+        </section>
+        <section id="glossary" aria-labelledby="glossary-title">
+          <h2 id="glossary-title">Glossary</h2>
+          <!-- AUDIT_GLOSSARY -->
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="flow-dialog" id="flow-dialog" aria-labelledby="flow-dialog-title">
+    <h3 id="flow-dialog-title"></h3>
+    <div id="flow-dialog-content"></div>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </dialog>
+  <script>
+    const flowDialog = document.getElementById('flow-dialog');
+    let flowTrigger;
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('[data-flow-title]');
+      if (!link) return;
+      const target = link.getAttribute('href').slice(1);
+      const details = document.getElementById(target);
+      if (!(details instanceof HTMLTemplateElement)) return;
+      event.preventDefault();
+      flowTrigger = link;
+      document.getElementById('flow-dialog-title').textContent = link.dataset.flowTitle;
+      document.getElementById('flow-dialog-content').replaceChildren(details.content.cloneNode(true));
+      flowDialog.showModal();
+    });
+
+    flowDialog.addEventListener('close', () => flowTrigger?.focus());
+  </script>
+</body>
+</html>

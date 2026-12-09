@@ -1,0 +1,129 @@
+# Specification
+
+Serve as the specification stage of [plan writing](plan-writing.md), or as a standalone
+revision of one specification. Create or update the durable
+`spec/<script_name>.md` contract for one small local script from settled
+conversation context. A new spec normally follows
+[interface decisions](interface-decisions.md) in the same conversation, including a gap check that needed
+no questions; an existing spec can be revised directly from the current
+conversation without a fresh grill or handoff. This stage requires installed
+`/scope-modeling` and `/xiuqi-engineering-guide`; if either is unavailable,
+name it and report that specification writing is blocked. Synthesize settled decisions
+and ask only about unresolved requirements that materially affect the contract.
+
+After establishing the owning scope under step 1, proceed automatically through spec writes,
+minor PLAN corrections defined in step 3, commits, and handoff cleanup.
+No additional confirmation is needed for these steps.
+
+Apply the "Minimal design" section of `/formulating-plan` when
+synthesizing requirements and acceptance criteria; preserve explicitly settled
+requirements.
+
+## Steps
+
+1. **Pin the script.** Pin the owning scope under
+   the "Pin the scope" section of `/scope-modeling`.
+   Then identify the PLAN, Local Scripts entry,
+   `.scratch/handoffs/<script_name>.md`, intended spec, implementation path,
+   and test seam. Read the PLAN, existing spec and handoff when present, and
+   the top-level repository's state named by the PLAN frontmatter. Choose the
+   evidence-gathering path:
+
+   - New specification: inspect the relevant existing code and tests needed to
+     establish the complete interface and acceptance criteria.
+   - Existing specification: identify the requested requirement changes from
+     the conversation and map them to affected interfaces, behavior, and
+     acceptance criteria. Inspect supporting code and tests for those changes;
+     reuse previously inspected evidence while its sources remain unchanged.
+     Expand inspection when evidence is incomplete or a contradiction affects
+     other requirements. Preserve settled requirements outside the change.
+
+   Done when: every proposed requirement traces to the conversation, existing spec, PLAN, or inspected
+   evidence, and unrelated worktree changes are identified and preserved.
+
+2. **Check the local boundary.** Apply the
+   "Local program boundary" section of `/formulating-plan`
+   to the public interface, supporting modules, and shared code. Keep acceptance criteria at the public interface; private
+   helper files do not each require a separate specification. Confirm shared-code
+   ownership and cross-scope dependencies against the PLAN. If the boundary
+   calls for an external tool or ownership remains unresolved, return the
+   specific PLAN gap to [plan writing](plan-writing.md) and keep the handoff intact.
+   Done when: the public interface and ownership are clear or the exact PLAN gap
+   has been reported.
+
+3. **Synthesize the spec and minor PLAN corrections.** Use this compact spec
+   structure:
+
+   ```markdown
+   # Local script: <script_name>
+
+   ## Status
+   Ready
+
+   ## PLAN contract
+   <Link to the owning PLAN and identify the Local Scripts entry and named
+   artifacts this script consumes and produces.>
+
+   ## Interface
+   <Document the entrypoint, arguments, inputs, outputs, errors, side effects,
+   and runtime dependencies. Define the exact format of each artifact this script
+   owns. For an artifact defined elsewhere, reference its authoritative contract.>
+
+   ## Required behavior
+   <observable behavior and invariants>
+
+   ## Acceptance criteria
+   <behavior checks through the confirmed public seam under test/>
+
+   ## Change Log
+   - <YYYY-MM-DD>: Specified the local script interface.
+   ```
+
+   Follow the "Python and Bash responsibilities" section of `/xiuqi-engineering-guide`.
+   Specify explicit input/output paths and parameters for intended reuse, leaving
+   run-specific values and runtime path resolution to Bash. Keep computation
+   independent of the scope directory layout and retain intrinsic constants in
+   Python. For existing specifications, identify any required interface revision
+   explicitly and apply the status rules below.
+   Apply every interface design rule in `/xiuqi-engineering-guide`. Preserve an
+   existing spec's unchanged requirements and Change Log. Update it in place using the
+   settled changes in context, revising all affected interface, behavior, and
+   acceptance sections so the result is one coherent current contract. Explicit
+   user revisions supersede earlier decisions; surface unresolved contradictions
+   instead of silently choosing a side. Add a dated Change Log entry describing
+   the revision while retaining earlier implementation entries. If revised
+   requirements need implementation or renewed acceptance checks, change
+   `Implemented` to `Ready`; a wording-only correction that leaves the implemented
+   contract unchanged retains `Implemented`. New specs and settled revisions of
+   `Draft` or `Ready` specs use `Ready`. If the settled local interface requires only a
+   minor clarification to its owning PLAN entry, include that PLAN edit
+   alongside the spec. A minor correction may clarify the local capability,
+   spec path, or artifact wording without changing scope boundaries,
+   dependencies, deliverables, or scientific intent; larger changes remain a
+   PLAN gap for [plan writing](plan-writing.md).
+   Done when: the spec completely defines the interface and every
+   acceptance criterion is observable through the same seam callers use, and
+   any minor PLAN correction is identified precisely.
+
+4. **Write and commit automatically.** Write the spec with the status determined
+   in step 3 and apply any minor PLAN correction. Before committing, review
+   the complete resulting specification for consistency across its PLAN contract,
+   interface, behavior, acceptance criteria, status, and Change Log. Reuse valid
+   supporting evidence and resolve contradictions before completion. Make one
+   specification commit in the top-level repository, following the Git guide in
+   `/scope-modeling`, with `feat(spec): specify <script_name>` for creation or
+   `feat(spec): update <script_name>` for revision, and push. Keep it separate
+   from any PLAN commit. Preserve unrelated staged and unstaged changes.
+   Done when: the committed spec has the appropriate status, the spec and any
+   corrected PLAN are clean,
+   and the commit contains no unrelated files.
+
+5. **Close the handoff.** Delete the ignored
+   `.scratch/handoffs/<script_name>.md`, when present, only after step 4 succeeds.
+   Return the committed spec to the planning inventory. After eligible specs
+   are complete, apply the branch readiness check in [plan writing](plan-writing.md#steps).
+   Report the commit, resulting status, and any minor PLAN correction.
+   For a spec that remains `Implemented`, report the documentation update and
+   spec path without starting an implementation handoff.
+   Done when: the temporary handoff is absent and the exact spec path and
+   appropriate next step are reported.

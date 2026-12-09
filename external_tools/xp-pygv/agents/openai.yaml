@@ -1,0 +1,4 @@
+interface:
+  display_name: "XP PyGV"
+  short_description: "Build genome browser figures with PyGV"
+  default_prompt: "Use Skill '$xp-pygv' to plot these genomic intervals as a genome browser figure."

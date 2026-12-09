@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCOPE_TITLE · Data flow options</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      color: #202c29;
+      background: #f5f7f4;
+    }
+
+    body { margin: 0; }
+
+    .deck-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem clamp(1rem, 3vw, 2rem);
+      border-bottom: 1px solid #d2ddd6;
+      background: #fff;
+    }
+
+    .deck-bar strong { margin-inline-end: auto; }
+    .deck-bar button, .deck-bar a {
+      padding: 0.35rem 0.7rem;
+      border: 1px solid #9bb2a7;
+      border-radius: 0.3rem;
+      background: #fff;
+      color: #075a49;
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .deck-bar a[aria-current="true"] { background: #e3f2eb; border-color: #075a49; }
+    .deck-bar :is(button, a):is(:hover, :focus-visible) { background: #edf4ee; }
+
+    .slide {
+      display: none;
+      box-sizing: border-box;
+      max-width: 80rem;
+      min-height: calc(100vh - 3.5rem);
+      margin-inline: auto;
+      padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem;
+    }
+
+    .slide.current { display: block; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin-block: 0 0.6rem; font-size: clamp(1.7rem, 4vw, 2.6rem); text-wrap: balance; }
+    h2 { margin-block: 1.4rem 0.5rem; font-size: 1.15rem; }
+    code { overflow-wrap: anywhere; }
+    li + li { margin-block-start: 0.3rem; }
+    .muted { color: #425751; }
+    .lede { max-width: 60rem; font-size: 1.1rem; }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+      gap: 1rem;
+    }
+
+    .panel {
+      padding: 0.9rem 1.1rem;
+      border: 1px solid #d2ddd6;
+      border-radius: 0.5rem;
+      background: #fff;
+    }
+
+    .panel > :first-child { margin-block-start: 0; }
+    .panel > :last-child { margin-block-end: 0; }
+
+    .counts { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; list-style: none; }
+    .counts li { margin: 0; padding: 0.4rem 0.8rem; border-radius: 0.4rem; background: #e8eeeb; }
+    .counts b { font-size: 1.3rem; }
+
+    .tag {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.25rem;
+      background: #e8eeeb;
+      color: #354645;
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+
+    .tag.removed { background: #f9e3e0; color: #752915; }
+    .tag.added { background: #d9eee2; color: #0d532d; }
+    .tag.changed { background: #fff0d0; color: #654000; }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid #d2ddd6;
+      border-radius: 0.4rem;
+      background: #fff;
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: start; }
+    th, td {
+      padding: 0.5rem 0.7rem;
+      border-bottom: 1px solid #d2ddd6;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    th { background: #edf4ee; }
+
+    .flow-graph { overflow-x: auto; }
+    .flow-graph svg { display: block; width: 100%; min-width: 30rem; }
+    .flow-graph .flow-node rect { fill: #f7faf8; stroke: #9bb2a7; stroke-width: 1.2; }
+    .flow-graph .flow-node.raw rect { fill: #e6eef8; stroke: #55749b; }
+    .flow-graph .flow-node.summary rect { fill: #efe9f7; stroke: #77619b; }
+    .flow-graph .flow-node.changed rect { stroke: #a56a00; stroke-width: 2.6; }
+    .flow-graph .flow-node.crowded rect { stroke: #a43a22; stroke-width: 2.6; stroke-dasharray: 2 3; }
+    .flow-graph .node-title { fill: #203d34; font-size: 14px; font-weight: 720; }
+    .flow-graph .node-role { fill: #435950; font-size: 11px; }
+    .flow-graph .edge-line { fill: none; stroke: #557368; stroke-width: 2; }
+    .flow-graph .edge-line.removed { stroke: #a43a22; stroke-dasharray: 6 5; }
+    .flow-graph .edge-line.added { stroke: #0d7a43; stroke-width: 3; }
+    .flow-graph .edge-label { fill: #24483c; font-size: 11px; text-anchor: middle; }
+
+    @media print {
+      .deck-bar { display: none; }
+      .slide { display: block; min-height: auto; break-after: page; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="deck-bar" aria-label="Slides">
+    <strong>SCOPE_TITLE · Data flow options</strong>
+    <button type="button" id="deck-prev">Previous</button>
+    <span id="deck-links"></span>
+    <button type="button" id="deck-next">Next</button>
+  </nav>
+
+  <main>
+    <section class="slide" id="deliverables" data-nav="Deliverables" aria-labelledby="deliverables-title">
+      <h1 id="deliverables-title">Confirmed final deliverables</h1>
+      <p class="lede">Every option keeps these unchanged.</p>
+      <!-- DECK_DELIVERABLES -->
+    </section>
+
+    <section class="slide" id="current" data-nav="Current" aria-labelledby="current-title">
+      <h1 id="current-title">Current data flow</h1>
+      <!-- DECK_CURRENT -->
+    </section>
+
+    <!-- Repeat this section once per option, with ids option-1, option-2, ... -->
+    <section class="slide" id="option-OPTION_NUMBER" data-nav="Option OPTION_NUMBER" aria-labelledby="option-OPTION_NUMBER-title">
+      <h1 id="option-OPTION_NUMBER-title">Option OPTION_NUMBER: OPTION_TITLE</h1>
+      <p class="lede">OPTION_SUMMARY</p>
+      <ul class="counts"><!-- OPTION_COUNTS --></ul>
+      <div class="columns">
+        <div class="panel">
+          <h2>Before</h2>
+          <div class="flow-graph"><!-- OPTION_BEFORE_GRAPH --></div>
+        </div>
+        <div class="panel">
+          <h2>After</h2>
+          <div class="flow-graph"><!-- OPTION_AFTER_GRAPH --></div>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="panel">
+          <h2>Subscope workflow changes</h2>
+          <!-- OPTION_WORKFLOW_CHANGES -->
+        </div>
+        <div class="panel">
+          <h2>Handoff contract changes</h2>
+          <!-- OPTION_CONTRACT_CHANGES -->
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Cost and risk</h2>
+        <!-- OPTION_COST -->
+      </div>
+    </section>
+
+    <section class="slide" id="compare" data-nav="Compare" aria-labelledby="compare-title">
+      <h1 id="compare-title">Compare and choose</h1>
+      <!-- DECK_COMPARISON -->
+    </section>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const links = document.getElementById('deck-links');
+
+    for (const slide of slides) {
+      const link = document.createElement('a');
+      link.href = `#${slide.id}`;
+      link.textContent = slide.dataset.nav;
+      links.append(link, ' ');
+    }
+
+    function show() {
+      const index = Math.max(0, slides.findIndex((slide) => `#${slide.id}` === location.hash));
+      slides.forEach((slide, i) => slide.classList.toggle('current', i === index));
+      links.querySelectorAll('a').forEach((link, i) => link.setAttribute('aria-current', String(i === index)));
+      scrollTo(0, 0);
+      return index;
+    }
+
+    function move(step) {
+      const next = slides[show() + step];
+      if (next) location.hash = next.id;
+    }
+
+    document.getElementById('deck-prev').addEventListener('click', () => move(-1));
+    document.getElementById('deck-next').addEventListener('click', () => move(1));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') move(1);
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') move(-1);
+    });
+    addEventListener('hashchange', show);
+    show();
+  </script>
+</body>
+</html>

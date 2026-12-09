@@ -1,0 +1,6 @@
+interface:
+  display_name: "Summarize Job"
+  short_description: "Audit a scope's jobs and deliverables"
+  default_prompt: "Use Skill '$summarize-job' to audit the jobs and deliverables of this scope."
+policy:
+  allow_implicit_invocation: false

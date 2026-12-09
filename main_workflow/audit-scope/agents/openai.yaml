@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Scope"
+  short_description: "Review PLANs and job status in one HTML page"
+  default_prompt: "Use $audit-scope to create an HTML review of this scope's PLANs and job status at the save path I provide."

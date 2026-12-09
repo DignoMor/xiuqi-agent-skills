@@ -1,0 +1,6 @@
+interface:
+  display_name: "Xiuqi Clean-up"
+  short_description: "Sweep a workspace for retired skill artifacts and stale scratch"
+  default_prompt: "Use Skill '$xiuqi-clean-up' to sweep this workspace for retired artifacts and stale scratch."
+policy:
+  allow_implicit_invocation: false

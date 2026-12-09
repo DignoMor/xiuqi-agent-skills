@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve Scope"
+  short_description: "Simplify a scope's data flow or clean up stale items"
+  default_prompt: "Use $improve-scope on this scope. Ask me whether to review its data flow, clean up stale items, or both."

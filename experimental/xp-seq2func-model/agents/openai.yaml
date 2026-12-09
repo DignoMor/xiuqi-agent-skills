@@ -1,0 +1,6 @@
+interface:
+  display_name: "XP Seq2Func Model"
+  short_description: "Run and configure sequence-to-function models"
+  default_prompt: "Use Skill '$xp-seq2func-model' to configure and run this sequence-to-function task."
+policy:
+  allow_implicit_invocation: false

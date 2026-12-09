@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xiuqi Engineering Guide"
+  short_description: "Design and coding guidelines for local scripts"
+  default_prompt: "Use Skill '$xiuqi-engineering-guide' to design or review this local script."

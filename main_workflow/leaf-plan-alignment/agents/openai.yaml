@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leaf Plan Alignment"
+  short_description: "Align one pipeline leaf to its plan and specs"
+  default_prompt: "Use Skill '$leaf-plan-alignment' to align this leaf to its plan and specs."

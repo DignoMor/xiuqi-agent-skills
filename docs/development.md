@@ -1,0 +1,44 @@
+# Development
+
+How the repository is organized and which invariants every change keeps.
+Branching and releases are in [version-control.md](version-control.md).
+
+## Layout
+
+| Folder | Contents |
+| --- | --- |
+| `external_tools/` | Guidance for the XP analysis tools |
+| `main_workflow/` | YuLab pipeline planning, implementation, and audit workflows |
+| `experimental/` | Work-in-progress skills and skills that depend on private tools, installed like the others (see [experimental/README.md](../experimental/README.md)) |
+
+Every skill has `SKILL.md` and `agents/openai.yaml`. A skill that sets
+`disable-model-invocation: true` also sets
+`policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
+`.claude-plugin/plugin.json` lists every skill in the repository, so a plain
+`npx skills add` installs all of them; add or remove entries there when skills
+change.
+
+## Skill metadata
+
+Skill metadata is authored for `npx skills`: each skill's `SKILL.md`
+frontmatter is the source of truth, and `npx skills` installs and updates track
+`main`. `.claude-plugin/plugin.json` decides which skills `npx skills` and the
+plugin installers install; `agents/openai.yaml` mirrors the frontmatter for
+Codex and must not contradict it.
+
+## Checks
+
+Run `python3 scripts/check_skills.py` before every commit that touches a skill
+and before cutting a release. It verifies the invariants on this page: the
+`plugin.json` skill list, `SKILL.md` frontmatter, the `agents/openai.yaml`
+invocation policy, relative Markdown links, and `/<name>` skill references. It exits non-zero and prints one line per problem.
+
+Keep relative Markdown links inside the skill that ships the linked file.
+Refer to other skills by installed name (for example `/scope-modeling`) and
+name any needed file relative to that skill's directory. Use a web link for
+the repository README.
+
+Run `python3 scripts/check_skills.py --check-install` to smoke-test the
+packaging with `npx`. It tests a full install and an explicit
+`align-to-plan`-only install in separate temporary workspaces, then checks
+links in the installed copies.

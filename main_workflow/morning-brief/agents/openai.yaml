@@ -1,0 +1,4 @@
+interface:
+  display_name: "Morning Brief"
+  short_description: "Audit recently ended pipeline jobs by scope"
+  default_prompt: "Use Skill '$morning-brief' to review the jobs that ended yesterday and today."

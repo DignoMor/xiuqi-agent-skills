@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scope Modeling"
+  short_description: "Apply YuLab pipeline scope semantics"
+  default_prompt: "Use Skill '$scope-modeling' to interpret the scopes and ownership in this pipeline."
