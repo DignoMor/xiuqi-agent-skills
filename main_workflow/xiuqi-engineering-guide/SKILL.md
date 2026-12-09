@@ -23,7 +23,9 @@ covers the rest.
 Local Python programs expose reusable interfaces through explicit input paths,
 output paths, and meaningful parameters. Keep dataset selections, scope-specific
 paths, analysis thresholds, model selections, and orchestration in Bash templates
-and substitution lists. Resolve abstract data paths in Bash at runtime and pass
+and substitution lists. When a workflow step is useful to run independently and
+has clear inputs and outputs, prefer giving it its own CLI so Bash can compose
+it with other tools. Resolve abstract data paths in Bash at runtime and pass
 resolved paths to Python. Python owns computation and necessary input validation,
 independently of the pipeline directory layout. Keep intrinsic algorithm
 constants in Python; parameterize values that vary across intended uses. A
