@@ -19,6 +19,10 @@ installs every skill twice.
 - Claude Code: `claude plugin marketplace add DignoMor/xiuqi-agent-skills`, then
   `claude plugin install xp-agent-skills@xp-agent-skills`.
 
+**Experimental skills are not ready for public use.** A full install includes
+the skills in `experimental/`. These skills are still in development or depend
+on private tools.
+
 ### 2. Set up the workspace
 
 Run `/setup-xiuqi-workspace` once in each workspace. It installs the shared
