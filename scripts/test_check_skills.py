@@ -1,0 +1,34 @@
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+class SkillNameTests(unittest.TestCase):
+    def test_duplicate_installed_name_across_groups(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            checker = root / "scripts/check_skills.py"
+            checker.parent.mkdir()
+            shutil.copyfile(Path(__file__).with_name(checker.name), checker)
+            paths = ["experimental/example", "main_workflow/example"]
+            for path in paths:
+                skill = root / path
+                (skill / "agents").mkdir(parents=True)
+                (skill / "agents/openai.yaml").write_text('interface: {}\n')
+                (skill / "SKILL.md").write_text(
+                    "---\nname: example\ndescription: Example skill\n---\n"
+                )
+            manifest = root / ".claude-plugin/plugin.json"
+            manifest.parent.mkdir()
+            manifest.write_text(json.dumps({"skills": ["./" + path for path in paths]}))
+            result = subprocess.run([sys.executable, checker], capture_output=True, text=True)
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("duplicate installed skill name `example`", result.stdout)
+        for path in paths:
+            self.assertIn(path, result.stdout)
