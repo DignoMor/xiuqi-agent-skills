@@ -9,8 +9,9 @@ Two branches are persistent. Never delete, rename, or force-push either.
 | `main` | Released versions only. Installs and updates through `npx skills` and the plugin installers track it. | Release pull requests from `dev` |
 | `dev` | The next release in progress | Pull requests from topic branches |
 
-- Every change goes through a pull request to `dev` first. Branch topic branches from `dev` and
-  open their pull requests against `dev`.
+- Before starting each new feature, fetch the latest `dev` and create a fresh
+  topic branch from `origin/dev`. When the change is ready, open a pull request
+  targeting `dev`. All changes reach `dev` through pull requests.
 - Commit to `main` only by merging a release pull request. A fix for a
   released version also goes through `dev` and a patch release.
 

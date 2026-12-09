@@ -5,10 +5,12 @@ description: Create a standalone HTML review of a scope's PLAN aims, data flow, 
 
 # Audit Scope
 
-Use the save location supplied by the user or calling workflow. For standalone
-requests, accept `--output <html-path>` or a save location given in prose.
-Ask for a location if one is missing. If the location is a directory, save
-`scope-audit.html` there. When called by am-i-crazy, use the output path it supplies.
+Save the report in the owning top-level scope's gitignored `.artifacts/`
+directory, shared by all its subscopes. Resolve the top-level scope from
+the nearest PLAN's `top_level_scope`, using the scope repository root for
+older PLANs without that field. Create the directory as needed. Name the
+report `<scope_name>_audit_<YYYYMMDD>.html` using the reviewed scope's
+directory name and the local audit date, for example `5-MRE_audit_20261209.html`.
 
 Use the requested scope directory or PLAN file. For a directory, read its PLAN
 and active descendant PLANs, skipping `.archive/`, `.artifacts/`, and

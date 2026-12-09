@@ -40,6 +40,6 @@ decisions and commit the required specifications using the linked procedures.
 Finish with the branch readiness check in plan-writing step 10 and report the alignment handoff.
 Before the final response, including a plans-only finish, run
 `/audit-scope` on the working scope again, now with job status. Save the HTML
-to `<working scope>/.artifacts/scope-audit.html`, replacing the approval page,
+using the same dated path as the approval page,
 and include its absolute path in the handoff. If `/audit-scope` is unavailable, report it as the missing skill
 for the final HTML audit and include any completed planning work in the handoff.
