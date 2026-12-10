@@ -64,16 +64,22 @@ requirements.
    artifacts this script consumes and produces.>
 
    ## Interface
-   <Document the entrypoint, arguments, errors, side effects, and runtime dependencies.
+   <State what one invocation covers, which inputs belong together and why, and
+   what it publishes. Identify current, stale, or preserved outputs after each
+   relevant outcome, including failure and rerun. For outputs consumed together,
+   say when the complete set is consistent. Use a sentence or two for a simple
+   contract or a compact outcome table when the caller must distinguish cases.
+
+   Follow with a runnable example showing the entrypoint and grouped inputs.
+
+   Define the arguments, error diagnostics, side effects, and runtime dependencies.
    Inputs: Link each input to its authoritative definition, using upstream format
    documentation for external formats. Name the fields, keys, ordering, or other
    guarantees this script relies on. Put decisions about how to use the data
    under Required behavior.
    Outputs: Give each artifact this script owns a heading consumers can link
    to directly. Under it, define the artifact's exact format and meaning.
-   Link to the authoritative definition for outputs owned elsewhere.
-   State which outputs a caller can consume after a failure or rerun, including
-   whether files consumed together still form a complete, consistent set.>
+   Link to the authoritative definition for outputs owned elsewhere.>
 
    ## Required behavior
    <observable behavior and invariants>

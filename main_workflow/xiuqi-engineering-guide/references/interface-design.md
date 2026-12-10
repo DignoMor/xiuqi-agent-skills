@@ -28,10 +28,16 @@
   - an Interface section that grows with each revision. Ask what capability
     the new argument serves and whether it belongs to this script.
 
-- **Write down the whole interface.** The spec's Interface section answers
-  each of these, with `None` where it does not apply:
-  - **Unit of work**: what one invocation covers, such as one target or one
-    batch.
+- **Open with the caller’s decisions.** Say what one invocation covers, which
+  inputs belong together and why, and which outputs it publishes. Explain
+  whether a rerun overwrites or resumes, what signals completion, and what a
+  caller can read after failure. Use short prose for a single outcome rule or
+  a compact table when modes or outcomes change what is safe to consume.
+  Follow immediately with an invocation showing the input grouping. When
+  revising a spec, move existing guarantees here and remove their old wording.
+
+- **Define the details once.** After the command, document arguments and cover
+  the remaining interface details, with `None` where inapplicable:
   - **Inputs**: link to each artifact’s authoritative definition, using upstream
     documentation for externally defined formats. Identify the fields, keys,
     ordering, or other guarantees this consumer needs. Put its decisions about
@@ -43,10 +49,7 @@
     inputs and in outputs.
   - **Determinism**: whether the same inputs give byte-identical outputs, and
     the seed argument when randomness is involved.
-  - **Failure**: non-zero exit, a diagnostic identifying what failed, and which
-    outputs a caller can safely consume after failure.
-  - **Rerun**: whether a second run overwrites or resumes, and what marks a
-    unit as complete and safe to consume.
+  - **Errors**: give the nonzero exit status and diagnostic identifying what failed.
   - **Side effects**: network access and anything written outside the output
     location.
 
@@ -74,6 +77,35 @@
 - **Compare two shapes.** When an interface choice is consequential and two
   shapes are plausible, show a minimal invocation of each in the question and
   recommend one by these rules.
+
+## Example Interface openings
+
+### Batch counter
+
+Pass all labeled populations for one report in a single invocation because the
+report includes their combined count. A successful run replaces the report at
+the requested path. Invalid input leaves the previous report safe to read.
+
+```bash
+python count.py --population north=north.tsv --population south=south.tsv --report counts.tsv
+```
+
+### Multi-mode query
+
+Run once per query and checkpoint, using a dedicated output directory for that
+pair. Every successful run replaces the metadata. Score mode also replaces the
+score table, including when a rerun finds zero matches.
+
+| Outcome | What the workflow can consume |
+| --- | --- |
+| Score mode, zero matches | Current metadata and a current, header-only score table |
+| Score mode, matches | Current metadata and a current score table with one row per match |
+| Metadata-only mode | Current metadata only. Any score table on disk belongs to an earlier run. |
+| Nonzero exit | Skip the directory until a successful rerun, then use the row for that outcome. |
+
+```bash
+python query.py --query query.tsv --checkpoint model.ckpt --mode score --out-dir results/q1
+```
 
 ## Worked example
 
