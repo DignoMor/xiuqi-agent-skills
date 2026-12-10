@@ -10,7 +10,7 @@ Temporary folder: `.xp-agent-skills/tmp/` at the workspace root.
 ## Temporary files
 
 A temporary file is one an agent or skill writes only to get its current task
-done: no PLAN, specification, or skill names it as a deliverable, record, or
+done: no PLAN, local script API contract, or skill names it as a deliverable, record, or
 evidence, and deleting it after the task loses nothing. Examples:
 
 - captured command output, such as a workspace scan, a job record snapshot,

@@ -1,6 +1,6 @@
 # Plan writing
 
-An analysis plan is a self-contained execution model: it states the question,
+The PLAN is the scope-level spec. As a self-contained execution model, it states the question,
 the evidence available, the decisions already made, the ordered work, and the
 contracts connecting that work. It separates known facts from unresolved
 questions so another agent can execute it without reconstructing its context.

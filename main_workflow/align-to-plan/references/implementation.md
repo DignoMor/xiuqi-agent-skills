@@ -7,7 +7,7 @@ completion contract.
 
 ## Steps
 
-Load `/scope-modeling` for PLAN/spec ownership and the runtime contract, and
+Load `/scope-modeling` for ownership of the PLAN and local script API contract and the runtime contract, and
 `/xiuqi-engineering-guide` for interface design and the coding guidelines.
 
 Apply the "Minimal design" section of `/xiuqi-engineering-guide` during

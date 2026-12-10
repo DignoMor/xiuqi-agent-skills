@@ -3,7 +3,7 @@
 Load `/scope-modeling` and `/xiuqi-engineering-guide`. Read the data flow of the
 requested scope, then propose ways to simplify it by adjusting subscope
 workflows and data handoff contracts. This review proposes; `/am-i-crazy`
-decides and writes. Leave plans, specs, scripts, tests, workflow sources, data,
+decides and writes. Leave PLANs, local script API contracts, scripts, tests, workflow sources, data,
 and Git state untouched. The only files this review writes are its own
 **option files** under `<working scope>/.scratch/improve-scope/`:
 
@@ -97,7 +97,7 @@ intermediate scope pass through files it does not use.
      summary; edge counts before and after and the crowded scopes resolved;
      before and after graphs; each affected subscope's workflow change; each
      affected handoff contract as it is now and as proposed; and the cost: the
-     PLANs, specs, scripts, and tests to revise, data to regenerate, and what
+     PLANs, local script API contracts, scripts, and tests to revise, data to regenerate, and what
      could go wrong.
    - **Compare** — one table row per option plus a "Keep the current flow"
      row, with edge count, crowded scopes remaining, scopes touched, rework,
@@ -126,7 +126,7 @@ intermediate scope pass through files it does not use.
      - every edge removed, added, or rerouted;
      - each affected subscope's workflow as it is now and as proposed;
      - each affected handoff contract as it is now and as proposed;
-     - the PLANs, specs, scripts, tests, and existing data the change touches,
+     - the PLANs, local script API contracts, scripts, tests, and existing data the change touches,
        including `Implemented` specs and finished runs that would need rework;
      - contradictions, `OPEN:` items, and unresolved facts from step 1;
      - the options not chosen, each with one line on why; and
