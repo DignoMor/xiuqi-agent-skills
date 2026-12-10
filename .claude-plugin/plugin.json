@@ -1,12 +1,11 @@
 {
   "name": "xp-agent-skills",
   "version": "1.0.0",
-  "description": "Skills for planning, implementing, integrating, and auditing YuLab pipelines, plus guidance for the XP analysis tools.",
+  "description": "Skills for planning, implementing, integrating, and auditing analyses, plus guidance for the XP analysis tools.",
   "author": {
     "name": "Xiuqi Pan"
   },
   "keywords": [
-    "yulab",
     "pipeline",
     "slurm",
     "genomics",

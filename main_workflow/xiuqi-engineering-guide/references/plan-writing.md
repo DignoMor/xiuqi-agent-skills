@@ -6,7 +6,7 @@ contracts connecting that work. It separates known facts from unresolved
 questions so another agent can execute it without reconstructing its context.
 
 Use [PLAN_TEMPLATE.md](PLAN_TEMPLATE.md) as the canonical plan structure.
-When the plan describes YuLab pipeline scopes, load `/scope-modeling` and apply
+When the plan describes analysis scopes, load `/scope-modeling` and apply
 its domain semantics.
 
 ## Two readers

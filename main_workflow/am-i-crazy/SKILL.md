@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Load the Plan writing reference of installed `/xiuqi-engineering-guide` for the interview. If it is unavailable,
 name it and report that the interview is blocked. Run the interview as
-[interview](references/interview.md) describes. Because this session concerns a YuLab pipeline scope,
+[interview](references/interview.md) describes. Because this session concerns an analysis scope,
 load `/scope-modeling`. Apply the plan formulation and
 scope-modeling disciplines throughout the interview: challenge the plan,
 sharpen boundaries and contracts, stress-test dependencies, and cross-reference

@@ -1,6 +1,6 @@
 # XP Agent Skills
 
-Skills for planning, implementing, integrating, and auditing YuLab pipelines,
+Skills for planning, implementing, integrating, and auditing analyses,
 plus guidance for the XP analysis tools.
 
 ## Getting started

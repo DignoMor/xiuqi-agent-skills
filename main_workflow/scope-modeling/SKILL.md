@@ -1,7 +1,7 @@
 ---
 name: scope-modeling
 description: >-
-  Apply YuLab pipeline scope semantics to job folders, recursive scopes,
+  Apply analysis scope semantics to job folders, recursive scopes,
   leaves, local script API contracts, sidecars, runtime environments, top-level Git
   repositories, and scope dependencies. Use when an analysis plan or pipeline
   discussion involves those concepts.
@@ -12,7 +12,7 @@ description: >-
 Supply the pipeline-specific semantics used while formulating an analysis plan:
 challenge scope boundaries, stress-test dependency edges, cross-reference
 scripts, and identify missing runtime information. `/xiuqi-engineering-guide` owns the
-general plan structure; this skill owns what a YuLab pipeline scope means.
+general plan structure; this skill owns what an analysis scope means.
 
 Merely reading a `PLAN.md` does not require this skill.
 

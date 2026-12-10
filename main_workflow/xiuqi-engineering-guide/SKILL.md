@@ -2,13 +2,13 @@
 name: xiuqi-engineering-guide
 description: >-
   Formulate analysis plans and define their scope, data flow, and artifact
-  contracts. Use also when deciding whether a YuLab pipeline needs a local
+  contracts. Use also when deciding whether an analysis needs a local
   script or when specifying, implementing, testing, or reviewing one.
 ---
 
 # Xiuqi Engineering Guide
 
-- For analysis plans, use [Plan writing](references/plan-writing.md) and its [canonical template](references/PLAN_TEMPLATE.md). For YuLab scopes, load `/scope-modeling` for scope semantics.
+- For analysis plans, use [Plan writing](references/plan-writing.md) and its [canonical template](references/PLAN_TEMPLATE.md). For analysis scopes, load `/scope-modeling` for scope semantics.
 - When deciding whether a local script is needed or which values belong in Bash, use [Local program boundary](references/local-script-boundaries.md).
 - When specifying a CLI or testing its observable behavior, use [Interface design](references/interface-design.md).
 - When implementing or reviewing a script, apply [Interface design](references/interface-design.md) and [Coding guidelines](references/coding-guidelines.md).
