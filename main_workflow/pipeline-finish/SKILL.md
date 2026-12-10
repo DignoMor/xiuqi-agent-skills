@@ -82,4 +82,4 @@ a queued, running, failed, or cancelled attempt. If checks fail or cannot be
 evaluated, report the concrete inconsistency or uncertainty.
 
 Keep run success separate from structural alignment: a historical green run
-does not prove that current plans, specs, code, or workflow sources agree.
+does not prove that current PLANs, local script specs, code, or workflow sources agree.

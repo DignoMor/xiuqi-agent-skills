@@ -1,9 +1,8 @@
-# Specification
+# Local script spec
 
 Serve as the specification stage of [plan writing](plan-writing.md), or as a standalone
-revision of one specification. Create or update the durable
-`spec/<script_name>.md` contract for one small local script from settled
-conversation context. A new spec normally follows
+revision of one local script spec. Use the settled decisions to record the script’s API contract in
+`spec/<script_name>.md`. A new spec normally follows
 [interface decisions](interface-decisions.md) in the same conversation, including a gap check that needed
 no questions; an existing spec can be revised directly from the current
 conversation without a fresh grill or handoff. This stage requires installed

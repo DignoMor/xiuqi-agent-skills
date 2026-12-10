@@ -22,10 +22,10 @@ acceptance commands and results, relevant source paths and revisions, worktree
 state, and the runtime environment and dependency versions. Verify that the
 relevant files, including worktree contents, and environment still match; a
 matching commit alone is insufficient. Report missing inputs or contradictions
-to the coordinator; keep PLANs, specs, implementations, and tests read-only.
+to the coordinator; keep PLANs, local script specs, implementations, and tests read-only.
 
 Execute routine source alignment and repairs automatically within the confirmed
-scope. Settle implementation details from the PLAN and spec contracts without
+scope. Settle implementation details from the PLAN and local script spec without
 asking for per-edit confirmation. Refer operations needing additional authority
 to the coordinator.
 

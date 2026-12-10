@@ -10,13 +10,13 @@ disable-model-invocation: true
 
 # Align to Plan
 
-For a single specification path, delegate only the [implementation procedure](references/implementation.md) for that contract and report its checks and commit. For a scope, run the complete workflow below.
+For a single local script spec path, delegate only the [implementation procedure](references/implementation.md) for that contract and report its checks and commit. For a scope, run the complete workflow below.
 
 Coordinate alignment of the working subscope identified by the user or
 established conversation context, and its tree. Use
 `/scope-modeling` for scope and ownership semantics
 and its Git guide for the top-level repository and commit types.
-Keep PLANs and specification requirements fixed during alignment.
+Keep PLAN and local script spec requirements fixed during alignment.
 [implementation](references/implementation.md) is this skill's implementation
 worker stage and owns implementation, tests, and specification completion
 metadata; leaf workers own workflow sources.
@@ -48,17 +48,17 @@ conversation.
    implementation, existing tests, and runtime environment. Check PLAN contracts
    and dependencies, including external inputs. Account for local Python embedded
    in work-shell sources as a local-script gap. Require committed, clean PLANs
-   and consistent local specifications with status `Ready` or `Implemented`.
-   Missing implementations and tests for `Ready` specifications are work to
+   and consistent local script specs with status `Ready` or `Implemented`.
+   Missing implementations and tests for `Ready` local script specs are work to
    delegate. Missing, `Draft`, contradictory, or uncommitted requirements need
    upstream resolution. Preserve uncommitted implementation and test changes;
    report their reconciliation as a prerequisite for the affected worker.
    Build the dependency graph and resolve cycles, missing ownership, and parent
    topology inconsistencies before dispatching affected work. Hold the whole scope if the graph cannot establish which leaves are independent.
 
-2. **Delegate implementation and verify readiness.** For each `Ready` specification,
+2. **Delegate implementation and verify readiness.** For each `Ready` local script spec,
    spawn a subagent to run the [implementation procedure](references/implementation.md) for the given spec path. Supply the owning
-   scope, committed PLAN and specification paths, allowed implementation/test
+   scope, committed PLAN and local script spec paths, allowed implementation/test
    paths, runtime, and upstream contracts. Use the applicable workspace's
    delegation model and give the worker a fresh context based on these durable
    sources. Implement producers before consumers that depend on their code;
@@ -73,7 +73,7 @@ conversation.
    runtime environment and dependency versions, review results, and commit IDs.
    A delegated worker returns to this coordinator rather than launching alignment.
 
-   For existing `Implemented` specifications, verify implementation/spec/PLAN
+   For existing `Implemented` local script specs, verify implementation/spec/PLAN
    agreement and passing acceptance evidence. Reuse complete evidence only while
    relevant files, worktree contents, and environment match; run existing required
    tests when evidence is missing or invalidated. Delegate demonstrated defects,
@@ -98,7 +98,7 @@ conversation.
 
 4. **Delegate leaf alignment in dependency order.** Launch one subagent per unit
    using `/leaf-plan-alignment`. Supply its scope,
-   PLAN/spec paths, the acceptance evidence collected in step 2, upstream
+   PLAN and local script spec paths, the acceptance evidence collected in step 2, upstream
    artifact contracts, and the inherited authorization for in-scope changes
    and required data setup changes. Workers return blockers to the coordinator
    instead of requesting user approval. Workers reuse passing results
@@ -162,7 +162,7 @@ conversation.
    not justify resubmission. Investigate missing or contradictory status evidence.
 
    Diagnose failures from job records, exit codes, and logs. When a repair
-   fits within Bash workflow sources and existing PLAN/local specification
+   fits within Bash workflow sources and existing PLAN/local script spec
    contracts, recall the owning leaf worker with the evidence. Fix the template,
    standalone Bash, substitution lists, or job generator, run relevant checks,
    regenerate through the job generator, inspect expanded jobs, and commit the repair
@@ -182,7 +182,7 @@ conversation.
    original and replacement job IDs and dependency edges. Stop automatic retries
    when the same failure recurs without new evidence or a viable contract-preserving repair.
 
-   If diagnosis requires further PLAN or local specification work, discuss the
+   If diagnosis requires further PLAN or local script spec work, discuss the
    failure, evidence, and required decision with the user before proceeding on
    that branch. Report unavailable external prerequisites as blockers for the affected branches.
    Continue checking independent jobs while affected branches are blocked.

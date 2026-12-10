@@ -1,18 +1,18 @@
 # Workflows
 
 `/ask-xiuqi` routes a situation to one of the entry points below. This page
-lists them all in one place.
+lists them all in one place. For the two version-controlled handoff documents, see [Specs](specs.md).
 
 ## Entry points
 
 | Situation | Entry point | Result |
 | --- | --- | --- |
-| Stress-test a new analysis or changes to existing plans, write plans, and specify local scripts | `/am-i-crazy` | HTML scope audit, committed PLANs and local specifications |
+| Stress-test a new analysis or changes to existing plans, write plans, and specify local scripts | `/am-i-crazy` | HTML scope audit, committed PLANs and local script specs |
 | View existing PLANs and job status together | `/audit-scope <scope-or-PLAN> --output <html-path>` | Standalone HTML review at the supplied path |
 | Simplify a scope's data flow and handoff contracts | `/improve-scope <scope>` (data flow) | HTML option deck, then a handoff for `/am-i-crazy` on the chosen option |
 | Clean up outdated data and stale outputs | `/improve-scope <scope>` (cleanup) | Keep or remove decisions for each candidate |
-| Implement or repair one committed spec | `/align-to-plan <spec-path>` | Reviewed implementation and updated spec committed together |
-| Implement ready specifications, integrate, and submit work | `/align-to-plan <scope>` | Delegated implementation and integration commits, submitted job IDs, a ten-minute job check, and detached audit handoff |
+| Implement or repair one committed local script spec | `/align-to-plan <spec-path>` | Reviewed implementation and updated spec committed together |
+| Implement ready local script specs, integrate, and submit work | `/align-to-plan <scope>` | Delegated implementation and integration commits, submitted job IDs, a ten-minute job check, and detached audit handoff |
 | Check a run whenever ready | `/summarize-job <scope>` | Current job states and required-deliverable verdicts |
 | Review jobs that ended yesterday and today | `/morning-brief` | Scope discovery, parallel scope audits, and a combined brief |
 | Review the results of a finished run | `/present-results <results-folder>` | Offline HTML slide deck with reproducible figures |

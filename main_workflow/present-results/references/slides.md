@@ -9,7 +9,7 @@ available context.
 Use supplied reports, data, and relevant project documentation to support
 claims. When claims depend on YuLab scope ownership, contracts, dependencies,
 or run evidence, use the conditional domain skills named in `../SKILL.md`.
-Read only the related plans and specifications needed for the presentation.
+Read only the related PLANs and local script specs needed for the presentation.
 For ordinary presentations, work directly from the supplied content and
 established audience and purpose.
 

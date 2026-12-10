@@ -65,7 +65,7 @@ commit in step 8, and the specification stage without further approval.
    Apply the "Python and Bash responsibilities" section of
    `/xiuqi-engineering-guide`: record run-specific configuration
    in the workflow and describe local Python capabilities independently of the
-   scope directory layout. Leave exact interface arguments to local specifications.
+   scope directory layout. Leave exact interface arguments to local script specs.
    Formulate each scope from its own point of view and keep shared artifact
    contracts, dependency edges, and open questions consistent with every plan
    under the top-level scope, including siblings outside the working subscope. For revisions, use the evidence inventory to identify affected plans,
@@ -143,7 +143,7 @@ commit in step 8, and the specification stage without further approval.
      stale grill handoff; no development session is needed.
    - Contradictory committed spec — create or refresh
      `.scratch/handoffs/<script_name>.md` in the owning scope. Reference both
-     durable PLAN and spec paths and the relevant Local Scripts entry, explain
+     durable PLAN and local script spec paths and the relevant Local Scripts entry, explain
      the contradiction, preserve known settled decisions with their sources,
      and identify unresolved interface questions. Continue with
      [interface decisions](interface-decisions.md) to resolve the contradiction, then
@@ -181,7 +181,7 @@ commit in step 8, and the specification stage without further approval.
    blocking `OPEN:` items, and each script's next action. After the planning
    commit, continue directly through [interface decisions](interface-decisions.md) and [specification](specification.md)
    for eligible scripts in this conversation, reusing the evidence inventory.
-   Each specification lands as its own commit without an approval gate. Process producer
+   Each local script spec lands as its own commit without an approval gate. Process producer
    contracts before dependent consumers and reuse decisions shared by scripts.
    Unresolved PLAN requirements block only the scripts that depend on them;
    preserve the uncommitted-spec boundary from step 7. A clean `Ready` spec

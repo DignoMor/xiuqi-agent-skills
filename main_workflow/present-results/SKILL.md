@@ -123,7 +123,7 @@ environment selected from the project instructions or available dependencies.
 For YuLab-specific work, load only the relevant skills:
 
 - `/scope-modeling` when interpreting YuLab scope
-  ownership, plan/specification contracts, dependencies, or run evidence.
+  ownership, specs, dependencies, or run evidence.
 - `/xp-pipeline-tools` when
   generating pipeline wrappers. Resolve abstract data paths per the workspace
   data rule.
