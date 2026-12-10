@@ -79,6 +79,12 @@ commit in step 8, and the specification stage without further approval.
 
 5. **Write affected plans.** Use `references/PLAN_TEMPLATE.md` in `/xiuqi-engineering-guide`
    to create missing plans and update affected sections of existing plans.
+   Revisit the `OPEN:` questions affected by the revision. When the evidence
+   shows the responsible person settled a question, write the decision into
+   the relevant contract in the owning PLAN and remove the resolved question.
+   Write `None` under **Open questions** when the last question closes.
+   Implementation behavior alone cannot establish human approval. For each
+   affected question still open, retain its owner and any step that must wait.
    Leave them uncommitted until step 8.
    Write only plans whose content changes; preserve unchanged files. Give every
    plan the frontmatter naming the top-level scope, its role, and
