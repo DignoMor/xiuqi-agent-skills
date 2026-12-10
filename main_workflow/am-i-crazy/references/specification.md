@@ -1,9 +1,8 @@
-# Specification
+# Local script API contract
 
 Serve as the specification stage of [plan writing](plan-writing.md), or as a standalone
-revision of one specification. Create or update the durable
-`spec/<script_name>.md` contract for one small local script from settled
-conversation context. A new spec normally follows
+revision of one local script API contract. Use the settled decisions to record the script’s API contract in
+`spec/<script_name>.md`. A new spec normally follows
 [interface decisions](interface-decisions.md) in the same conversation, including a gap check that needed
 no questions; an existing spec can be revised directly from the current
 conversation without a fresh grill or handoff. This stage requires installed
@@ -55,7 +54,7 @@ requirements.
    structure:
 
    ```markdown
-   # Local script: <script_name>
+   # Local script API contract: <script_name>
 
    ## Status
    Ready
@@ -65,15 +64,30 @@ requirements.
    artifacts this script consumes and produces.>
 
    ## Interface
-   <Document the entrypoint, arguments, inputs, outputs, errors, side effects,
-   and runtime dependencies. Define the exact format of each artifact this script
-   owns. For an artifact defined elsewhere, reference its authoritative contract.>
+   <State what one invocation covers, which inputs belong together and why, and
+   what it publishes. Identify current, stale, or preserved outputs after each
+   relevant outcome, including failure and rerun. For outputs consumed together,
+   say when the complete set is consistent. Use a sentence or two for a simple
+   contract or a compact outcome table when the caller must distinguish cases.
+
+   Follow with a runnable example showing the entrypoint and grouped inputs.
+
+   Define the arguments, error diagnostics, side effects, and runtime dependencies.
+   Inputs: Link each input to its authoritative definition, using upstream format
+   documentation for external formats. Name the fields, keys, ordering, or other
+   guarantees this script relies on. Put decisions about how to use the data
+   under Required behavior.
+   Outputs: Give each artifact this script owns a heading consumers can link
+   to directly. Under it, define the artifact's exact format and meaning.
+   Link to the authoritative definition for outputs owned elsewhere.>
 
    ## Required behavior
    <observable behavior and invariants>
 
    ## Acceptance criteria
-   <behavior checks through the confirmed public seam under test/>
+   <Check behavior through the confirmed public seam. For a failure guarantee,
+   start from the relevant output state, reach the failure point the guarantee
+   covers, and check the exit status and promised output state.>
 
    ## Change Log
    - <YYYY-MM-DD>: Specified the local script interface.

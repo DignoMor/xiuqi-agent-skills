@@ -120,10 +120,10 @@ data for results and distinguish hypotheses and planned work.
 
 The core workflow accepts ordinary folders, local data, and a suitable Python
 environment selected from the project instructions or available dependencies.
-For YuLab-specific work, load only the relevant skills:
+Load these skills when the analysis calls for them:
 
-- `/scope-modeling` when interpreting YuLab scope
-  ownership, plan/specification contracts, dependencies, or run evidence.
+- `/scope-modeling` when interpreting analysis scope
+  ownership, specs, dependencies, or run evidence.
 - `/xp-pipeline-tools` when
   generating pipeline wrappers. Resolve abstract data paths per the workspace
   data rule.
@@ -211,7 +211,7 @@ report unavailable checks accurately.
 Write or update `README.md` under its fixed headings, then return full paths
 to changed briefs, `render.sh`, the plotting entrypoint and per-plot scripts,
 final figures, deck, and `verification/latest.json` as applicable, grouped by
-output directory (or owning scope for YuLab work). Report missing evidence,
+output directory (or the owning analysis scope, if applicable). Report missing evidence,
 assumptions affecting interpretation, and generated artifacts left stale by a
 restricted mode. For a deck, include opening and navigation instructions from
 the slide reference. Confirm that the folder passes the layout check. Never

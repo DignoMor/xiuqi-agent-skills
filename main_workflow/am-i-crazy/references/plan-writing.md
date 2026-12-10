@@ -40,6 +40,14 @@ commit in step 8, and the specification stage without further approval.
    Python expressed as files, `python -c`, heredocs, or piped stdin. Apply the
    Local program boundary reference in `/xiuqi-engineering-guide`
    to decide which Python is inventoried and which is exempt.
+   For a leaf's External dependencies, inspect the launcher in the job
+   generator or job template to identify the configured tool environment.
+   Use evidence from the specific run for claims about what actually ran or
+   succeeded. Leave execution verification to `/summarize-job`.
+   A retrospective leaf might say “The historical tool environment is
+   undocumented, so its dependency versions are unknown. A rerun requires
+   the Apptainer image `signal-prep-v2.sif`, selected by the
+   `apptainer exec` line in the leaf's Slurm job template.”
    Build one working evidence inventory mapping each scope, artifact contract,
    dependency, and local script to its inspected sources and current Git/worktree
    state. Reuse it through formulation, handoff reconciliation, and verification;
@@ -65,7 +73,7 @@ commit in step 8, and the specification stage without further approval.
    Apply the "Python and Bash responsibilities" section of
    `/xiuqi-engineering-guide`: record run-specific configuration
    in the workflow and describe local Python capabilities independently of the
-   scope directory layout. Leave exact interface arguments to local specifications.
+   scope directory layout. Leave exact interface arguments to local script API contracts.
    Formulate each scope from its own point of view and keep shared artifact
    contracts, dependency edges, and open questions consistent with every plan
    under the top-level scope, including siblings outside the working subscope. For revisions, use the evidence inventory to identify affected plans,
@@ -79,6 +87,12 @@ commit in step 8, and the specification stage without further approval.
 
 5. **Write affected plans.** Use `references/PLAN_TEMPLATE.md` in `/xiuqi-engineering-guide`
    to create missing plans and update affected sections of existing plans.
+   Revisit the `OPEN:` questions affected by the revision. When the evidence
+   shows the responsible person settled a question, write the decision into
+   the relevant contract in the owning PLAN and remove the resolved question.
+   Write `None` under **Open questions** when the last question closes.
+   Implementation behavior alone cannot establish human approval. For each
+   affected question still open, retain its owner and any step that must wait.
    Leave them uncommitted until step 8.
    Write only plans whose content changes; preserve unchanged files. Give every
    plan the frontmatter naming the top-level scope, its role, and
@@ -143,7 +157,7 @@ commit in step 8, and the specification stage without further approval.
      stale grill handoff; no development session is needed.
    - Contradictory committed spec — create or refresh
      `.scratch/handoffs/<script_name>.md` in the owning scope. Reference both
-     durable PLAN and spec paths and the relevant Local Scripts entry, explain
+     durable PLAN and local script API contract paths and the relevant Local Scripts entry, explain
      the contradiction, preserve known settled decisions with their sources,
      and identify unresolved interface questions. Continue with
      [interface decisions](interface-decisions.md) to resolve the contradiction, then
@@ -181,7 +195,7 @@ commit in step 8, and the specification stage without further approval.
    blocking `OPEN:` items, and each script's next action. After the planning
    commit, continue directly through [interface decisions](interface-decisions.md) and [specification](specification.md)
    for eligible scripts in this conversation, reusing the evidence inventory.
-   Each specification lands as its own commit without an approval gate. Process producer
+   Each local script API contract lands as its own commit without an approval gate. Process producer
    contracts before dependent consumers and reuse decisions shared by scripts.
    Unresolved PLAN requirements block only the scripts that depend on them;
    preserve the uncommitted-spec boundary from step 7. A clean `Ready` spec

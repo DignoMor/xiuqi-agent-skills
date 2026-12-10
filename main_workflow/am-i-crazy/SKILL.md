@@ -1,12 +1,12 @@
 ---
 name: am-i-crazy
-description: Stress-test an analysis, write the agreed PLAN tree, and commit its local script specifications.
+description: Stress-test an analysis, write the agreed PLAN tree, and commit its local script API contracts.
 disable-model-invocation: true
 ---
 
 Load the Plan writing reference of installed `/xiuqi-engineering-guide` for the interview. If it is unavailable,
 name it and report that the interview is blocked. Run the interview as
-[interview](references/interview.md) describes. Because this session concerns a YuLab pipeline scope,
+[interview](references/interview.md) describes. Because this session concerns an analysis scope,
 load `/scope-modeling`. Apply the plan formulation and
 scope-modeling disciplines throughout the interview: challenge the plan,
 sharpen boundaries and contracts, stress-test dependencies, and cross-reference
@@ -36,7 +36,7 @@ Carry the interview decisions into the written PLANs, then get approval of
 their Aims, scope handoffs, and Glossaries on the `/audit-scope` review page
 before the PLAN commit. Resume from existing plans or scratch
 handoffs when possible. After the PLAN commit, resolve consequential interface
-decisions and commit the required specifications using the linked procedures.
+decisions and commit the required local script API contracts using the linked procedures.
 Finish with the branch readiness check in plan-writing step 10 and report the alignment handoff.
 Before the final response, including a plans-only finish, run
 `/audit-scope` on the working scope again, now with job status. Save the HTML

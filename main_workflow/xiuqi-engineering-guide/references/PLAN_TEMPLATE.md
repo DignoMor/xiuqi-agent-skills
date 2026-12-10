@@ -42,7 +42,8 @@ and why, following [Analysis runs](plan-writing.md#analysis-runs).>
 
 ## Workflow and data flow
 <Give each scope one entry in dependency order. Add a graph when it clarifies
-branches or joins. Use artifact names from Artifacts throughout.>
+branches or joins. Use artifact names from Artifacts throughout. See the
+[worked parent and leaf PLAN example](plan-writing.md#worked-example-cortex-overlap).>
 
 ### `<scope/path>`
 <Purpose. Name each input and its producer or external source.>
@@ -71,7 +72,9 @@ even when their value is `None`.>
 <Write `None` when the workflow needs no scope-owned local program logic.
 Otherwise, provide one entry per small local program with: its
 `script/<script_name>.py` path, required capability, PLAN artifact contracts,
-runtime constraints, and intended `spec/<script_name>.md`. Supporting modules
+runtime constraints, and a link to the intended `spec/<script_name>.md`.
+Record the current status (Draft, Ready, or Implemented) only in the
+specification’s Status section. Supporting modules
 may serve that public interface without separate Local Scripts entries. For
 shared code, name its owning scope, identified callers, and cross-scope
 dependencies where applicable. Every scope-owned
@@ -84,9 +87,13 @@ contract as a blocking `OPEN:`.>
 **External dependencies**
 
 <Tools, packages, reference data, and other pipelines the plan relies on. For
-a leaf, name the tool environment that runs its jobs as wired in
-the job generator or activated in the template, plus the workspace `.venv` or any
-second tool environment it also uses.>
+planned work, name the required tool environment (the software environment
+that provides the executable and its dependencies inside the analysis job).
+Include any additional environment the leaf needs, such as the workspace
+`.venv`. One sentence can suffice for a prospective leaf. For earlier work,
+label the historical tool environment if known. If it is unknown and matters
+for interpretation or reproduction, say so. Name a different environment
+required for a rerun separately.>
 
 **Boundaries**
 

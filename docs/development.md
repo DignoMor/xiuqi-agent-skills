@@ -8,7 +8,7 @@ Branching and releases are in [version-control.md](version-control.md).
 | Folder | Contents |
 | --- | --- |
 | `external_tools/` | Guidance for the XP analysis tools |
-| `main_workflow/` | YuLab pipeline planning, implementation, and audit workflows |
+| `main_workflow/` | Xiuqi's workflow for planning, implementing, and auditing analyses |
 | `experimental/` | Work-in-progress skills and skills that depend on private tools, installed like the others (see [experimental/README.md](../experimental/README.md)) |
 
 Installed skill names must be unique across all three groups.

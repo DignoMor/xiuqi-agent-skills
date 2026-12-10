@@ -1,8 +1,8 @@
 ---
 name: scope-modeling
 description: >-
-  Apply YuLab pipeline scope semantics to job folders, recursive scopes,
-  leaves, local program specs, sidecars, runtime environments, top-level Git
+  Apply analysis scope semantics to job folders, recursive scopes,
+  leaves, local script API contracts, sidecars, runtime environments, top-level Git
   repositories, and scope dependencies. Use when an analysis plan or pipeline
   discussion involves those concepts.
 ---
@@ -12,12 +12,12 @@ description: >-
 Supply the pipeline-specific semantics used while formulating an analysis plan:
 challenge scope boundaries, stress-test dependency edges, cross-reference
 scripts, and identify missing runtime information. `/xiuqi-engineering-guide` owns the
-general plan structure; this skill owns what a YuLab pipeline scope means.
+general plan structure; this skill owns what an analysis scope means.
 
 Merely reading a `PLAN.md` does not require this skill.
 
 Read [SCOPE_MODEL.md](SCOPE_MODEL.md) when defining or evaluating scope
-structure, directory ownership, plan/spec contracts, handoffs, or run
+structure, directory ownership, specs, handoffs, or run
 evidence. It is the authoritative reference for scope structure and ownership.
 Read [GIT_GUIDE.md](GIT_GUIDE.md) before any commit or when locating a scope's
 repository. Apply the relevant review disciplines below.
@@ -52,7 +52,7 @@ When scope relationships are discussed, invent concrete edge cases. "If
 scope A's output format changes, does scope B break silently or fail loudly?
 What does the **contract** say?"
 
-### Check plan/spec ownership
+### Check spec ownership
 
 Keep cross-scope purpose, ordering, artifact contracts, required local
 capabilities, runtime constraints, and intended spec paths in `PLAN.md`. Keep
@@ -64,7 +64,7 @@ inconsistency; do not reconstruct its interface from implementation.
 ### Cross-reference with scripts
 
 When the user states what a scope produces or consumes, check the owning
-`PLAN.md` and referenced specifications first. Inspect workflow sources,
+`PLAN.md` and referenced local script API contracts first. Inspect workflow sources,
 generated jobs, tests, or implementation when needed to verify the specific
 claim or resolve a contradiction. Reuse evidence already inspected while its
 sources remain unchanged. Surface contradictions and name the document that

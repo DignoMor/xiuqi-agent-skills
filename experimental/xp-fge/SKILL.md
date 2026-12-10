@@ -1,6 +1,7 @@
 ---
 name: xp-fge
 description: Prepare genomic signal datasets, train reconstruction encoders, and export row-aligned embeddings with xp-track-encoder (track-encoder CLI).
+disable-model-invocation: true
 ---
 
 # XP FGE

@@ -18,7 +18,7 @@ user to set it up and follow the YuLabDataAllocator setup guide in
 
 ## Abstract data paths
 
-- An abstract data path is a `/`-separated YuLab path. A scope's data root is
+- An abstract data path is a machine-independent, `/`-separated path. A scope's data root is
   the abstract path identical to the scope path.
 - Inspect `YuLabDataAllocator --help` and the subcommand help before building
   a workflow.
