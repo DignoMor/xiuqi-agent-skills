@@ -1,6 +1,6 @@
 # Local program boundary
 
-The PLAN names the required local capability. Its local script spec records the API contract that callers rely on and acceptance tests verify.
+The PLAN names the required local capability. Its local script API contract defines the interface that callers rely on and acceptance tests verify.
 
 **Deletion test.** Imagine the script removed. If the Bash caller could run
   an existing tool directly and get the same artifact, the script is a

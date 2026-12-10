@@ -30,7 +30,7 @@ preserves unrelated staged and unstaged changes.
 | Type | Files | Subject | Gate | Owner |
 | --- | --- | --- | --- | --- |
 | PLAN | `PLAN.md` files | `feat(spec): <plan change>` | Aims, data-flow, and Glossary approval on the `/audit-scope` review page, after the plans are written and before the commit; no diff approval | `/am-i-crazy` |
-| Local script spec | `spec/*.md`, plus a minor PLAN correction as defined by the specification procedure | `feat(spec): specify <script_name>` or `feat(spec): update <script_name>` | None | `references/specification.md` in `/am-i-crazy` |
+| Local script API contract | `spec/*.md`, plus a minor PLAN correction as defined by the specification procedure | `feat(spec): specify <script_name>` or `feat(spec): update <script_name>` | None | `references/specification.md` in `/am-i-crazy` |
 | Implementation | `script/`, `test/`, and the spec's `Implemented` status and Change Log entry | one-line imperative | None | `references/implementation.md` in `/align-to-plan` |
 | Alignment | template `.sh`, `lists/`, job generator, standalone Bash, data setup records | one-line imperative | None | `/align-to-plan` |
 | Migration | flattened subscope files, frontmatter, removed `.gitmodules` | `Migrate <top_level_scope> to a single repository` | Confirm each destructive step | `/migrate-scope-git` |

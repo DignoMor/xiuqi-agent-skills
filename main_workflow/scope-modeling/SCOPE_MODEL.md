@@ -1,6 +1,6 @@
 # Scope Model
 
-The two version-controlled specs for human–agent handoff are the **PLAN** for a scope and the **local script spec** for each required local script.
+The two version-controlled specs for human–agent handoff are the **PLAN** for a scope and the **local script API contract** for each required local script.
 
 ## Recursive Scope
 
@@ -10,7 +10,7 @@ path segments are subscopes. Example: `8-Reporter/Alex_TRECC01_QUASARR_202609/1-
 A scope has two paired components sharing that path string:
 
 - **pipeline workspace** — the directory identical to the scope path inside
-  the top-level scope's Git repository. It owns the PLAN, local script specs
+  the top-level scope's Git repository. It owns the PLAN, local script API contracts
   and implementations, workflow sources, and tests.
 - **data** — the **abstract data path** identical to the scope path, resolved
   at runtime per the **workspace data rule**.
@@ -59,7 +59,7 @@ scopes is an intermediate node.
 ```text
 <scope>/
 ├── PLAN.md
-├── spec/                 # optional local script specs
+├── spec/                 # optional local script API contracts
 ├── script/               # optional local implementations
 ├── test/                 # optional observable tests
 ├── template.sh           # leaf job template when applicable
@@ -142,7 +142,7 @@ When the leaf also uses the workspace `.venv` or a second tool environment, name
 Each named environment must appear in the workspace environment rule, which
 owns its manager; a name it does not list is unresolved.
 
-### Local Script Specs
+### Local Script API contracts
 
 Local programs have focused public interfaces and may use small supporting
 modules. One `spec/<script_name>.md`
@@ -155,7 +155,7 @@ Local program boundary reference in `/xiuqi-engineering-guide`
 owns the rules for supporting modules, shared-code ownership, and choosing an
 external tool.
 
-Every local script spec begins with `## Status` and uses `Draft`, `Ready`, or
+Every local script API contract begins with `## Status` and uses `Draft`, `Ready`, or
 `Implemented`. `Ready` means its interface and seam are confirmed and the spec
 is committed. `Implemented` means its acceptance tests pass, review is complete,
 and the status plus a dated `## Change Log` entry are committed with the tests
@@ -165,7 +165,7 @@ Tests under `test/` exercise the specified interface. Shell workflows call its
 documented file entrypoint. The durable trace is:
 
 ```text
-PLAN (Local Scripts entry) -> local script spec -> tests -> implementation
+PLAN (Local Scripts entry) -> local script API contract -> tests -> implementation
 ```
 
 A missing or contradictory required spec is a structural inconsistency. Resolve
@@ -260,5 +260,5 @@ abstract data paths per the workspace data rule.
 
 Use `/pipeline-finish` for dependency freshness and green verdicts, including
 its green-with-warning fallback when a marker is absent. Structural alignment
-also requires agreement among PLANs, local script specs, tests, implementations, and
+also requires agreement among PLANs, local script API contracts, tests, implementations, and
 workflow sources across the top-level scope.

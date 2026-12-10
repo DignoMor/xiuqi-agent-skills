@@ -35,8 +35,8 @@ Run `/ask-xiuqi` and describe your situation. It names the workflow to use
 and where to join it. The main flow is:
 
 1. `/am-i-crazy` stress-tests the analysis, writes the PLANs, and commits
-   local script specs.
-2. `/align-to-plan <scope>` implements the local script specs, integrates the
+   local script API contracts.
+2. `/align-to-plan <scope>` implements the local script API contracts, integrates the
    scope, and submits the jobs.
 3. `/present-results <results-folder>` builds a slide deck from the finished
    results.
@@ -45,7 +45,7 @@ and where to join it. The main flow is:
 
 | Document | Contents |
 | --- | --- |
-| [Specs](docs/specs.md) | The PLAN and local script spec as human–agent handoffs |
+| [Specs](docs/specs.md) | The PLAN and local script API contract as human–agent handoffs |
 | [docs/workflows.md](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
 | [docs/development.md](docs/development.md) | Repository layout, skill metadata, and checks |
 | [docs/version-control.md](docs/version-control.md) | Branches and the release cut |

@@ -1,7 +1,7 @@
-# Local script spec
+# Local script API contract
 
 Serve as the specification stage of [plan writing](plan-writing.md), or as a standalone
-revision of one local script spec. Use the settled decisions to record the script’s API contract in
+revision of one local script API contract. Use the settled decisions to record the script’s API contract in
 `spec/<script_name>.md`. A new spec normally follows
 [interface decisions](interface-decisions.md) in the same conversation, including a gap check that needed
 no questions; an existing spec can be revised directly from the current
@@ -54,7 +54,7 @@ requirements.
    structure:
 
    ```markdown
-   # Local script: <script_name>
+   # Local script API contract: <script_name>
 
    ## Status
    Ready

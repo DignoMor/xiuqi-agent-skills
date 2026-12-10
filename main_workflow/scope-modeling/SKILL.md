@@ -2,7 +2,7 @@
 name: scope-modeling
 description: >-
   Apply YuLab pipeline scope semantics to job folders, recursive scopes,
-  leaves, local script specs, sidecars, runtime environments, top-level Git
+  leaves, local script API contracts, sidecars, runtime environments, top-level Git
   repositories, and scope dependencies. Use when an analysis plan or pipeline
   discussion involves those concepts.
 ---
@@ -64,7 +64,7 @@ inconsistency; do not reconstruct its interface from implementation.
 ### Cross-reference with scripts
 
 When the user states what a scope produces or consumes, check the owning
-`PLAN.md` and referenced local script specs first. Inspect workflow sources,
+`PLAN.md` and referenced local script API contracts first. Inspect workflow sources,
 generated jobs, tests, or implementation when needed to verify the specific
 claim or resolve a contradiction. Reuse evidence already inspected while its
 sources remain unchanged. Surface contradictions and name the document that

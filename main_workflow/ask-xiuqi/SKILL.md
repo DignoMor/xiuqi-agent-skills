@@ -15,8 +15,8 @@ unavailable, name it and the affected stage.
 
 ## Main flow: question → plan → local scripts → aligned results
 
-1. Use `/am-i-crazy` to stress-test an analysis, agree on Aims, data flow, and Glossaries, write the PLAN tree, and commit local script specs. Resume settled work from the conversation or scope handoff.
-2. Use `/align-to-plan <scope>` to implement ready local script specs, integrate the scope, submit jobs, and check them after ten minutes. Route contract changes back to `/am-i-crazy`.
+1. Use `/am-i-crazy` to stress-test an analysis, agree on Aims, data flow, and Glossaries, write the PLAN tree, and commit local script API contracts. Resume settled work from the conversation or scope handoff.
+2. Use `/align-to-plan <scope>` to implement ready local script API contracts, integrate the scope, submit jobs, and check them after ten minutes. Route contract changes back to `/am-i-crazy`.
 3. Once results exist, the user invokes `/present-results <results-folder>` to build the results deck for review. No workflow starts it; name it as the next step.
 
 ## Human review points
@@ -25,7 +25,7 @@ When the user asks what comes next, use the conversation and available artifacts
 to say where they are in the workflow. At these handoffs, offer both options
 in terms of what the user can learn or do. Review is optional.
 
-- **After planning.** When the PLAN and committed local script specs are ready,
+- **After planning.** When the PLAN and committed local script API contracts are ready,
   suggest `/align-to-plan <scope>` to implement and run the work. Also offer
   `/audit-scope` to read the aims and check what each scope hands to the next
   while there is still time to revisit the plan before running it.
@@ -43,8 +43,8 @@ in terms of what the user can learn or do. Review is optional.
   for the chosen option.
 - Outdated data and stale outputs in a scope → `/improve-scope` cleanup review.
 - Settled analysis without trustworthy plans → `/am-i-crazy`.
-- Scope with committed `Ready` or `Implemented` local script specs → `/align-to-plan <scope>`.
-- Implementation or repair of one committed local script spec → `/align-to-plan <spec-path>`.
+- Scope with committed `Ready` or `Implemented` local script API contracts → `/align-to-plan <scope>`.
+- Implementation or repair of one committed local script API contract → `/align-to-plan <spec-path>`.
 - Review existing PLAN aims, scope handoffs, and job status together → `/audit-scope`.
 - Read-only run or deliverable status, including detached runs → `/summarize-job`.
 - Results ready for human review or sharing → `/present-results` on the
