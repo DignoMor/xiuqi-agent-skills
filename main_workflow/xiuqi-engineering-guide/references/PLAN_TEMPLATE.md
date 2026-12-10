@@ -85,9 +85,13 @@ contract as a blocking `OPEN:`.>
 **External dependencies**
 
 <Tools, packages, reference data, and other pipelines the plan relies on. For
-a leaf, name the tool environment that runs its jobs as wired in
-the job generator or activated in the template, plus the workspace `.venv` or any
-second tool environment it also uses.>
+planned work, name the required tool environment (the software environment
+that provides the executable and its dependencies inside the analysis job).
+Include any additional environment the leaf needs, such as the workspace
+`.venv`. One sentence can suffice for a prospective leaf. For earlier work,
+label the historical tool environment if known. If it is unknown and matters
+for interpretation or reproduction, say so. Name a different environment
+required for a rerun separately.>
 
 **Boundaries**
 

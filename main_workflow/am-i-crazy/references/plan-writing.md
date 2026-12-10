@@ -40,6 +40,14 @@ commit in step 8, and the specification stage without further approval.
    Python expressed as files, `python -c`, heredocs, or piped stdin. Apply the
    Local program boundary reference in `/xiuqi-engineering-guide`
    to decide which Python is inventoried and which is exempt.
+   For a leaf's External dependencies, inspect the launcher in the job
+   generator or job template to identify the configured tool environment.
+   Use evidence from the specific run for claims about what actually ran or
+   succeeded. Leave execution verification to `/summarize-job`.
+   A retrospective leaf might say “The historical tool environment is
+   undocumented, so its dependency versions are unknown. A rerun requires
+   the Apptainer image `signal-prep-v2.sif`, selected by the
+   `apptainer exec` line in the leaf's Slurm job template.”
    Build one working evidence inventory mapping each scope, artifact contract,
    dependency, and local script to its inspected sources and current Git/worktree
    state. Reuse it through formulation, handoff reconciliation, and verification;
