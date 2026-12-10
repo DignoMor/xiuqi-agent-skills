@@ -24,6 +24,7 @@
     "./main_workflow/am-i-crazy",
     "./main_workflow/ask-xiuqi",
     "./main_workflow/audit-scope",
+    "./main_workflow/give-xiuqi-feedback",
     "./main_workflow/improve-scope",
     "./main_workflow/leaf-plan-alignment",
     "./main_workflow/migrate-scope-git",

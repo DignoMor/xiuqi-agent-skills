@@ -52,9 +52,15 @@ and where to join it. The main flow is:
 
 ## Contributing
 
-Suggestions, feedback, and bug reports go to
-[GitHub issues](https://github.com/DignoMor/xiuqi-agent-skills/issues). Name the
-skill, say what you ran, and say what you expected instead.
+Run `/give-xiuqi-feedback` in your agent from any workspace. Name the skill and describe your suggestion.
+For a bug, include what you ran, what happened, and what you expected.
+
+> /give-xiuqi-feedback Submit a feature request for /present-results to include slide numbers in exported decks.
+
+With the GitHub CLI signed in (`gh auth login`), the skill files a [GitHub issue](https://github.com/DignoMor/xiuqi-agent-skills/issues)
+and returns its URL. Without the CLI, it gives you a title and body to paste into
+the [new issue form](https://github.com/DignoMor/xiuqi-agent-skills/issues/new).
+To review the wording first, ask for a draft.
 
 Submit each change on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
 

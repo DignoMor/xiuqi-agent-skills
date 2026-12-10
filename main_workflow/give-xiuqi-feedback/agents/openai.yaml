@@ -1,0 +1,4 @@
+interface:
+  display_name: "Give Xiuqi Feedback"
+  short_description: "File feedback about Xiuqi’s agent skills on GitHub"
+  default_prompt: "Use $give-xiuqi-feedback to submit my feedback about Xiuqi’s agent skills."
