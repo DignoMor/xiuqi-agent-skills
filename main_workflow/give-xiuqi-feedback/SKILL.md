@@ -11,7 +11,9 @@ Write a specific title and a short body in the user's words. Identify the affect
 
 An explicit request to submit the feedback authorizes filing it. If the user asks for a draft, return the title and body for review.
 
-To submit, write the Markdown body to a temporary file and run:
+Before submitting, check for the GitHub CLI with `command -v gh`. If it is missing, return the title and body with a link to the [new issue form](https://github.com/DignoMor/xiuqi-agent-skills/issues/new). Tell the user to paste the draft there and submit it.
+
+When the CLI is available, write the Markdown body to a temporary file and run:
 
 ```bash
 gh issue create --repo github.com/DignoMor/xiuqi-agent-skills --title "$title" --body-file "$body_file"
