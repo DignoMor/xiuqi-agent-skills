@@ -2,3 +2,5 @@ interface:
   display_name: "XP Track Encoder"
   short_description: "Prepare tracks, train encoders, and export embeddings"
   default_prompt: "Use Skill '$xp-fge' to prepare, train, or embed these genomic signal tracks."
+policy:
+  allow_implicit_invocation: false
