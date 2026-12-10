@@ -32,10 +32,13 @@
   each of these, with `None` where it does not apply:
   - **Unit of work**: what one invocation covers, such as one target or one
     batch.
-  - **Inputs**: required columns or fields, and how records are identified
-    and ordered.
-  - **Outputs**: exact names and formats, and the one location the script
-    writes to.
+  - **Inputs**: link to each artifact’s authoritative definition, using upstream
+    documentation for externally defined formats. Identify the fields, keys,
+    ordering, or other guarantees this consumer needs. Put its decisions about
+    how to use those inputs under Required behavior.
+  - **Outputs**: state the output location and exact names. Give each artifact
+    this script owns a heading consumers can link to directly and define its
+    format and meaning there.
   - **Missing values**: how a missing value differs from zero or empty, in
     inputs and in outputs.
   - **Determinism**: whether the same inputs give byte-identical outputs, and
@@ -71,3 +74,31 @@
 - **Compare two shapes.** When an interface choice is consequential and two
   shapes are plausible, show a minimal invocation of each in the question and
   recommend one by these rules.
+
+## Worked example
+
+The following excerpts show the producer and consumer specifications for an
+overlap report.
+
+### Producer specification — Interface
+
+#### Overlap report
+
+Write a tab-separated table with a header and one row per population.
+`population` is the unique population label. `percentage` is the percentage
+of population members with an overlap. A blank field means the denominator
+is zero. A numeric zero means the population has members and none overlap.
+
+### Ranking consumer specification — Interface
+
+**Inputs.** Read the [overlap report](#overlap-report). Use `population` to
+identify each row and `percentage` as the ranking value, preserving the
+report’s distinction between undefined and measured percentages.
+
+### Ranking consumer specification — Required behavior
+
+Exclude populations with undefined percentages from the ranking. Retain
+measured zeroes and rank all retained populations by descending percentage.
+
+Revise the producer’s output definition when the missing-value encoding
+changes. Revise the consumer’s Required behavior when ranking policy changes.
