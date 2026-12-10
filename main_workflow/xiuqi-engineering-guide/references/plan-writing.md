@@ -46,6 +46,47 @@ they exist. Identify external sources directly. Add a graph if it clarifies
 branches or joins. Reference artifact names consistently and keep format
 contracts in **Artifacts**. Mark unresolved handoffs `OPEN:`.
 
+### Worked example: cortex overlap
+
+These excerpts show how three PLANs describe one handoff in an illustrative
+cortex overlap analysis.
+
+#### Parent PLAN
+
+The [staging leaf](#staging-leaf) prepares four interval sets: peaks,
+promoters, enhancers, and accessible regions. After staging verifies all four
+sets and completes successfully, the [counting leaf](#counting-leaf) uses
+them to deliver the cortex peak overlap summary.
+
+#### Staging leaf
+
+Publish one BED file per interval set in the staging scope's resolved data
+directory. Counting reads the files from that directory.
+
+| Interval set | Source | Published file |
+| --- | --- | --- |
+| peaks | Peak calls for the cortex samples | `peaks.bed` |
+| promoters | Promoter intervals from the project gene annotation | `promoters.bed` |
+| enhancers | Cortex enhancer intervals from the project enhancer catalog | `enhancers.bed` |
+| accessible regions | Accessible intervals from the cortex accessibility atlas | `accessible.bed` |
+
+Staging succeeds once all four files are present, use the project's reference
+assembly, and contain valid BED intervals.
+
+#### Counting leaf
+
+Read peaks, promoters, enhancers, and accessible regions as defined by the
+[staging leaf](#staging-leaf). For each of the three annotation sets, the
+cortex peak overlap summary reports the percentage of staged peaks whose
+midpoint falls in at least one interval in that set. The overlap report
+specification (here, `counting/specs/overlap-report.md`) owns the exact
+columns and their display conventions.
+
+For example, changing how the report displays an undefined percentage from a
+blank cell to a dash requires one edit in the report specification. Adding a
+fifth staged input changes the handoff, so the parent and both leaves need
+to describe it.
+
 ## Mutual understanding
 
 Present the numbered Aims, each scope's inputs and outputs with their handoffs,
