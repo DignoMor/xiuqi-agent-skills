@@ -40,12 +40,26 @@
     inputs and in outputs.
   - **Determinism**: whether the same inputs give byte-identical outputs, and
     the seed argument when randomness is involved.
-  - **Failure**: non-zero exit, a message naming the failing input, and
-    existing outputs left as they were.
+  - **Failure**: non-zero exit, a diagnostic identifying what failed, and which
+    outputs a caller can safely consume after failure.
   - **Rerun**: whether a second run overwrites or resumes, and what marks a
-    unit as complete.
+    unit as complete and safe to consume.
   - **Side effects**: network access and anything written outside the output
     location.
+
+- **Match recovery to the caller.** A single-file writer can state its guarantee
+  in one sentence, such as “After a failed rerun, the previous file is safe to read.”
+  For a training-label writer, downstream training reads several arrays and a
+  manifest together. Replacing each file atomically can still leave arrays from
+  different runs under one manifest. If training must continue immediately, promise
+  preservation of the entire previous set. If training can wait, the contract
+  can require a successful rerun before it reads any of the set.
+
+  For the preservation contract, start the acceptance check with a valid set.
+  Rerun the CLI with distinguishable data and trigger an ordinary publication
+  failure after the first array has been replaced. Verify a nonzero exit and
+  compare every array and the manifest with their original contents. Malformed
+  input exercises validation before publication begins.
 
 - **Internal seams where something varies.** Put a replaceable part behind
   the CLI only for what the tests must substitute: a remote API, the clock,
