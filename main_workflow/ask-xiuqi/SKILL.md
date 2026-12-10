@@ -1,6 +1,6 @@
 ---
 name: ask-xiuqi
-description: Ask which YuLab pipeline skill or workflow fits your situation.
+description: Find the skill that fits your stage in Xiuqi's workflow.
 disable-model-invocation: true
 ---
 

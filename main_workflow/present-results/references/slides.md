@@ -7,7 +7,7 @@ and `index.html`, the deck's audience, and its purpose from the request and
 available context.
 
 Use supplied reports, data, and relevant project documentation to support
-claims. When claims depend on YuLab scope ownership, contracts, dependencies,
+claims. When claims depend on analysis scope ownership, contracts, dependencies,
 or run evidence, use the conditional domain skills named in `../SKILL.md`.
 Read only the related PLANs and local script API contracts needed for the presentation.
 For ordinary presentations, work directly from the supplied content and

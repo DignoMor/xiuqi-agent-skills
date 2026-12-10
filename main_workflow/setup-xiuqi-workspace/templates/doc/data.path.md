@@ -11,7 +11,7 @@ Data root: `{{DATA_ROOT}}`
 
 ## Abstract data paths
 
-- An abstract data path is a `/`-separated YuLab path. A scope's data root is
+- An abstract data path is a machine-independent, `/`-separated path. A scope's data root is
   the abstract path identical to the scope path.
 - An abstract data path `<path>` resolves to `{{DATA_ROOT}}/<path>`. There is
   no other mapping; do not look for a resolver tool.

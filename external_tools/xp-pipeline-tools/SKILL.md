@@ -1,6 +1,6 @@
 ---
 name: xp-pipeline-tools
-description: Generate Slurm, Python, or Bash jobs with buddingScripts following the workspace job rule, wire abstract YuLab data paths into them through the workspace data rule, and set up the YuLabDataAllocator config. Apply when drafting job wrappers, expanding job templates, passing pipeline data paths into jobs, or when YUHOME or the allocator config is missing or invalid.
+description: Generate Slurm, Python, or Bash jobs with buddingScripts following the workspace job rule, wire abstract data paths into them through the workspace data rule, and set up the YuLabDataAllocator config. Apply when drafting job wrappers, expanding job templates, passing pipeline data paths into jobs, or when YUHOME or the allocator config is missing or invalid.
 ---
 
 # XP pipeline tools

@@ -1,4 +1,4 @@
 interface:
   display_name: "XP Pipeline Tools"
-  short_description: "Build jobs and resolve YuLab data paths"
+  short_description: "Build jobs and resolve abstract data paths"
   default_prompt: "Use Skill '$xp-pipeline-tools' to generate this pipeline job or resolve its data paths."
