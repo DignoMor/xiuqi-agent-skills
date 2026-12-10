@@ -62,7 +62,7 @@ and returns its URL. Without the CLI, it gives you a title and body to paste int
 the [new issue form](https://github.com/DignoMor/xiuqi-agent-skills/issues/new).
 To review the wording first, ask for a draft.
 
-Submit each change on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
+Submit changes to repository contents on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
 
 ## License
 
