@@ -72,7 +72,9 @@ even when their value is `None`.>
 <Write `None` when the workflow needs no scope-owned local program logic.
 Otherwise, provide one entry per small local program with: its
 `script/<script_name>.py` path, required capability, PLAN artifact contracts,
-runtime constraints, and intended `spec/<script_name>.md`. Supporting modules
+runtime constraints, and a link to the intended `spec/<script_name>.md`.
+Record the current status (Draft, Ready, or Implemented) only in the
+specification’s Status section. Supporting modules
 may serve that public interface without separate Local Scripts entries. For
 shared code, name its owning scope, identified callers, and cross-scope
 dependencies where applicable. Every scope-owned

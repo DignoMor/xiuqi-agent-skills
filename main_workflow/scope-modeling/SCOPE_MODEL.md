@@ -132,8 +132,9 @@ human-facing **Proposal** (rationale, aims, approaches) and an agent-facing
 **Execution model** that owns the analysis boundary, inputs and outputs with
 artifact contracts, scope order and handoffs, and runtime
 environments. It names each required local capability, its runtime
-constraints, and the `spec/<script_name>.md` intended to supply it; it does not
-pre-decide or duplicate that script's interface.
+constraints, and links to the specification intended to supply it. That
+specification owns the script interface and records current implementation
+status in its Status section.
 
 Every **leaf** PLAN.md documents under **External dependencies** the
 **tool environment** that runs the leaf's jobs — the environment name as wired in

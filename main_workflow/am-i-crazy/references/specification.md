@@ -64,9 +64,14 @@ requirements.
    artifacts this script consumes and produces.>
 
    ## Interface
-   <Document the entrypoint, arguments, inputs, outputs, errors, side effects,
-   and runtime dependencies. Define the exact format of each artifact this script
-   owns. For an artifact defined elsewhere, reference its authoritative contract.
+   <Document the entrypoint, arguments, errors, side effects, and runtime dependencies.
+   Inputs: Link each input to its authoritative definition, using upstream format
+   documentation for external formats. Name the fields, keys, ordering, or other
+   guarantees this script relies on. Put decisions about how to use the data
+   under Required behavior.
+   Outputs: Give each artifact this script owns a heading consumers can link
+   to directly. Under it, define the artifact's exact format and meaning.
+   Link to the authoritative definition for outputs owned elsewhere.
    State which outputs a caller can consume after a failure or rerun, including
    whether files consumed together still form a complete, consistent set.>
 
