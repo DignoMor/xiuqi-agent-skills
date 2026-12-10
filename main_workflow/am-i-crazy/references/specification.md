@@ -66,13 +66,17 @@ requirements.
    ## Interface
    <Document the entrypoint, arguments, inputs, outputs, errors, side effects,
    and runtime dependencies. Define the exact format of each artifact this script
-   owns. For an artifact defined elsewhere, reference its authoritative contract.>
+   owns. For an artifact defined elsewhere, reference its authoritative contract.
+   State which outputs a caller can consume after a failure or rerun, including
+   whether files consumed together still form a complete, consistent set.>
 
    ## Required behavior
    <observable behavior and invariants>
 
    ## Acceptance criteria
-   <behavior checks through the confirmed public seam under test/>
+   <Check behavior through the confirmed public seam. For a failure guarantee,
+   start from the relevant output state, reach the failure point the guarantee
+   covers, and check the exit status and promised output state.>
 
    ## Change Log
    - <YYYY-MM-DD>: Specified the local script interface.
