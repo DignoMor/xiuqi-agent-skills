@@ -42,7 +42,8 @@ and why, following [Analysis runs](plan-writing.md#analysis-runs).>
 
 ## Workflow and data flow
 <Give each scope one entry in dependency order. Add a graph when it clarifies
-branches or joins. Use artifact names from Artifacts throughout.>
+branches or joins. Use artifact names from Artifacts throughout. See the
+[worked parent and leaf PLAN example](plan-writing.md#worked-example-cortex-overlap).>
 
 ### `<scope/path>`
 <Purpose. Name each input and its producer or external source.>
