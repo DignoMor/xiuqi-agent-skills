@@ -13,7 +13,7 @@ def git(root, *args):
     return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
 
 
-def record(root, key, kind, value):
+def record(root, key, kind, value, materials_path=None):
     root = root.resolve()
     checkout = git(root, "rev-parse", "--show-toplevel")
     if checkout.returncode or Path(checkout.stdout.strip()) != root:
@@ -29,20 +29,27 @@ def record(root, key, kind, value):
         tracked = git(root, "ls-files", "--", value)
         if tracked.returncode or tracked.stdout:
             raise ValueError("Payload contains tracked files")
-    elif kind == "datapath":
-        if any(part in {"", ".", ".."} for part in value.split("/")) or "\\" in value or "://" in value:
-            raise ValueError("Supply a machine-independent slash-separated data path")
     else:
         url = urlsplit(value)
         if url.scheme != "https" or url.netloc not in {"docs.google.com", "drive.google.com"} or url.path == "/":
             raise ValueError("Supply the verified Google Drive artifact URL")
+
+    if materials_path is not None:
+        parts = materials_path.split("/")
+        if any(part in {"", ".", ".."} for part in parts) or "\\" in materials_path or "://" in materials_path:
+            raise ValueError("Supply a workspace-relative, slash-separated materials directory")
 
     lock = root / "artifact_lock.json"
     directory = os.open(root, os.O_RDONLY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
         entries = json.loads(lock.read_text()) if lock.exists() else {}
-        entries[key] = {kind: value}
+        entry = {kind: value}
+        if materials_path is None:
+            materials_path = entries.get(key, {}).get("materials_path")
+        if materials_path is not None:
+            entry["materials_path"] = materials_path
+        entries[key] = entry
         with tempfile.NamedTemporaryFile(mode="w", dir=root, delete=False) as tmp:
             json.dump(entries, tmp, sort_keys=True, indent=2)
             tmp.write("\n")
@@ -58,10 +65,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("key")
-    parser.add_argument("kind", choices=["path", "url", "datapath"])
+    parser.add_argument("kind", choices=["path", "url"])
     parser.add_argument("value")
+    parser.add_argument("--materials-path", help="Abstract workspace data path to presentation materials")
     args = parser.parse_args()
     try:
-        record(args.root, args.key, args.kind, args.value)
+        record(args.root, args.key, args.kind, args.value, args.materials_path)
     except (ValueError, OSError, TypeError) as exc:
         parser.exit(1, f"{exc}\n")

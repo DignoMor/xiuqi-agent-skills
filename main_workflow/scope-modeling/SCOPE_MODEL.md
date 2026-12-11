@@ -200,21 +200,17 @@ root. Subscopes share this lock. The workflow producing a deliverable looks
 up its stable key before a revision and registers its locator after verifying
 the output. Local worktree payloads must exist, be ignored and be untracked.
 
-The JSON object maps each stable artifact key to exactly one locator. A
-`path` resolves relative to the directory containing the lock. A `url`
-opens the Google-hosted artifact. A `datapath` locates a deliverable stored
-under the workspace data rule. Resolve the scope data root using that rule,
-append the run and artifact suffix when applicable, and check that the
-payload exists before registration. A scope with a Google Slides deck, a data table and a
-local figure could have the following entries.
+Each key has one opening location: a scope-repository-relative `path` or a
+Google Drive `url`. A presentation can also have a `materials_path`, the
+abstract workspace data path of the directory holding its generated plots,
+plotting code, briefs and figure provenance. Resolve it with the workspace
+data rule. Source datasets are identified in figure provenance.
 
 ```json
 {
   "presentation/deck": {
-    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
-  },
-  "presentation/survival-table": {
-    "datapath": "cohort/survival/run-01/tables/survival.tsv"
+    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit",
+    "materials_path": "cohort/survival/presentation"
   },
   "presentation/figures/survival.png": {
     "path": ".artifacts/presentation/figures/survival.png"
@@ -230,10 +226,11 @@ From the installed `scope-modeling` skill directory, run the
 [registration helper](scripts/record_artifact.py):
 
 ```sh
-python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE
+python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path ABSTRACT_DIRECTORY]
 ```
 
-Choose `path`, `url` or `datapath` for `KIND`. The helper merges the entry
+Choose `path` or `url` for `KIND`. Omitting the optional argument preserves
+an existing materials directory on revision. The helper merges the entry
 and stages the lock. Include it in the scope's normal commit workflow.
 
 ## Sidecars

@@ -229,6 +229,14 @@ For scoped work, the coordinator uses the registration helper shipped with
 `scope-modeling` to record each verified brief, figure, deck or other
 deliverable. Use stable keys such as `presentation/deck`, `presentation/plot.md`
 and `presentation/figures/survival.png`, substituting the chosen deck name.
+For a scoped deck, reuse the registered materials directory or select one
+beneath the scope's resolved data root (and run, when applicable), named for
+the presentation. Follow the workspace data rule for resolving that root.
+Save the final briefs, plotting code, generated figures and provenance there,
+preserving their relative layout. On revision, update the affected materials
+and preserve unrelated files. Check the saved materials before passing their
+abstract directory as `--materials-path` on the deck's registration. A
+standalone figure or brief can still be registered individually.
 Adopt legacy artifacts when first used or revised. Keep figure inputs in their
 provenance records beside the plotting scripts. Return the verified URL for
 Google decks and disclose any incomplete connector checks.
