@@ -3,6 +3,8 @@
 from pathlib import Path
 import re
 import runpy
+import argparse
+import sys
 
 
 TOP_LEVEL_FILES = {'plot.md', 'slide.md', 'render.sh', 'plot.py', 'index.html', 'serve.py', 'README.md'}
@@ -12,7 +14,7 @@ PROVENANCE = re.compile(r'^plot_[A-Za-z0-9_]+\.provenance\.json$')
 FIGURE_REFERENCE = re.compile(r'^[ \t]*Figure:[ \t]*`?([^`\s]+)`?', re.M)
 
 
-def layout(folder, outline):
+def layout(folder, outline, google=False):
     """Enforce the fixed presentation artifact folder structure."""
     errors = []
     for entry in sorted(folder.iterdir()):
@@ -24,7 +26,10 @@ def layout(folder, outline):
                 errors.append(f'Unexpected directory: {name}')
         elif not (name in TOP_LEVEL_FILES or PLOT_SCRIPT.match(name) or PROVENANCE.match(name)):
             errors.append(f'Unexpected top-level file: {name}')
-    for name in ('plot.md', 'slide.md', 'index.html', 'serve.py', 'README.md'):
+    required = ['plot.md', 'slide.md', 'README.md']
+    if not google:
+        required.extend(['index.html', 'serve.py'])
+    for name in required:
         if not (folder / name).is_file():
             errors.append(f'Missing required file: {name}')
     for script in folder.glob('plot_*.py'):
@@ -44,7 +49,18 @@ def layout(folder, outline):
 
 
 if __name__ == '__main__':
+    if '--google' in sys.argv[1:]:
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--google', action='store_true')
+        parser.add_argument('outline', type=Path)
+        outline = parser.parse_args().outline
+        errors = layout(outline.parent, outline.read_text(), google=True)
+        if errors:
+            raise SystemExit('\n'.join(errors))
+        raise SystemExit(0)
     validator = Path(__file__).resolve().parents[2] / 'xiuqi-slide-deck/scripts/validate_deck.py'
+    if not validator.is_file():
+        validator = Path(__file__).resolve().parents[3] / 'slide_skills/xiuqi-slide-deck/scripts/validate_deck.py'
     if not validator.is_file():
         raise SystemExit('Install xiuqi-slide-deck alongside present-results to validate this deck.')
     raise SystemExit(runpy.run_path(str(validator))['main'](layout))

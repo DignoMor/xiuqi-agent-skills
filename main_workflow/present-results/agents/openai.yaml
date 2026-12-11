@@ -1,4 +1,4 @@
 interface:
   display_name: "Present Results"
-  short_description: "Build figures and an offline HTML presentation"
+  short_description: "Build figures and local or Google Slides presentations"
   default_prompt: "Use Skill '$present-results' to build the figures and presentation for these results."

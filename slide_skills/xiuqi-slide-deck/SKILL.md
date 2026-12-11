@@ -17,6 +17,17 @@ supplied figures and cite their sources. When a claim needs a missing or
 revised figure, describe the comparison needed to the requester or results
 coordinator. Preserve user-saved PDF snapshots across revisions.
 
+Use the caller’s repo credit choice or read `Repo credit` from the workspace
+slide rule. Add the credit only for `yes`. With an explicit `no`, remove
+any previously generated repo credit during revision. If the preference is
+absent, preserve existing slides and leave new slides unmarked.
+
+For opted-in decks set `data-repo-credit="yes"` on the template's `main`
+element; remove the attribute for an explicit opt-out. The template places
+one credit in the lower-right margin on every slide. When updating older
+HTML, carry over the credit rendering and export support from the template.
+Check the mark remains legible and clear of slide content.
+
 Run the [deck validator](scripts/validate_deck.py) against the outline and
 follow the [verification guide](references/verification.md) for browser checks
 and visual review. Deliver the deck, outline, verification results, and opening

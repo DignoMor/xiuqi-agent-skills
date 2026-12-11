@@ -15,7 +15,7 @@ OUTLINE = '# Presentation title\n## Section title\n### Content slide title\n'
 
 class ValidatorTests(unittest.TestCase):
     def setUp(self):
-        self.html = (ROOT.parent / 'xiuqi-slide-deck/assets/index.html').read_text()
+        self.html = (ROOT.parents[1] / 'slide_skills/xiuqi-slide-deck/assets/index.html').read_text()
 
     def make_folder(self, directory, outline=OUTLINE):
         (directory / 'slide.md').write_text(outline)

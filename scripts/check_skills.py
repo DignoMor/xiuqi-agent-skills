@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GROUPS = ("main_workflow", "external_tools", "experimental")
+GROUPS = ("main_workflow", "external_tools", "experimental", "slide_skills")
 PLUGIN_JSON = ".claude-plugin/plugin.json"
 
 # `/<name>` tokens in backticks that are allowed although no skill in this

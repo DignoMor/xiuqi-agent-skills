@@ -48,6 +48,7 @@ in terms of what the user can learn or do. Review is optional.
 - Review existing PLAN aims, scope handoffs, and job status together → `/audit-scope`.
 - Read-only run or deliverable status, including detached runs → `/summarize-job`.
 - A presentation from supplied material, or an outline alone → `/xiuqi-slide-deck`.
+- A native Google Slides deck or an in-place revision → `/google-slide-deck`.
 - Results ready for human review or sharing → `/present-results` on the
   results folder.
 - Jobs that ended yesterday and today across scopes → `/morning-brief`, which
