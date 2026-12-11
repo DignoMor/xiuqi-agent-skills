@@ -1,0 +1,38 @@
+{
+  "page_size_pt": [720, 405],
+  "colors": {
+    "paper": "#FFFFFF",
+    "ink": "#222222",
+    "muted": "#55565A",
+    "accent": "#B31B1B"
+  },
+  "styles": {
+    "label":   ["Work Sans", 10, "accent"],
+    "cover":   ["Lora", 52, "ink"],
+    "heading": ["Lora", 32, "ink"],
+    "caption": ["Lora", 16, "muted"],
+    "credit":  ["Work Sans", 9, "muted"]
+  },
+  "credit_box": [451, 377, 232, 22],
+  "layouts": {
+    "title": {
+      "label":   [38, 91, 365, 27],
+      "title":   [36, 137, 390, 95],
+      "rule":    [43, 255, 46, 2],
+      "caption": [38, 273, 355, 39],
+      "globe":   [412, 73, 258, 258]
+    },
+    "section": {
+      "label":   [38, 93, 640, 27],
+      "title":   [36, 136, 645, 100],
+      "rule":    [43, 255, 46, 2],
+      "caption": [38, 273, 640, 60]
+    },
+    "figure": {
+      "label":   [38, 15, 640, 26],
+      "title":   [36, 43, 647, 64],
+      "figure":  [43, 115, 634, 204],
+      "caption": [38, 325, 645, 50]
+    }
+  }
+}
