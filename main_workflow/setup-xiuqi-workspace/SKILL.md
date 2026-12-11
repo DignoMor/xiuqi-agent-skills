@@ -315,22 +315,30 @@ and scope sidecars, are listed there as not temporary.
 10. Apply the cleanup hunks the user selected in step 6, using the rule
     documents actually installed as the source of truth. Skip any hunk
     whose matching rule was declined or changed during review.
-11. **Verify the installed slide host.** Keep setup tests under the workspace's
-    `.xp-agent-skills/slide-tests/`, independent of analysis scopes. Use a
-    separate record for each host, including its locator and check outcome.
-    - **local slide deck**: use `xiuqi-slide-deck` to create a Hello world
-      outline and editable deck in `slide-tests/local/` beneath
-      `.xp-agent-skills/`. Run the companion deck validator and report its
-      result and the deck path. This choice needs no Google connector.
-    - **Google Slides**: use `google-slide-deck` with the connected account.
-      Save the new presentation URL in `slide-tests/google.md` immediately.
-      Read its slides, put “Hello world” in a native title element and read
-      the text back by URL. Report the URL and actual outcome.
-    - On refresh, reopen the recorded test. Verify the existing user-edited
-      content in place. After an interrupted setup, inspect the recorded
-      artifact and finish only missing setup work. If access fails, retain
-      the locator and preference, record the failed step, and report the
-      connector error. Confirm replacement before recreating a missing test.
+11. **Delegate the test slide.** Spawn one slide-authoring subagent for the
+    installed host. Give it the matching skill below, the workspace path,
+    and the existing test record if present. Ask it to invoke that skill
+    and deliver one presentation-ready welcome slide titled “Hello world”.
+    The worker owns composition, authoring and visual review. Ask it to
+    inspect the rendered slide at presentation size and correct any visible
+    layout issues before returning the locator and verification results.
+
+    - **local slide deck** — invoke `xiuqi-slide-deck` with the destination
+      `.xp-agent-skills/slide-tests/local/` under this workspace. Return the
+      editable deck path and the companion deck validator's results.
+    - **Google Slides** — invoke `google-slide-deck` with the connected
+      account. Give the worker the workspace record
+      `.xp-agent-skills/slide-tests/google.md` so it can save the URL as
+      soon as the presentation exists. Have it reopen that URL and verify
+      the editable title after authoring.
+
+    On refresh, give the worker a verification-only assignment for the
+    recorded deck. Preserve user edits. After an interrupted setup, ask it
+    to inspect the saved artifact and finish only missing work. Confirm
+    replacement before recreating a missing test. Keep the locator and
+    preference if access fails. Record the worker's actual outcome under
+    `.xp-agent-skills/slide-tests/` for the chosen host and report any
+    connector, delegation or rendering checks that could not run.
 12. **Report** the installed files, setup check results, and harness
     instruction file changes grouped by workspace. Do not commit; the workspace
     owner decides whether `.xp-agent-skills/` and `AGENTS.md` are versioned.
