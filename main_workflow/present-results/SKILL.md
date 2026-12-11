@@ -99,16 +99,14 @@ Resolve relative references
 from this directory. Inspect related source folders only as needed for claims
 and data provenance.
 
-When drafting or revising slide titles, avoid questions. State the takeaway
-when the evidence supports one, or name the topic or decision when it is open.
-
 Use `slide.md` for the outline. If only a legacy `slides.md` exists, rename it.
 If both exist, ask which is authoritative, then remove the other. Existing
 Markdown need not match the templates.
 
 For figure work, adapt [the plot brief](assets/plot.md) and read
-[the figure guide](references/figures.md). For outline or deck work, use
-the selected host's authoring skill for decks and the local outline template for briefs.
+[the figure guide](references/figures.md). When drafting or revising the outline, follow
+[the outline drafting guide](references/outline.md). For deck assembly, use the
+selected host's authoring skill.
 
 `plot.md` owns data sources, transformations, scientific figure meaning, and
 output filenames. `slide.md` owns slide order, titles, narrative, and placement
