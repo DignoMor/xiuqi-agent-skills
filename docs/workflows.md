@@ -24,28 +24,21 @@ Planning continues in one conversation through interface decisions and specifica
 
 ## Slide artifact locations
 
-Both setup and scoped presentations use a root-level `artifact_lock.json`.
-Workspace setup owns its entry in the workspace root. Analysis results own
-their entries in the scope repository root. When those roots coincide, their
-entries share one file. A workspace can record its setup deck before it has
-any scopes. Track the lock in Git and ignore local payloads.
+Each scope Git repository tracks its own `artifact_lock.json` at the root.
+Register deliverables owned by that scope and keep local payloads ignored.
+Workspace setup keeps its Hello world locator and verification outcome in
+the workspace's `.xp-agent-skills/slide-tests/` directory.
 
 The JSON object maps each stable artifact key to exactly one locator. A
 `path` resolves relative to the directory containing the lock. A `url`
 opens the Google-hosted artifact. A `datapath` locates a deliverable stored
 under the workspace data rule. Resolve the scope data root using that rule,
 append the run and artifact suffix when applicable, and check that the
-payload exists before registration. For example, this workspace is also the
-scope root, and both setup hosts have previously been verified:
+payload exists before registration. A scope with a Google Slides deck, a data table and a
+local figure could have the following entries.
 
 ```json
 {
-  "setup/hello-world/google": {
-    "url": "https://docs.google.com/presentation/d/EXAMPLE_SETUP_ID/edit"
-  },
-  "setup/hello-world/local": {
-    "path": ".xp-agent-skills/slide-tests/local/index.html"
-  },
   "presentation/deck": {
     "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
   },
