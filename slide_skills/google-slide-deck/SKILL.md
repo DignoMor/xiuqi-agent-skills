@@ -10,6 +10,9 @@ For a new deck, create a native presentation with the connected Slides or Drive
 connector and retain its returned ID immediately. On ambiguous creation failure,
 look up the intended file before retrying. Keep existing sharing settings.
 
+When drafting or revising slide titles, avoid questions. State the takeaway
+when the evidence supports one, or name the topic or decision when it is open.
+
 For a new deck, use the [bundled Cornell template](assets/cornell.json)
 unless the user provides a different template or design. It stores a 720 × 405
 pt canvas, colors, typography and element boxes in points. The title layout

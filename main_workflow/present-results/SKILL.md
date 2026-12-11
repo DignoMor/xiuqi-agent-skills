@@ -99,6 +99,9 @@ Resolve relative references
 from this directory. Inspect related source folders only as needed for claims
 and data provenance.
 
+When drafting or revising slide titles, avoid questions. State the takeaway
+when the evidence supports one, or name the topic or decision when it is open.
+
 Use `slide.md` for the outline. If only a legacy `slides.md` exists, rename it.
 If both exist, ask which is authoritative, then remove the other. Existing
 Markdown need not match the templates.
