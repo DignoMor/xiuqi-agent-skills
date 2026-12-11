@@ -317,7 +317,12 @@ and scope sidecars, are listed there as not temporary.
     whose matching rule was declined or changed during review.
 11. **Delegate the test slide.** Spawn one slide-authoring subagent for the
     installed host. Give it the matching skill below, the workspace path,
-    and the existing test record if present. Ask it to invoke that skill
+    and the matching entry from `<workspace>/artifact_lock.json` if present.
+    Use stable keys `setup/hello-world/local` and `setup/hello-world/google`.
+    Each value is an object with exactly one locator: `{"path": "..."}`
+    relative to the workspace root, or `{"url": "..."}` for Google Drive.
+    If an older setup has only a host-specific test record, adopt its
+    existing locator before dispatch. Ask it to invoke that skill
     and deliver one presentation-ready welcome slide titled “Hello world”.
     The worker owns composition, authoring and visual review. Ask it to
     inspect the rendered slide at presentation size and correct any visible
@@ -326,17 +331,25 @@ and scope sidecars, are listed there as not temporary.
     - **local slide deck** — invoke `xiuqi-slide-deck` with the destination
       `.xp-agent-skills/slide-tests/local/` under this workspace. Return the
       editable deck path and the companion deck validator's results.
+      Record the workspace-relative path to the HTML entry point. In Git
+      workspaces ensure the local payload is ignored and untracked.
     - **Google Slides** — invoke `google-slide-deck` with the connected
-      account. Give the worker the workspace record
-      `.xp-agent-skills/slide-tests/google.md` so it can save the URL as
-      soon as the presentation exists. Have it reopen that URL and verify
+      account. Give the worker the workspace lock path and its Google key
+      so it can record the returned URL as soon as the presentation exists. Have it reopen that URL and verify
       the editable title after authoring.
+
+    To save a locator, lock the workspace root directory with an exclusive
+    flock, read the latest JSON object (start with an empty object for a new
+    lock), update only the selected key, and atomically replace the file
+    before releasing the lock. Surface invalid JSON without overwriting it.
+    In a Git workspace, stage the lock for the owner's normal commit
+    workflow. Setup also works before the workspace has a Git repository.
 
     On refresh, give the worker a verification-only assignment for the
     recorded deck. Preserve user edits. After an interrupted setup, ask it
     to inspect the saved artifact and finish only missing work. Confirm
     replacement before recreating a missing test. Keep the locator and
-    preference if access fails. Record the worker's actual outcome under
+    preference if access fails. Keep verification status in a separate host-specific note under
     `.xp-agent-skills/slide-tests/` for the chosen host and report any
     connector, delegation or rendering checks that could not run.
 12. **Report** the installed files, setup check results, and harness

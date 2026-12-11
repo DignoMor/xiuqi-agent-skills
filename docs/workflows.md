@@ -22,6 +22,40 @@ lists them all in one place. For the two version-controlled handoff documents, s
 
 Planning continues in one conversation through interface decisions and specification commits. Alignment delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. Resume run monitoring with `/summarize-job`. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
 
+## Slide artifact locations
+
+Both setup and scoped presentations use a root-level `artifact_lock.json`.
+Workspace setup owns its entry in the workspace root. Analysis results own
+their entries in the scope repository root. When those roots coincide, their
+entries share one file. A workspace can record its setup deck before it has
+any scopes. Track the lock in Git and ignore local payloads.
+
+The JSON object maps each stable artifact key to exactly one locator. A
+`path` resolves relative to the directory containing the lock. A `url`
+opens the Google-hosted artifact. For example, this workspace is also the
+scope root, and both setup hosts have previously been verified:
+
+```json
+{
+  "setup/hello-world/google": {
+    "url": "https://docs.google.com/presentation/d/EXAMPLE_SETUP_ID/edit"
+  },
+  "setup/hello-world/local": {
+    "path": ".xp-agent-skills/slide-tests/local/index.html"
+  },
+  "presentation/deck": {
+    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
+  },
+  "presentation/figures/survival.png": {
+    "path": ".artifacts/presentation/figures/survival.png"
+  }
+}
+```
+
+Revisions reuse the existing locator. Registering one artifact preserves the
+other keys. Verification status stays with the workflow's check records, and
+figure provenance stays beside its plot script.
+
 ## Shared skills
 
 | Skill | Owns |
