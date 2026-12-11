@@ -46,9 +46,9 @@ and where to join it. The main flow is:
 | Document | Contents |
 | --- | --- |
 | [Specs](docs/specs.md) | The PLAN and local script API contract as human–agent handoffs |
-| [docs/workflows.md](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
-| [docs/development.md](docs/development.md) | Repository layout, skill metadata, and checks |
-| [docs/version-control.md](docs/version-control.md) | Branches and the release cut |
+| [Workflows](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
+| [Development](docs/development.md) | Repository layout, skill metadata, and checks |
+| [Version control](docs/version-control.md) | Branches and the release cut |
 
 ## Contributing
 
