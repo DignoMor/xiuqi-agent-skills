@@ -27,9 +27,6 @@ An optional opening `---` metadata block holds deck-wide `audience`, `purpose`,
 heading. Use plain-text titles and explicit ATX headings (`#`, `##`, `###`);
 Setext headings are unsupported. The metadata is an authoring input only.
 
-When drafting or revising slide titles, avoid questions. State the takeaway
-when the evidence supports one, or name the topic or decision when it is open.
-
 Interpret heading levels as follows:
 
 - Each level-one heading creates a title slide.
