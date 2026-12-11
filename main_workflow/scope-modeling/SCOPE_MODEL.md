@@ -193,6 +193,49 @@ repository from PLAN frontmatter, the bare origin location, the commit types
 with their subjects and approval gates, and the migration route for scopes that
 still carry nested repositories.
 
+## Artifact lock
+
+Each top-level scope Git repository tracks one `artifact_lock.json` at its
+root. Subscopes share this lock. The workflow producing a deliverable looks
+up its stable key before a revision and registers its locator after verifying
+the output. Local worktree payloads must exist, be ignored and be untracked.
+
+The JSON object maps each stable artifact key to exactly one locator. A
+`path` resolves relative to the directory containing the lock. A `url`
+opens the Google-hosted artifact. A `datapath` locates a deliverable stored
+under the workspace data rule. Resolve the scope data root using that rule,
+append the run and artifact suffix when applicable, and check that the
+payload exists before registration. A scope with a Google Slides deck, a data table and a
+local figure could have the following entries.
+
+```json
+{
+  "presentation/deck": {
+    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
+  },
+  "presentation/survival-table": {
+    "datapath": "cohort/survival/run-01/tables/survival.tsv"
+  },
+  "presentation/figures/survival.png": {
+    "path": ".artifacts/presentation/figures/survival.png"
+  }
+}
+```
+
+Revisions reuse the existing locator. Registering one artifact preserves the
+other keys. Verification status stays with the workflow's check records, and
+figure provenance stays beside its plot script.
+
+From the installed `scope-modeling` skill directory, run the
+[registration helper](scripts/record_artifact.py):
+
+```sh
+python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE
+```
+
+Choose `path`, `url` or `datapath` for `KIND`. The helper merges the entry
+and stages the lock. Include it in the scope's normal commit workflow.
+
 ## Sidecars
 
 These are not active jobs. Exclude them from the recursive job tree:

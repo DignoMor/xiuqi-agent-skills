@@ -14,8 +14,8 @@ user-selected results folder.
 
 For deck generation, honor the explicit destination or the workspace preference
 in `.xp-agent-skills/doc/slides.md`. When neither exists, keep an existing
-deck's host or ask which host to use. For scoped work, the coordinator owns all reads and updates to the scope
-artifact lock. Resolve the existing deck locator before dispatching assembly. Route local HTML to `xiuqi-slide-deck` and native Google Slides to
+deck's host or ask which host to use. For scoped work, use the installed `scope-modeling` skill's artifact lock
+contract to look up the existing deck locator before dispatching assembly. Route local HTML to `xiuqi-slide-deck` and native Google Slides to
 `google-slide-deck`. Plot-only and brief-only work skips host selection.
 
 ## Folder layout
@@ -225,19 +225,10 @@ the slide reference. Confirm that the folder passes the layout check. Never
 claim a rendered result when only its brief or code was saved.
 
 
-For scoped work, the coordinator registers each delivered artifact in the scope root's tracked
-`artifact_lock.json`, outside the results folder. For each changed brief,
-figure, deck or other deliverable, run
-`python3 scripts/record_artifact.py SCOPE_ROOT KEY path RELATIVE_PATH` from
-this skill. Use `url VERIFIED_GOOGLE_URL` for a hosted presentation. For a
-deliverable already stored under the workspace data root, resolve it using
-the workspace data rule, check that the payload exists, and register it with
-`datapath ABSTRACT_DATA_PATH`. Store the machine-independent path. Inputs
-that only support a figure remain in its provenance.
-Use stable keys such as `presentation/deck`, `presentation/plot.md` and
-`presentation/figures/survival.png`, substituting the chosen deck name.
-The helper merges entries and stages the lock. Include it in the scope's
-normal commit workflow. Keep figure provenance beside the plotting scripts.
-Adopt legacy artifacts when first used or revised. Reuse the existing locator
-for revisions and preserve entries outside the requested work. Return the
-verified URL for Google decks and disclose any incomplete connector checks.
+For scoped work, the coordinator uses the registration helper shipped with
+`scope-modeling` to record each verified brief, figure, deck or other
+deliverable. Use stable keys such as `presentation/deck`, `presentation/plot.md`
+and `presentation/figures/survival.png`, substituting the chosen deck name.
+Adopt legacy artifacts when first used or revised. Keep figure inputs in their
+provenance records beside the plotting scripts. Return the verified URL for
+Google decks and disclose any incomplete connector checks.

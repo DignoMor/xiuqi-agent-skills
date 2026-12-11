@@ -24,38 +24,11 @@ Planning continues in one conversation through interface decisions and specifica
 
 ## Slide artifact locations
 
-Each scope Git repository tracks its own `artifact_lock.json` at the root.
-`present-results` owns this lock. It resolves the destination, passes it to
-the slide builder, and registers the returned path or URL after verification.
-Local payloads stay ignored.
-Workspace setup keeps its Hello world locator and verification outcome in
-the workspace's `.xp-agent-skills/slide-tests/` directory.
-
-The JSON object maps each stable artifact key to exactly one locator. A
-`path` resolves relative to the directory containing the lock. A `url`
-opens the Google-hosted artifact. A `datapath` locates a deliverable stored
-under the workspace data rule. Resolve the scope data root using that rule,
-append the run and artifact suffix when applicable, and check that the
-payload exists before registration. A scope with a Google Slides deck, a data table and a
-local figure could have the following entries.
-
-```json
-{
-  "presentation/deck": {
-    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
-  },
-  "presentation/survival-table": {
-    "datapath": "cohort/survival/run-01/tables/survival.tsv"
-  },
-  "presentation/figures/survival.png": {
-    "path": ".artifacts/presentation/figures/survival.png"
-  }
-}
-```
-
-Revisions reuse the existing locator. Registering one artifact preserves the
-other keys. Verification status stays with the workflow's check records, and
-figure provenance stays beside its plot script.
+The [scope-modeling artifact lock contract](../main_workflow/scope-modeling/SCOPE_MODEL.md#artifact-lock)
+defines the schema and includes a JSON example. For scoped presentations,
+`present-results` looks up the destination, passes it to the slide builder,
+and registers verified outputs with the shared helper. Workspace setup keeps
+its Hello world locator and verification outcome in its own test record.
 
 ## Shared skills
 
