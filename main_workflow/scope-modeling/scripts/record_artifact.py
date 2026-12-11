@@ -57,6 +57,14 @@ def record(root, key, kind, value, materials_path=None):
         staged = git(root, "add", "--", lock.name)
         if staged.returncode:
             raise ValueError(staged.stderr.strip())
+        changes = git(root, "diff", "--cached", "--quiet", "--", lock.name)
+        if changes.returncode == 0:
+            return
+        if changes.returncode != 1:
+            raise ValueError(changes.stderr.strip())
+        commit = git(root, "commit", "--only", "-m", f"Register artifact: {key}", "--", lock.name)
+        if commit.returncode:
+            raise ValueError(commit.stderr.strip() or commit.stdout.strip())
     finally:
         os.close(directory)
 
