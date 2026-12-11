@@ -225,7 +225,13 @@ and scope sidecars, are listed there as not temporary.
    pass.
    Ask which slide host to use: **Google Slides** or **local slide deck**.
    On refresh propose the installed preference. Fill `{{SLIDE_HOST}}` in
-   the slides rule with the confirmed label and include it in the comparison.
+   the slides rule with the confirmed label. Then ask exactly:
+
+   > Can I add a mark crediting the skill repo in all slides? (´・ω・)
+
+   Show the proposed corner text, `Made with DignoMor/xiuqi-agent-skills`.
+   Fill `{{REPO_CREDIT}}` with `yes` only on opt-in, otherwise `no`. On
+   refresh, show the saved choice. Include both preferences in the comparison.
 
 6. **Render and compare.** Render `environment.md` by filling its
    placeholders as described above. Render the chosen data variant (replace every
@@ -316,7 +322,7 @@ and scope sidecars, are listed there as not temporary.
     documents actually installed as the source of truth. Skip any hunk
     whose matching rule was declined or changed during review.
 11. **Delegate the test slide.** Spawn one slide-authoring subagent for the
-    installed host. Give it the matching skill below, the workspace path,
+    installed host. Give it the installed repo credit choice, matching skill, workspace path,
     and the existing test record if present. Ask it to invoke that skill
     and deliver one presentation-ready welcome slide titled “Hello world”.
     The worker owns composition, authoring and visual review. Ask it to
@@ -333,7 +339,8 @@ and scope sidecars, are listed there as not temporary.
       the editable title after authoring.
 
     On refresh, give the worker a verification-only assignment for the
-    recorded deck. Preserve user edits. After an interrupted setup, ask it
+    recorded deck. If the credit choice changed, apply just that footer change
+    to the test deck before checking it. Preserve user edits. After an interrupted setup, ask it
     to inspect the saved artifact and finish only missing work. Confirm
     replacement before recreating a missing test. Keep the locator and
     preference if access fails. Record the worker's actual outcome under

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="present-results-template-version" content="8">
+<meta name="present-results-template-version" content="9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presentation title</title>
 <style id="deck-style">
@@ -38,6 +38,7 @@ main { width: 1600px; height: 900px; transform-origin: top left; }
 }
 /* Slim accent bar replaces the heavy top border. */
 .slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: var(--accent); }
+.repo-credit { position: absolute; right: 40px; bottom: 18px; font: 18px/1.2 var(--font); color: inherit; }
 .slide[hidden] { display: none; }
 .title, .section { display: flex; flex-direction: column; justify-content: center; }
 .title { background: linear-gradient(135deg, var(--paper) 55%, var(--surface)); }
@@ -295,6 +296,20 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
   const previous = $('#previous'), next = $('#next'), progress = $('#progress');
   const notesBox = $('#notes'), statusEl = $('#status'), deckStyle = $('#deck-style');
   const slides = () => [...deck.querySelectorAll(':scope > .slide')];
+  function syncRepoCredit(slide) {
+    const existing = slide.querySelector(':scope > .repo-credit');
+    if (deck.dataset.repoCredit !== 'yes') {
+      existing?.remove();
+      return;
+    }
+    if (!existing) {
+      const mark = document.createElement('span');
+      mark.className = 'repo-credit';
+      mark.textContent = 'Made with DignoMor/xiuqi-agent-skills';
+      slide.append(mark);
+    }
+  }
+  slides().forEach(syncRepoCredit);
   const EDITABLE = 'h1,h2,h3,p,li,th,td,figcaption';
   const FIT_PROPS = ['fontSize', 'marginTop', 'marginBottom', 'paddingTop', 'paddingBottom'];
   let autosaveTimer, canServe = location.protocol.startsWith('http') ? null : false;
@@ -344,7 +359,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
       const scale = bounds.height / 900;
       const css = getComputedStyle(slide);
       const bottom = bounds.bottom - parseFloat(css.paddingBottom) * scale;
-      return [...slide.children].some(el => el.getBoundingClientRect().height &&
+      return [...slide.children].some(el => !el.matches('.repo-credit') && el.getBoundingClientRect().height &&
         el.getBoundingClientRect().bottom > bottom + scale);
     }
     let factor = 1;
@@ -471,6 +486,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
     refit(); renderThumbs(); setDirty();
   }
   function insertAfterActive(section) {
+    syncRepoCredit(section);
     section.hidden = true; active().after(section);
     renderThumbs(); show(index + 1); setDirty();
   }
@@ -552,6 +568,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
     doc.querySelector('body').removeAttribute('class');
     [...main.querySelectorAll(':scope > .slide')].forEach((slide, i) => {
       cleanSlide(slide);
+      slide.querySelector(":scope > .repo-credit")?.remove();
       slide.setAttribute('aria-label', labelOf(slide));
       if (i) slide.setAttribute('hidden', '');
     });
@@ -729,7 +746,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
     }
 
     const skip = new Set();
-    for (const el of slide.querySelectorAll('h1,h2,h3,p,ul,ol,table,img,svg,figcaption')) {
+    for (const el of slide.querySelectorAll('h1,h2,h3,p,ul,ol,table,img,svg,figcaption,.repo-credit')) {
       if (skip.has(el) || el.closest('svg') && el.tagName !== 'svg' || !el.getBoundingClientRect().height) continue;
       if (el.tagName === 'TABLE') {
         const rows = [...el.rows], b = boxOf(el), cols = [...rows[0].cells].map(c => boxOf(c).w);

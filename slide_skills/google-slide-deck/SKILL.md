@@ -20,6 +20,18 @@ in image_uris and matching createImage URL placeholders in request order. If pri
 figures cannot be embedded with the available connector, report the affected
 slides and retain their provenance. Do not publish inputs to obtain an image URL.
 
+Use the caller’s repo credit choice or read `Repo credit` from the workspace
+slide rule. Add the credit only for `yes`. With an explicit `no`, remove
+any previously generated repo credit during revision. If the preference is
+absent, preserve existing slides and leave new slides unmarked.
+
+For opted-in decks place one native text box reading
+`Made with DignoMor/xiuqi-agent-skills` in the lower-right margin of every
+slide, including title and section slides. Use a small, legible size and
+contrast against each background. Reuse the existing credit when revising
+or duplicating a slide. Check every page for a single visible mark clear of
+content and page numbers.
+
 Read back the presentation by ID and compare slide order, text and figure
 elements against the outline. Inspect rendered slides for fit and legibility
 when available. Return the verified presentation URL and report any incomplete

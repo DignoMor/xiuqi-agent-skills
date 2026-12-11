@@ -192,7 +192,8 @@ When the requested mode includes slides, spawn a slide-assembly subagent after
 all required figures are verified. In slides-only mode, inspect existing figures
 and their evidence first. Give the worker the selected outline, final figure
 manifest and provenance, supporting evidence, and the selected authoring skill.
-Pass the local output folder or the existing Google presentation URL. For a
+Pass the saved `Repo credit` preference from the workspace slide rule
+along with the local output folder or existing Google presentation URL. For a
 new Google deck, request creation and a verified URL in return. For either
 Google operation, require native readback and figure checks. For local HTML, the worker follows xiuqi-slide-deck
 for assembly and verification, using this skill’s validator entrypoint so the same
