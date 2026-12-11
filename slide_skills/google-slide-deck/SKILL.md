@@ -15,7 +15,8 @@ slide and element IDs, preserve unrelated edits and speaker notes, and use the
 read revision ID as a write precondition when available. On conflict or an
 interrupted batch, reread and apply only outstanding changes. Use native text
 and shapes for editable narrative. Embed the verified figures at their original
-aspect ratios using an image source accessible to Slides. If private local
+aspect ratios. With the Drive batch-update connector, supply local image paths
+in image_uris and matching createImage URL placeholders in request order. If private local
 figures cannot be embedded with the available connector, report the affected
 slides and retain their provenance. Do not publish inputs to obtain an image URL.
 

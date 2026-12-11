@@ -17,7 +17,7 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Review jobs that ended yesterday and today | `/morning-brief` | Scope discovery, parallel scope audits, and a combined brief |
 | Turn supplied material into slides | `/xiuqi-slide-deck` | Slide outline or editable offline HTML deck |
 | Create or revise native Google Slides | `/google-slide-deck` | Editable Google Slides presentation |
-| Review the results of a finished run | `/present-results <results-folder>` | Offline HTML slide deck with reproducible figures |
+| Review the results of a finished run | `/present-results <results-folder>` | Workspace-selected slide host with reproducible figures |
 | Flatten a top-level scope's nested repositories | `/migrate-scope-git <scope>` | One repository per top-level scope with annotated PLANs |
 
 Planning continues in one conversation through interface decisions and specification commits. Alignment delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. Resume run monitoring with `/summarize-job`. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.

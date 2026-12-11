@@ -1,6 +1,6 @@
 ---
 name: present-results
-description: Create or revise a presentation of analysis results in a selected results folder. Use for an offline HTML deck or its individual components, including the slide outline, figure brief, and reproducible presentation figures.
+description: Create or revise a presentation of analysis results in a selected results folder. Use for a native Google Slides or offline HTML deck or its individual components, including the slide outline, figure brief, and reproducible presentation figures.
 ---
 
 # Present results
@@ -11,6 +11,12 @@ under its shared, gitignored `.artifacts/` directory as the results folder.
 Use the selected deck name, defaulting to `presentation/`. Resolve analysis
 inputs from their original locations. For work outside a scope, use the
 user-selected results folder.
+
+For deck generation, honor the explicit destination or the workspace preference
+in `.xp-agent-skills/doc/slides.md`. When neither exists, keep an existing
+deck's host or ask which host to use. Consult the scope lock before creating
+a deck. Route local HTML to `xiuqi-slide-deck` and native Google Slides to
+`google-slide-deck`. Plot-only and brief-only work skips host selection.
 
 ## Folder layout
 
@@ -31,6 +37,12 @@ user-selected results folder.
     ├── latest.json              # copy of the newest verification.json
     └── <timestamp>/             # verification.json plus screenshots
 ```
+
+For Google Slides the local results folder contains the briefs, handoff and
+figure pipeline. HTML, the server, snapshots and HTML verification records
+are local-deck outputs. In the Google render script, invoke the validator
+with `--google` after plotting to check the local evidence. Verify the
+native presentation separately through the connector.
 
 Rules:
 
@@ -93,7 +105,7 @@ Markdown need not match the templates.
 
 For figure work, adapt [the plot brief](assets/plot.md) and read
 [the figure guide](references/figures.md). For outline or deck work, use
-the installed `xiuqi-slide-deck` skill and its templates.
+the selected host's authoring skill for decks and the local outline template for briefs.
 
 `plot.md` owns data sources, transformations, scientific figure meaning, and
 output filenames. `slide.md` owns slide order, titles, narrative, and placement
@@ -130,7 +142,7 @@ Let these skills own the domain conventions and tool/environment instructions.
 Keep generated plotting code independent of path resolution: accept resolved
 input paths as arguments. If a required domain skill is unavailable, report
 that dependency for the affected work; ordinary presentation work can continue.
-Slide work requires the companion `xiuqi-slide-deck` skill. Plot-only work can run independently.
+Deck assembly requires the selected host’s companion skill. Plot-only work can run independently.
 
 ## Delegate figure generation and slide assembly
 
@@ -179,7 +191,7 @@ brief requirements or slide readability and record meaningful changes per plot.
 When the requested mode includes slides, spawn a slide-assembly subagent after
 all required figures are verified. In slides-only mode, inspect existing figures
 and their evidence first. Give the worker the selected outline, final figure
-manifest and provenance, supporting evidence, existing deck if any, and the xiuqi-slide-deck skill. The worker follows that skill
+manifest and provenance, supporting evidence, existing deck if any, and the selected authoring skill. For Google Slides, give the worker the locked URL for revisions and require native readback and figure checks. For local HTML, the worker follows xiuqi-slide-deck
 for assembly and verification, using this skill’s validator entrypoint so the same
 verification run includes results-folder checks. The worker owns the HTML and new verification records,
 and reports proposed outline or figure changes to the coordinator. If a figure
@@ -194,7 +206,7 @@ HTML. The `present-results-template-version` metadata tracks the bundled version
 
 Brief-only completion requires saved, consistent briefs or explicitly marked
 drafts with consequential open questions. Plot completion requires a successful
-run, every named output, and reported scientific and visual checks. Deck
+run, every named output, and reported scientific and visual checks. Local deck
 completion requires `index.html` and structural checks against the selected
 outline using [scripts/validate_deck.py](scripts/validate_deck.py). Follow the
 verification reference for browser checks, screenshots, and evidence records;
@@ -208,3 +220,17 @@ assumptions affecting interpretation, and generated artifacts left stale by a
 restricted mode. For a deck, include opening and navigation instructions from
 the slide reference. Confirm that the folder passes the layout check. Never
 claim a rendered result when only its brief or code was saved.
+
+
+For scoped work, register each delivered artifact in the scope root's tracked
+`artifact_lock.json`, outside the results folder. For each changed brief,
+figure, deck or other deliverable, run
+`python3 scripts/record_artifact.py SCOPE_ROOT KEY path RELATIVE_PATH` from
+this skill, or use `url VERIFIED_GOOGLE_URL` for the hosted presentation.
+Use stable keys such as `presentation/deck`, `presentation/plot.md` and
+`presentation/figures/survival.png`, substituting the chosen deck name.
+The helper merges entries and stages the lock. Include it in the scope's
+normal commit workflow. Keep figure provenance beside the plotting scripts.
+Adopt legacy artifacts when first used or revised. Reuse the existing locator
+for revisions and preserve entries outside the requested work. Return the
+verified URL for Google decks and disclose any incomplete connector checks.

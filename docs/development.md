@@ -9,9 +9,10 @@ Branching and releases are in [version-control.md](version-control.md).
 | --- | --- |
 | `external_tools/` | Guidance for the XP analysis tools |
 | `main_workflow/` | Xiuqi's workflow for planning, implementing, and auditing analyses |
+| `slide_skills/` | Local HTML and native Google Slides authoring |
 | `experimental/` | Work-in-progress skills and skills that depend on private tools, installed like the others (see [experimental/README.md](../experimental/README.md)) |
 
-Installed skill names must be unique across all three groups.
+Installed skill names must be unique across all groups.
 Every skill has `SKILL.md` and `agents/openai.yaml`. A skill that sets
 `disable-model-invocation: true` also sets
 `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
