@@ -7,11 +7,8 @@ and `index.html`, the deck's audience, and its purpose from the request and
 available context.
 
 Use supplied reports, data, and relevant project documentation to support
-claims. When claims depend on analysis scope ownership, contracts, dependencies,
-or run evidence, use the conditional domain skills named in `../SKILL.md`.
-Read only the related PLANs and local script API contracts needed for the presentation.
-For ordinary presentations, work directly from the supplied content and
-established audience and purpose.
+claims. When a results coordinator supplies a figure manifest and scope evidence,
+use them to check the claims and selected figures.
 
 Keep planned work distinct from observed results. Surface missing plans,
 contradictory contracts, and unresolved context that affect slide claims. This
@@ -77,11 +74,9 @@ invent measurements or use illustrative graphics as experimental results.
 
 ## Resolve figure references
 
-Use the figure filenames recorded in the selected outline; each resolves to
-`figures/<name>` beside `slide.md`. Follow the mode and
-figure synchronization rules in `../SKILL.md` for missing or changed figures.
-Use the delegated figure workflow in `../SKILL.md`; report missing or changed
-figure needs to the coordinator before assembly.
+Resolve supplied images from the outline and source material. For a results
+deck, resolve each figure by its manifest filename under `figures/` beside the
+outline. Report missing or changed figure needs to the coordinator.
 Inspect generated figures before embedding them, and check readability again
 inside the deck at both verification viewports and all footer visibility states.
 Cite the underlying evidence near each claim.
@@ -94,8 +89,8 @@ and edit the copy; also copy `assets/serve.py` beside it unmodified. For an exis
 write the revised deck to that same output path. Read
 [references/verification.md](verification.md) for the versioned update
 policy before migrating an existing deck. An older `slides.html` may be
-read as input, but it must be removed once `index.html` replaces it; the fixed
-folder layout in `../SKILL.md` allows no second deck file or backup copy.
+read as input, but it can be retained as source material in standalone work. In a results folder,
+follow the coordinator’s fixed layout.
 
 Replace the example slide elements inside `main` with
 one `section.slide` per outline entry, using `title`, `section`, or `content`

@@ -3,16 +3,15 @@
 ## Run checks
 
 Run the skill's `scripts/validate_deck.py` with the selected `slide.md` as its
-positional argument, using the workspace `.venv` interpreter. The script checks
-the neighboring `index.html`, enforces the fixed folder layout from
-`../SKILL.md`, and creates a timestamped `verification/` subdirectory beside
+positional argument, using Python 3. The script checks
+the neighboring `index.html` and creates a timestamped `verification/` subdirectory beside
 the outline. It copies the record to `verification/latest.json` and deletes
 all but the newest two runs; `--keep N` changes the count and `--keep 0`
 retains everything. `--output` selects a different, new directory inside
 `verification/`; existing evidence directories are never overwritten.
 
 Use `--browser` when the authoring environment has Playwright and Chromium.
-Playwright is installed in the workspace `.venv`; if launching fails with a
+Use the Python environment containing Playwright. If launching fails with a
 missing executable, run `playwright install chromium` from that environment or
 pass `--chromium-executable <path>` to an existing Chromium binary. Record the
 command used. It
