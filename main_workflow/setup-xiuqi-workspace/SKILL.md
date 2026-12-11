@@ -24,6 +24,7 @@ Rule documents currently shipped:
 | `templates/doc/environment.md` + `templates/doc/environment/<manager>.md` | `.xp-agent-skills/doc/environment.md` | the **workspace environment rule** |
 | `templates/doc/data.<manager>.md` | `.xp-agent-skills/doc/data.md` | the **workspace data rule** |
 | `templates/doc/jobs.<runner>.md` | `.xp-agent-skills/doc/jobs.md` | the **workspace job rule** |
+| `templates/doc/slides.md` | `.xp-agent-skills/doc/slides.md` | the **workspace slide host** |
 | `templates/doc/tmp.md` | `.xp-agent-skills/doc/tmp.md` | the **workspace temporary file rule** |
 
 Templates follow three naming patterns:
@@ -222,6 +223,10 @@ and scope sidecars, are listed there as not temporary.
    leaves existing leaves with the old job generator and generated-job
    folder: report that each leaf is migrated on its next `/align-to-plan`
    pass.
+   Ask which slide host to use: **Google Slides** or **local slide deck**.
+   On refresh propose the installed preference. Fill `{{SLIDE_HOST}}` in
+   the slides rule with the confirmed label and include it in the comparison.
+
 6. **Render and compare.** Render `environment.md` by filling its
    placeholders as described above. Render the chosen data variant (replace every
    `{{DATA_ROOT}}` in `data.path.md` with the confirmed data root). Check
@@ -292,7 +297,7 @@ and scope sidecars, are listed there as not temporary.
 
    - At session start, read and apply the workspace rules in
      `.xp-agent-skills/doc/environment.md`, `.xp-agent-skills/doc/data.md`,
-     `.xp-agent-skills/doc/jobs.md`, and `.xp-agent-skills/doc/tmp.md`.
+     `.xp-agent-skills/doc/jobs.md`, `.xp-agent-skills/doc/tmp.md`, and `.xp-agent-skills/doc/slides.md`.
    - Use `/ask-xiuqi` to choose the appropriate pipeline workflow.
    ```
 
@@ -310,7 +315,23 @@ and scope sidecars, are listed there as not temporary.
 10. Apply the cleanup hunks the user selected in step 6, using the rule
     documents actually installed as the source of truth. Skip any hunk
     whose matching rule was declined or changed during review.
-11. **Report** the installed files, setup check results, and harness
+11. **Verify the installed slide host.** Keep setup tests under the workspace's
+    `.xp-agent-skills/slide-tests/`, independent of analysis scopes. Use a
+    separate record for each host, including its locator and check outcome.
+    - **local slide deck**: use `xiuqi-slide-deck` to create a Hello world
+      outline and editable deck in `slide-tests/local/` beneath
+      `.xp-agent-skills/`. Run the companion deck validator and report its
+      result and the deck path. This choice needs no Google connector.
+    - **Google Slides**: use `google-slide-deck` with the connected account.
+      Save the new presentation URL in `slide-tests/google.md` immediately.
+      Read its slides, put “Hello world” in a native title element and read
+      the text back by URL. Report the URL and actual outcome.
+    - On refresh, reopen the recorded test. Verify the existing user-edited
+      content in place. After an interrupted setup, inspect the recorded
+      artifact and finish only missing setup work. If access fails, retain
+      the locator and preference, record the failed step, and report the
+      connector error. Confirm replacement before recreating a missing test.
+12. **Report** the installed files, setup check results, and harness
     instruction file changes grouped by workspace. Do not commit; the workspace
     owner decides whether `.xp-agent-skills/` and `AGENTS.md` are versioned.
 
