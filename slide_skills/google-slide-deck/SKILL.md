@@ -5,7 +5,7 @@ description: Create native editable Google Slides presentations from supplied ma
 
 # Google slide deck
 
-Resolve the destination from the supplied URL or the owning scope's artifact lock.
+For a revision, open the presentation URL or ID supplied by the caller.
 For a new deck, create a native presentation with the connected Slides or Drive
 connector and retain its returned ID immediately. On ambiguous creation failure,
 look up the intended file before retrying. Keep existing sharing settings.

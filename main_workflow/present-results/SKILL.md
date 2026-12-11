@@ -14,8 +14,8 @@ user-selected results folder.
 
 For deck generation, honor the explicit destination or the workspace preference
 in `.xp-agent-skills/doc/slides.md`. When neither exists, keep an existing
-deck's host or ask which host to use. Consult the scope lock before creating
-a deck. Route local HTML to `xiuqi-slide-deck` and native Google Slides to
+deck's host or ask which host to use. For scoped work, the coordinator owns all reads and updates to the scope
+artifact lock. Resolve the existing deck locator before dispatching assembly. Route local HTML to `xiuqi-slide-deck` and native Google Slides to
 `google-slide-deck`. Plot-only and brief-only work skips host selection.
 
 ## Folder layout
@@ -191,7 +191,10 @@ brief requirements or slide readability and record meaningful changes per plot.
 When the requested mode includes slides, spawn a slide-assembly subagent after
 all required figures are verified. In slides-only mode, inspect existing figures
 and their evidence first. Give the worker the selected outline, final figure
-manifest and provenance, supporting evidence, existing deck if any, and the selected authoring skill. For Google Slides, give the worker the locked URL for revisions and require native readback and figure checks. For local HTML, the worker follows xiuqi-slide-deck
+manifest and provenance, supporting evidence, and the selected authoring skill.
+Pass the local output folder or the existing Google presentation URL. For a
+new Google deck, request creation and a verified URL in return. For either
+Google operation, require native readback and figure checks. For local HTML, the worker follows xiuqi-slide-deck
 for assembly and verification, using this skill’s validator entrypoint so the same
 verification run includes results-folder checks. The worker owns the HTML and new verification records,
 and reports proposed outline or figure changes to the coordinator. If a figure
@@ -222,7 +225,7 @@ the slide reference. Confirm that the folder passes the layout check. Never
 claim a rendered result when only its brief or code was saved.
 
 
-For scoped work, register each delivered artifact in the scope root's tracked
+For scoped work, the coordinator registers each delivered artifact in the scope root's tracked
 `artifact_lock.json`, outside the results folder. For each changed brief,
 figure, deck or other deliverable, run
 `python3 scripts/record_artifact.py SCOPE_ROOT KEY path RELATIVE_PATH` from

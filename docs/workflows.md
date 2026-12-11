@@ -25,7 +25,9 @@ Planning continues in one conversation through interface decisions and specifica
 ## Slide artifact locations
 
 Each scope Git repository tracks its own `artifact_lock.json` at the root.
-Register deliverables owned by that scope and keep local payloads ignored.
+`present-results` owns this lock. It resolves the destination, passes it to
+the slide builder, and registers the returned path or URL after verification.
+Local payloads stay ignored.
 Workspace setup keeps its Hello world locator and verification outcome in
 the workspace's `.xp-agent-skills/slide-tests/` directory.
 
