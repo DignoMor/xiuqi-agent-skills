@@ -226,7 +226,11 @@ For scoped work, register each delivered artifact in the scope root's tracked
 `artifact_lock.json`, outside the results folder. For each changed brief,
 figure, deck or other deliverable, run
 `python3 scripts/record_artifact.py SCOPE_ROOT KEY path RELATIVE_PATH` from
-this skill, or use `url VERIFIED_GOOGLE_URL` for the hosted presentation.
+this skill. Use `url VERIFIED_GOOGLE_URL` for a hosted presentation. For a
+deliverable already stored under the workspace data root, resolve it using
+the workspace data rule, check that the payload exists, and register it with
+`datapath ABSTRACT_DATA_PATH`. Store the machine-independent path. Inputs
+that only support a figure remain in its provenance.
 Use stable keys such as `presentation/deck`, `presentation/plot.md` and
 `presentation/figures/survival.png`, substituting the chosen deck name.
 The helper merges entries and stages the lock. Include it in the scope's

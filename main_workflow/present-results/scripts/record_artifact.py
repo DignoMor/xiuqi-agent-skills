@@ -29,6 +29,9 @@ def record(root, key, kind, value):
         tracked = git(root, "ls-files", "--", value)
         if tracked.returncode or tracked.stdout:
             raise ValueError("Payload contains tracked files")
+    elif kind == "datapath":
+        if any(part in {"", ".", ".."} for part in value.split("/")) or "\\" in value or "://" in value:
+            raise ValueError("Supply a machine-independent slash-separated data path")
     else:
         url = urlsplit(value)
         if url.scheme != "https" or url.netloc not in {"docs.google.com", "drive.google.com"} or url.path == "/":
@@ -55,7 +58,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("key")
-    parser.add_argument("kind", choices=["path", "url"])
+    parser.add_argument("kind", choices=["path", "url", "datapath"])
     parser.add_argument("value")
     args = parser.parse_args()
     try:

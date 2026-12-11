@@ -32,7 +32,10 @@ any scopes. Track the lock in Git and ignore local payloads.
 
 The JSON object maps each stable artifact key to exactly one locator. A
 `path` resolves relative to the directory containing the lock. A `url`
-opens the Google-hosted artifact. For example, this workspace is also the
+opens the Google-hosted artifact. A `datapath` locates a deliverable stored
+under the workspace data rule. Resolve the scope data root using that rule,
+append the run and artifact suffix when applicable, and check that the
+payload exists before registration. For example, this workspace is also the
 scope root, and both setup hosts have previously been verified:
 
 ```json
@@ -45,6 +48,9 @@ scope root, and both setup hosts have previously been verified:
   },
   "presentation/deck": {
     "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
+  },
+  "presentation/survival-table": {
+    "datapath": "cohort/survival/run-01/tables/survival.tsv"
   },
   "presentation/figures/survival.png": {
     "path": ".artifacts/presentation/figures/survival.png"
