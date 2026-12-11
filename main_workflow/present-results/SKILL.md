@@ -24,7 +24,7 @@ user-selected results folder.
 ├── plot_<id>.provenance.json    # one per plot script
 ├── figures/<name>.png           # every output named in plot.md
 ├── index.html                   # self-contained deck, hand-edited from the template
-├── serve.py                     # copy of assets/serve.py; serves this folder, autosaves the editor
+├── serve.py                     # server from xiuqi-slide-deck; serves this folder, autosaves the editor
 ├── README.md                    # handoff: summary, changes, reproduce, open, verification
 ├── snapshots/                   # user-saved PDF snapshots of presented decks
 └── verification/
@@ -44,7 +44,7 @@ Rules:
   paths at run time, checks that they exist, and passes explicit arguments to
   `plot.py`; then it runs the validator. Start from
   [assets/render.sh](assets/render.sh).
-- `serve.py` is an unmodified copy of [assets/serve.py](assets/serve.py), shipped
+- `serve.py` is an unmodified copy of the server bundled with `xiuqi-slide-deck`, shipped
   with every deck so the user can run `python serve.py` in the folder. Refresh it
   from the asset when updating a deck.
 - `README.md` is the only handoff document. Start from
@@ -91,11 +91,9 @@ Use `slide.md` for the outline. If only a legacy `slides.md` exists, rename it.
 If both exist, ask which is authoritative, then remove the other. Existing
 Markdown need not match the templates.
 
-For new briefs, adapt [assets/plot.md](assets/plot.md) and
-[assets/slide.md](assets/slide.md). Read [references/figures.md](references/figures.md)
-when writing a figure brief or generating plots. Read
-[references/slides.md](references/slides.md) when writing an outline or generating
-a deck; its build and verification steps apply only when rendering is requested.
+For figure work, adapt [the plot brief](assets/plot.md) and read
+[the figure guide](references/figures.md). For outline or deck work, use
+the installed `xiuqi-slide-deck` skill and its templates.
 
 `plot.md` owns data sources, transformations, scientific figure meaning, and
 output filenames. `slide.md` owns slide order, titles, narrative, and placement
@@ -132,7 +130,7 @@ Let these skills own the domain conventions and tool/environment instructions.
 Keep generated plotting code independent of path resolution: accept resolved
 input paths as arguments. If a required domain skill is unavailable, report
 that dependency for the affected work; ordinary presentation work can continue.
-The templates, figure workflow, and slide workflow are bundled here.
+Slide work requires the companion `xiuqi-slide-deck` skill. Plot-only work can run independently.
 
 ## Delegate figure generation and slide assembly
 
@@ -181,17 +179,11 @@ brief requirements or slide readability and record meaningful changes per plot.
 When the requested mode includes slides, spawn a slide-assembly subagent after
 all required figures are verified. In slides-only mode, inspect existing figures
 and their evidence first. Give the worker the selected outline, final figure
-manifest and provenance, supporting evidence, existing deck if any, and
-[references/slides.md](references/slides.md),
-[assets/index.html](assets/index.html), and
-[references/verification.md](references/verification.md).
-Assign exclusive ownership of `index.html` and its new verification records.
-The worker hand-edits the deck from the template or the existing deck; it does
-not write a deck-generating script. It embeds the verified figures, preserves
-local design changes, runs structural and available browser checks, and
-returns the deck and verification results. It reports proposed outline or figure changes to the coordinator.
-If readability requires a figure change, finish the current assembly pass,
-regenerate that figure through its worker, and then rebuild its embedded copy.
+manifest and provenance, supporting evidence, existing deck if any, and the xiuqi-slide-deck skill. The worker follows that skill
+for assembly and verification, using this skill’s validator entrypoint so the same
+verification run includes results-folder checks. The worker owns the HTML and new verification records,
+and reports proposed outline or figure changes to the coordinator. If a figure
+needs revision, regenerate it through its worker and rebuild the embedded copy.
 
 The coordinator checks that final slide claims and image selections agree with
 the briefs and verified evidence, and reviews returned screenshots as available.

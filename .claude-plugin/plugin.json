@@ -29,6 +29,7 @@
     "./main_workflow/migrate-scope-git",
     "./main_workflow/morning-brief",
     "./main_workflow/pipeline-finish",
+    "./main_workflow/xiuqi-slide-deck",
     "./main_workflow/present-results",
     "./main_workflow/scope-modeling",
     "./main_workflow/setup-xiuqi-workspace",

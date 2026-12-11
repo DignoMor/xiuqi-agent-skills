@@ -15,7 +15,7 @@ Introduce the question and relevant context.
 ## [Results section]
 
 ### [Evidence-supported finding]
-Figure: [Exact output filename from plot.md, found in figures/, for example treatment_comparison.png]
+Figure: [Optional supplied image filename, for example treatment_comparison.png]
 Explain the comparison, units, and uncertainty shown by the figure, and cite the underlying data or report in the caption.
 Speaker notes: [Methods or qualifications needed by the presenter]
 
