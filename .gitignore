@@ -2,3 +2,4 @@ __pycache__/
 .artifacts/
 .agents/
 .claude/
+/skills-lock.json
