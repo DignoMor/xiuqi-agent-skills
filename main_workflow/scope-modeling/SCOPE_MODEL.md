@@ -231,7 +231,9 @@ python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path A
 
 Choose `path` or `url` for `KIND`. Omitting the optional argument preserves
 an existing materials directory on revision. The helper merges the entry
-and stages the lock. Include it in the scope's normal commit workflow.
+and commits the updated lock in the owning scope repository. Unrelated staged
+changes stay staged. Repeating a registration already recorded in HEAD succeeds
+without creating an empty commit.
 
 ## Sidecars
 
