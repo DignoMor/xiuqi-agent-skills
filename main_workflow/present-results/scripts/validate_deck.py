@@ -46,5 +46,7 @@ def layout(folder, outline):
 if __name__ == '__main__':
     validator = Path(__file__).resolve().parents[2] / 'xiuqi-slide-deck/scripts/validate_deck.py'
     if not validator.is_file():
+        validator = Path(__file__).resolve().parents[3] / 'slide_skills/xiuqi-slide-deck/scripts/validate_deck.py'
+    if not validator.is_file():
         raise SystemExit('Install xiuqi-slide-deck alongside present-results to validate this deck.')
     raise SystemExit(runpy.run_path(str(validator))['main'](layout))

@@ -16,6 +16,7 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Check a run whenever ready | `/summarize-job <scope>` | Current job states and required-deliverable verdicts |
 | Review jobs that ended yesterday and today | `/morning-brief` | Scope discovery, parallel scope audits, and a combined brief |
 | Turn supplied material into slides | `/xiuqi-slide-deck` | Slide outline or editable offline HTML deck |
+| Create or revise native Google Slides | `/google-slide-deck` | Editable Google Slides presentation |
 | Review the results of a finished run | `/present-results <results-folder>` | Offline HTML slide deck with reproducible figures |
 | Flatten a top-level scope's nested repositories | `/migrate-scope-git <scope>` | One repository per top-level scope with annotated PLANs |
 
