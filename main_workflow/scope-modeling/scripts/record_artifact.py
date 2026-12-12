@@ -7,17 +7,39 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 
 def git(root, *args):
     return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
 
 
-def same_deck(first, second):
-    pattern = re.compile(r"https://docs\.google\.com/presentation/d/([\w-]+)(?=[/?#]|$)")
-    left, right = pattern.match(first), pattern.match(second)
-    return left and right and left[1] == right[1]
+def google_resource(value):
+    """Return the resource type and ID for supported artifact links."""
+    if re.search(r"[\s\x00-\x1f]", value):
+        return None
+    url = urlsplit(value)
+    if url.scheme != "https":
+        return None
+    if url.netloc == "docs.google.com":
+        match = re.fullmatch(
+            r"/(presentation|document|spreadsheets)/d/([A-Za-z0-9_-]+)"
+            r"(?:/(?:edit|view|preview|present))?/?", url.path
+        )
+        if match:
+            return match.groups()
+    elif url.netloc == "drive.google.com":
+        match = re.fullmatch(r"/file/d/([A-Za-z0-9_-]+)(?:/(?:view|preview|edit))?/?", url.path)
+        if match:
+            return "file", match[1]
+        match = re.fullmatch(r"/drive/folders/([A-Za-z0-9_-]+)/?", url.path)
+        if match:
+            return "folder", match[1]
+        if url.path == "/open":
+            ids = parse_qs(url.query, keep_blank_values=True).get("id", [])
+            if len(ids) == 1 and re.fullmatch(r"[A-Za-z0-9_-]+", ids[0]):
+                return "open", ids[0]
+    return None
 
 
 def record(root, key, kind, value, materials_path=None, *, relocate=False):
@@ -37,9 +59,9 @@ def record(root, key, kind, value, materials_path=None, *, relocate=False):
         if tracked.returncode or tracked.stdout:
             raise ValueError("Payload contains tracked files")
     else:
-        url = urlsplit(value)
-        if url.scheme != "https" or url.netloc not in {"docs.google.com", "drive.google.com"} or url.path == "/":
-            raise ValueError("Supply the verified Google Drive artifact URL")
+        resource = google_resource(value)
+        if resource is None:
+            raise ValueError("Supply a Google Drive artifact URL with a resource ID")
 
     if materials_path is not None:
         parts = materials_path.split("/")
@@ -53,7 +75,8 @@ def record(root, key, kind, value, materials_path=None, *, relocate=False):
         entries = json.loads(lock.read_text()) if lock.exists() else {}
         existing = entries.get(key, {})
         if key in entries and not relocate and existing.get(kind) != value:
-            if kind == "url" and same_deck(existing.get("url", ""), value):
+            if (kind == "url" and resource[0] == "presentation"
+                    and google_resource(existing.get("url", "")) == resource):
                 value = existing["url"]
             else:
                 raise ValueError(

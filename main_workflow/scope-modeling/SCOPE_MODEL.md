@@ -229,7 +229,13 @@ From the installed `scope-modeling` skill directory, run the
 python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path ABSTRACT_DIRECTORY] [--relocate]
 ```
 
-Choose `path` or `url` for `KIND`. Reuse the registered path or URL on revision.
+Choose `path` or `url` for `KIND`. For URLs, supply an HTTPS link to a
+specific resource. The helper accepts Google Slides, Docs and Sheets links
+containing `/d/<id>`, and Drive links using `/file/d/<id>`,
+`/drive/folders/<id>` or `/open?id=<id>`. It checks the link structure
+offline. The producing workflow verifies the artifact and access.
+
+Reuse the registered path or URL on revision.
 For standard Google Slides links with the same presentation ID, the helper
 keeps the original link even when a different slide is selected. If the
 locator conflicts, check the registered artifact before proceeding. Use
