@@ -4,10 +4,9 @@
 # per-plot scripts portable by passing every resolved path as an argument.
 set -euo pipefail
 folder="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# Edit: the workspace root that holds .venv and .agents/.
-workspace="$(cd "$folder/../../.." && pwd)"
-python="$workspace/.venv/bin/python"
-validator="$workspace/.agents/skills/xp-agent-skills/main_workflow/present-results/scripts/validate_deck.py"
+# Replace both placeholders with shell-quoted values when generating this file.
+# For a launcher, put each argument in its own array element.
+validator={{PRESENT_RESULTS_VALIDATOR}}
 
 # Edit: resolve each abstract data path at run time, exactly as the workspace
 # data rule (.xp-agent-skills/doc/data.md) says, and check that it exists.
@@ -17,8 +16,14 @@ validator="$workspace/.agents/skills/xp-agent-skills/main_workflow/present-resul
 #   input_directory="<abstract path resolved per the workspace data rule>"
 #   test -d "$input_directory" || { echo "Missing input: $input_directory" >&2; exit 1; }
 
-# Edit: pass resolved inputs explicitly, for example
-#   "$python" "$folder/plot.py" --input "$input_directory/<file>" "$@"
-"$python" "$folder/plot.py" "$@"
+python=({{PYTHON_COMMAND}})
+if ! "${python[@]}" -c 'import sys; open(sys.argv[1], "rb").close()' "$validator"; then
+    echo "Check the Python command and validator path: $validator" >&2
+    exit 1
+fi
 
-"$python" "$validator" "$folder/slide.md" --browser
+# Edit: pass resolved inputs explicitly, for example
+#   "${python[@]}" "$folder/plot.py" --input "$input_directory/<file>" "$@"
+"${python[@]}" "$folder/plot.py" "$@"
+
+"${python[@]}" "$validator" "$folder/slide.md" --browser
