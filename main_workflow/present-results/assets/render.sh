@@ -22,8 +22,15 @@ if ! "${python[@]}" -c 'import sys; open(sys.argv[1], "rb").close()' "$validator
     exit 1
 fi
 
+# Use --plots-only as the first argument to regenerate figures without a deck.
+validation=("$folder/slide.md" --browser)
+if [[ ${1:-} == --plots-only ]]; then
+    validation=(--plots-only "$folder")
+    shift
+fi
+
 # Edit: pass resolved inputs explicitly, for example
 #   "${python[@]}" "$folder/plot.py" --input "$input_directory/<file>" "$@"
 "${python[@]}" "$folder/plot.py" "$@"
 
-"${python[@]}" "$validator" "$folder/slide.md" --browser
+"${python[@]}" "$validator" "${validation[@]}"

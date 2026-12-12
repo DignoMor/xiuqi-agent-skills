@@ -226,7 +226,7 @@ def browser_checks(deck, output, count, executable=None):
     return checks
 
 
-def main(layout_check=None):
+def main(layout_check=None, slides_only_check=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('outline', type=Path)
     parser.add_argument('--browser', action='store_true', help='Use installed Playwright and Chromium for file and HTTP checks')
@@ -234,14 +234,25 @@ def main(layout_check=None):
     parser.add_argument('--chromium-executable', type=Path, help='Chromium binary for Playwright when the default cached browser is unavailable')
     parser.add_argument('--keep', type=int, default=2, help='Verification runs to retain under verification/ after this run; 0 keeps all')
     if layout_check is not None:
-        parser.add_argument('--no-layout', action='store_true', help='Skip the fixed folder layout check (migration only)')
+        modes = parser.add_mutually_exclusive_group()
+        if slides_only_check is not None:
+            modes.add_argument('--slides-only', action='store_true', help='Check deck and supplied figures only')
+        modes.add_argument('--no-layout', action='store_true', help='Skip the fixed folder layout check (migration only)')
     args = parser.parse_args()
     outline = args.outline.resolve()
     deck = outline.with_name('index.html')
     stamp = datetime.now(timezone.utc)
-    output = args.output or outline.parent / 'verification' / stamp.strftime('%Y%m%dT%H%M%S%fZ')
+    slides_only = getattr(args, 'slides_only', False)
+    if slides_only:
+        layout_check = slides_only_check
+        if args.output and args.output.resolve().is_relative_to(outline.parent / 'verification'):
+            parser.error('Keep slides-only evidence outside full verification/')
+    evidence = outline.parent / ('verification-slides' if slides_only else 'verification')
+    output = args.output or evidence / stamp.strftime('%Y%m%dT%H%M%S%fZ')
     output.mkdir(parents=True, exist_ok=False)
     record = dict(schema_version=2, timestamp=stamp.isoformat(), inputs={}, errors=[], browser={'status': 'not_run'}, visual_review={'status': 'pending'}, reused_results=[])
+    if slides_only:
+        record['scope'] = 'slides-only'
     try:
         for name, path in [('outline', outline), ('deck', deck), ('validator', Path(__file__).resolve())]:
             record['inputs'][name] = dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -261,11 +272,11 @@ def main(layout_check=None):
     except Exception as exc:
         record['errors'].append(f'{type(exc).__name__}: {exc}')
     record['automated_status'] = 'failed' if record['errors'] else 'passed'
-    if output.parent == outline.parent / 'verification' and args.keep:
+    if output.parent == evidence and args.keep:
         record['pruned_runs'] = prune_verification(output.parent, args.keep)
     text = json.dumps(record, indent=2) + '\n'
     (output / 'verification.json').write_text(text)
-    if output.parent == outline.parent / 'verification':
+    if output.parent == evidence:
         (output.parent / 'latest.json').write_text(text)
     print(f"{record['automated_status']}: {output / 'verification.json'}")
     for error in record['errors']:
