@@ -7,11 +7,11 @@ Two branches are persistent. Never delete, rename, or force-push either.
 | Branch | Holds | Receives changes from |
 | --- | --- | --- |
 | `main` | Released versions only. Installs and updates through `npx skills` and the plugin installers track it. | Release pull requests from `dev` |
-| `dev` | The next release in progress | Pull requests from topic branches |
+| `dev` | The next release in progress | Topic pull requests and post-release fast-forwards |
 
 - Before starting each new feature, fetch the latest `dev` and create a fresh
   topic branch from `origin/dev`. When the change is ready, open a pull request
-  targeting `dev`. All changes reach `dev` through pull requests.
+  targeting `dev`. Changes to the contents of `dev` require a pull request.
 - Commit to `main` only by merging a release pull request. A fix for a
   released version also goes through `dev` and a patch release.
 
@@ -46,4 +46,18 @@ behavior-changing change set.
    git push origin vX.Y.Z
    ```
 
-7. Open a pull request from a topic branch at the tagged release commit to `dev` and merge it with a merge commit to bring the release history back into `dev`.
+7. Fast-forward `dev` directly to the tagged merge commit when the two trees
+   are identical. Fetch first and use a normal push so a concurrent update
+   to `dev` cannot be overwritten.
+
+   ```bash
+   release_commit=$(git rev-parse 'vX.Y.Z^{commit}') &&
+     git fetch origin &&
+     git merge-base --is-ancestor origin/dev "$release_commit" &&
+     git diff --quiet origin/dev "$release_commit" -- &&
+     git push origin "$release_commit:refs/heads/dev"
+   ```
+
+   If `dev` already contains the tagged commit, the sync is complete. If
+   the branches have diverged or the trees differ, sync through a pull
+   request from a topic branch at the tagged commit into `dev`.

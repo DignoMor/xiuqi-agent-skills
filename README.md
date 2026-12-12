@@ -46,9 +46,9 @@ and where to join it. The main flow is:
 | Document | Contents |
 | --- | --- |
 | [Specs](docs/specs.md) | The PLAN and local script API contract as human–agent handoffs |
-| [docs/workflows.md](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
-| [docs/development.md](docs/development.md) | Repository layout, skill metadata, and checks |
-| [docs/version-control.md](docs/version-control.md) | Branches and the release cut |
+| [Workflows](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
+| [Development](docs/development.md) | Repository layout, skill metadata, and checks |
+| [Version control](docs/version-control.md) | Branches and the release cut |
 
 ## Contributing
 
@@ -62,7 +62,7 @@ and returns its URL. Without the CLI, it gives you a title and body to paste int
 the [new issue form](https://github.com/DignoMor/xiuqi-agent-skills/issues/new).
 To review the wording first, ask for a draft.
 
-Submit each change on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
+Submit changes to repository contents on a topic branch through a pull request to `dev`. For a version release, open a pull request from `dev` to `main`. See [version control](docs/version-control.md).
 
 ## License
 

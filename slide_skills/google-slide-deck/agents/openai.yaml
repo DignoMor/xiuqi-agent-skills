@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Slide Deck"
+  short_description: "Create and revise native editable Google Slides"
+  default_prompt: "Use $google-slide-deck to create or revise a Google Slides presentation."

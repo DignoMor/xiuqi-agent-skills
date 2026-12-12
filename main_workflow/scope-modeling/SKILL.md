@@ -3,7 +3,7 @@ name: scope-modeling
 description: >-
   Apply analysis scope semantics to job folders, recursive scopes,
   leaves, local script API contracts, sidecars, runtime environments, top-level Git
-  repositories, and scope dependencies. Use when an analysis plan or pipeline
+  repositories, artifact registration, and scope dependencies. Use when an analysis plan or pipeline
   discussion involves those concepts.
 ---
 
@@ -19,6 +19,7 @@ Merely reading a `PLAN.md` does not require this skill.
 Read [SCOPE_MODEL.md](SCOPE_MODEL.md) when defining or evaluating scope
 structure, directory ownership, specs, handoffs, or run
 evidence. It is the authoritative reference for scope structure and ownership.
+For artifact lookup and registration, use the [artifact lock contract](SCOPE_MODEL.md#artifact-lock) and its helper.
 Read [GIT_GUIDE.md](GIT_GUIDE.md) before any commit or when locating a scope's
 repository. Apply the relevant review disciplines below.
 

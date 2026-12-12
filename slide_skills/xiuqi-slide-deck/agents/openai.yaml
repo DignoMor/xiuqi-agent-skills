@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xiuqi Slide Deck"
+  short_description: "Create and revise editable offline slide decks"
+  default_prompt: "Use $xiuqi-slide-deck to turn this material into an offline presentation."
