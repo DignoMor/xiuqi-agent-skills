@@ -18,7 +18,7 @@ deck's host or ask which host to use. For scoped work, use the installed `scope-
 contract to look up the existing deck locator before dispatching assembly. Route local HTML to `xiuqi-slide-deck` and native Google Slides to
 `google-slide-deck`. Plot-only and brief-only work skips host selection.
 
-## Folder layout
+## Combined HTML layout
 
 ```
 <results folder>/
@@ -34,21 +34,21 @@ contract to look up the existing deck locator before dispatching assembly. Route
 ├── README.md                    # handoff: summary, changes, reproduce, open, verification
 ├── snapshots/                   # user-saved PDF snapshots of presented decks
 └── verification/
-    ├── latest.json              # copy of the newest verification.json
+    ├── latest.json              # latest full verification record
     └── <timestamp>/             # verification.json plus screenshots
 ```
 
 For Google Slides the local results folder contains the briefs, handoff and
 figure pipeline. HTML, the server, snapshots and HTML verification records
-are local-deck outputs. In the Google render script, invoke the validator
-with `--google` after plotting to check the local evidence. Verify the
+are local-deck outputs. For combined Google rendering, replace `--browser`
+with `--google` in the default validation arguments. Verify the
 native presentation separately through the connector.
 
 Rules:
 
 - Nothing else at the top level. No deck-builder scripts, notes files, baselines,
   or deck backups.
-- `slide.md` is the only outline name. Rename a legacy `slides.md` before
+- For outline work, `slide.md` is the only outline name. Rename a legacy `slides.md` before
   continuing and note the rename in `README.md`. Never keep two outlines.
 - Figures live in `figures/`. `plot.md` names each output by bare filename;
   scripts save to `figures/<name>`; `slide.md` references the bare filename.
@@ -69,7 +69,7 @@ Rules:
   [assets/README.md](assets/README.md) and keep its headings.
 - `snapshots/` belongs to the user. It holds PDF exports of the deck as it was
   presented, named `YYYY-MM-DD_<label>.pdf`. Create the directory when setting
-  up a folder, but never write, rename, or delete files in it. Decks keep
+  up an HTML deck, but never write, rename, or delete files in it. Decks keep
   changing; snapshots record what an audience saw.
 - The validator keeps the two newest `verification/` runs by default and
   refreshes `verification/latest.json`. Older runs are deleted.
@@ -97,7 +97,20 @@ An explicit request to edit Markdown alone is brief-only. Clarify only when
 the requested deliverable or a consequential scientific choice is unresolved.
 In slides-only mode, record missing or stale figure dependencies and request
 plot generation when needed; generating figures requires combined or plot scope.
-In plots-only mode, report any existing deck that now needs rebuilding.
+Select validation explicitly from the request. Missing files never reduce the
+default combined checks. Write the handoff before validating rendered work.
+
+| Mode | Validation |
+| --- | --- |
+| Brief only | Review the requested Markdown for consistency, report open questions and stale outputs, then stop. Skip the handoff document and executable checks. |
+| Plots only | Run `bash render.sh --plots-only` with any plot arguments after the flag. This runs the validator with `--plots-only <results-folder>`. Check the plot brief, scripts, provenance and outputs. Report any existing local or remote deck needing a rebuild. |
+| Slides only | Pass `--slides-only` with the outline and the selected host flag. Check referenced figures and the deck. Leave plot generation and its metadata untouched. |
+| Combined | Pass the outline and host flag without a partial mode. Validate both briefs, the deck and any plot pipeline. |
+
+Use `--browser` for HTML browser checks and `--google` for local Google
+evidence. HTML slides-only runs keep their own records and screenshots
+under `verification-slides/`. Use its `latest.json` for that handoff.
+Plots-only runs leave deck evidence untouched.
 
 ## Inspect the folder and settle the briefs
 
@@ -107,7 +120,7 @@ Resolve relative references
 from this directory. Inspect related source folders only as needed for claims
 and data provenance.
 
-Use `slide.md` for the outline. If only a legacy `slides.md` exists, rename it.
+When editing the outline, use `slide.md`. If only a legacy `slides.md` exists, rename it.
 If both exist, ask which is authoritative, then remove the other. Existing
 Markdown need not match the templates.
 
@@ -208,7 +221,7 @@ Google operation, require native readback and figure checks. For local HTML, the
 for assembly and verification, using this skill’s validator entrypoint so the same
 verification run includes results-folder checks. The worker owns the HTML and new verification records,
 and reports proposed outline or figure changes to the coordinator. If a figure
-needs revision, regenerate it through its worker and rebuild the embedded copy.
+needs revision, regenerate it only in combined mode and rebuild the embedded copy.
 
 The coordinator checks that final slide claims and image selections agree with
 the briefs and verified evidence, and reviews returned screenshots as available.
@@ -218,20 +231,21 @@ HTML. The `present-results-template-version` metadata tracks the bundled version
 ## Verify and hand off
 
 Brief-only completion requires saved, consistent briefs or explicitly marked
-drafts with consequential open questions. Plot completion requires a successful
+drafts with consequential open questions. End brief-only work here.
+Plot completion requires a successful
 run, every named output, and reported scientific and visual checks. Local deck
 completion requires `index.html` and structural checks against the selected
 outline using [scripts/validate_deck.py](scripts/validate_deck.py). Follow the
 verification reference for browser checks, screenshots, and evidence records;
 report unavailable checks accurately.
 
-Write or update `README.md` under its fixed headings, then return full paths
+Adapt the handoff template to the selected mode. Return full paths
 to changed briefs, `render.sh`, the plotting entrypoint and per-plot scripts,
-final figures, deck, and `verification/latest.json` as applicable, grouped by
+final figures, deck, and current verification record as applicable, grouped by
 output directory (or the owning analysis scope, if applicable). Report missing evidence,
 assumptions affecting interpretation, and generated artifacts left stale by a
 restricted mode. For a deck, include opening and navigation instructions from
-the slide reference. Confirm that the folder passes the layout check. Never
+the slide reference. Report which validation mode passed or failed. Never
 claim a rendered result when only its brief or code was saved.
 
 

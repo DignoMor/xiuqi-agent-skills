@@ -112,6 +112,58 @@ class ValidatorTests(unittest.TestCase):
                     with self.subTest(prefix=prefix, google=google):
                         self.assertTrue(layout(folder, f'Figure: {prefix}a.png', google))
 
+    def validate(self, *args, success=True):
+        result = subprocess.run([sys.executable, ROOT / 'scripts/validate_deck.py', *args],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+        return result.stdout + result.stderr
+
+    def test_plots_only_requires_generated_outputs_without_deck(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ['plot.md', 'README.md', 'plot.py', 'render.sh']:
+                (folder / name).touch()
+            args = ['--plots-only', folder]
+            self.assertIn('plot_<id>', self.validate(*args, success=False))
+            (folder / 'plot_a.py').touch()
+            (folder / 'plot_a.provenance.json').write_text(json.dumps(RECORD))
+            self.assertIn('missing figure', self.validate(*args, success=False))
+            (folder / 'figures').mkdir()
+            (folder / 'figures/plot.png').write_bytes(b'x')
+            self.validate(*args)
+            self.assertFalse((folder / 'verification').exists())
+            (folder / 'index.html').touch()
+            (folder / 'slide.md').write_text('Figure: stale.png')
+            self.assertIn('stale', self.validate(*args))
+            self.validate(*args, '--slides-only', success=False)
+            (folder / 'render.sh').unlink()
+            self.assertIn('render.sh', self.validate(*args, success=False))
+
+    def test_slides_only_is_explicit_and_preserves_full_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.make_folder(folder)
+            outline = folder / 'slide.md'
+            self.validate(outline)
+            latest = folder / 'verification/latest.json'
+            full = latest.read_bytes()
+            (folder / 'plot.md').unlink()
+            (folder / 'plot_old.py').touch()
+            self.validate(outline, '--slides-only')
+            partial = json.loads((folder / 'verification-slides/latest.json').read_text())
+            self.assertEqual(partial['scope'], 'slides-only')
+            self.validate(outline, '--slides-only', '--output', folder / 'verification/run',
+                          success=False)
+            self.assertEqual(latest.read_bytes(), full)
+            self.assertIn('plot.md', self.validate(outline, success=False))
+            (folder / 'index.html').unlink()
+            (folder / 'serve.py').unlink()
+            self.validate(outline, '--google', '--slides-only')
+            self.assertIn('plot.md', self.validate(outline, '--google', success=False))
+            outline.write_text(OUTLINE + 'Figure: external.png')
+            self.assertIn('external.png', self.validate(outline, '--google', '--slides-only',
+                                                        success=False))
+
     def test_cli_rejects_legacy_outline_name_and_writes_latest(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             directory = Path(tmp)
