@@ -74,9 +74,11 @@ Rules:
 - The validator keeps the two newest `verification/` runs by default and
   refreshes `verification/latest.json`. Older runs are deleted.
 - `scripts/validate_deck.py` enforces this layout and fails on stray files,
-  missing provenance records, and figures referenced by `slide.md` that are
-  missing from `figures/`. Pass `--no-layout` only while migrating an older
-  folder, and finish the migration in the same task.
+  missing or invalid [plot provenance](references/figures.md#plot-provenance),
+  and missing, empty or incorrectly named figure references. Plot scripts
+  require `render.sh`. Decks using only supplied figures can omit it.
+  Pass `--no-layout` only while migrating an older folder, and finish the
+  migration in the same task.
 
 ## Select the work
 
@@ -190,10 +192,10 @@ output to exactly one worker so parallel jobs cannot overwrite one another.
 
 Review the returned scripts and figure checks, reconcile requested brief changes,
 and run the integrated `plot.py` entrypoint. Check every final output against the
-brief. Fix affected plots before releasing them to slide assembly. Record source
-paths, input hashes, transformations, output paths, and generating commands in
-each plot's provenance record. Adapt the bundled plotting defaults for explicit
-brief requirements or slide readability and record meaningful changes per plot.
+brief and each record against the [provenance schema](references/figures.md#plot-provenance).
+Fix affected plots before slide assembly. Adapt the bundled plotting defaults
+for explicit brief requirements or slide readability and record meaningful
+changes per plot.
 
 When the requested mode includes slides, spawn a slide-assembly subagent after
 all required figures are verified. In slides-only mode, inspect existing figures

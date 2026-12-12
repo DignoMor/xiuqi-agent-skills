@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTLINE = '# Presentation title\n## Section title\n### Content slide title\n'
 
 
+RECORD = {
+    'inputs': [{'path': 'analysis/results.tsv', 'sha256': 'a' * 64}],
+    'transformations': [],
+    'outputs': ['plot.png'],
+    'command': 'python plot_a.py --input analysis/results.tsv',
+}
+
+
 class ValidatorTests(unittest.TestCase):
     def setUp(self):
         self.html = (ROOT.parents[1] / 'slide_skills/xiuqi-slide-deck/assets/index.html').read_text()
@@ -33,7 +41,9 @@ class ValidatorTests(unittest.TestCase):
             (directory / 'plot_a.py').write_text('')
             self.assertTrue(any('provenance' in e for e in layout(directory, OUTLINE)))
             self.assertTrue(any('plot.py' in e for e in layout(directory, OUTLINE)))
-            (directory / 'plot_a.provenance.json').write_text('{}')
+            (directory / 'plot_a.provenance.json').write_text(json.dumps(RECORD))
+            (directory / 'figures/plot.png').write_bytes(b'x')
+            (directory / 'render.sh').touch()
             (directory / 'plot.py').write_text('')
             self.assertEqual(layout(directory, OUTLINE), [])
             for stray in ['build_deck.py', 'refresh_notes.md', 'index.before.html', 'a.png']:
@@ -51,6 +61,56 @@ class ValidatorTests(unittest.TestCase):
             self.assertFalse(any('ignored.png' in e for e in layout(directory, outline)))
             (directory / 'figures' / 'result.png').write_bytes(b'x')
             self.assertEqual(layout(directory, outline), [])
+
+    def test_provenance_and_renderer_for_both_hosts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.make_folder(folder)
+            (folder / 'plot.py').touch()
+            (folder / 'plot_a.py').touch()
+            (folder / 'figures/plot.png').write_bytes(b'x')
+            record = folder / 'plot_a.provenance.json'
+            for google in (False, True):
+                record.write_text(json.dumps(RECORD))
+                self.assertIn('render.sh', str(layout(folder, OUTLINE, google)))
+                renderer = folder / 'render.sh'
+                renderer.touch()
+                self.assertEqual(layout(folder, OUTLINE, google), [])
+                for field, value in [
+                    ('inputs', []), ('inputs', [None]),
+                    ('inputs', [{'path': 'x', 'sha256': 'invalid'}]),
+                    ('inputs', [{'path': ' ', 'sha256': 'a' * 64}]),
+                    ('transformations', None), ('transformations', ['']),
+                    ('command', '  '), ('outputs', []), ('outputs', [42]),
+                    ('outputs', ['plot.png', 'missing.pdf']), ('outputs', ['../plot.png']),
+                ]:
+                    with self.subTest(google=google, field=field, value=value):
+                        record.write_text(json.dumps({**RECORD, field: value}))
+                        errors = str(layout(folder, OUTLINE, google))
+                        self.assertIn(record.name, errors)
+                        self.assertIn(field, errors)
+                for invalid in ('', '{', '{}', '[]'):
+                    record.write_text(invalid)
+                    self.assertIn(record.name, str(layout(folder, OUTLINE, google)))
+                record.write_text(json.dumps(RECORD))
+                (folder / 'figures/plot.png').write_bytes(b'')
+                self.assertIn('empty', str(layout(folder, OUTLINE, google)))
+                (folder / 'figures/plot.png').write_bytes(b'x')
+                renderer.unlink()
+
+    def test_supplied_figures_require_exact_nonempty_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.make_folder(folder)
+            figure = folder / 'figures/a.png'
+            figure.touch()
+            self.assertIn('empty', str(layout(folder, 'Figure: a.png')))
+            figure.write_bytes(b'x')
+            for google in (False, True):
+                self.assertEqual(layout(folder, 'Figure: `a.png`', google), [])
+                for prefix in ('figures/', 'wrong/', '../', '/', './', 'wrong\\'):
+                    with self.subTest(prefix=prefix, google=google):
+                        self.assertTrue(layout(folder, f'Figure: {prefix}a.png', google))
 
     def test_cli_rejects_legacy_outline_name_and_writes_latest(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
