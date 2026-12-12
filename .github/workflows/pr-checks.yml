@@ -20,5 +20,7 @@ jobs:
         run: python3 -m unittest discover -s slide_skills/xiuqi-slide-deck/scripts -v
       - name: Test results folder validation
         run: python3 -m unittest discover -s main_workflow/present-results/scripts -v
+      - name: Test artifact registration
+        run: python3 -m unittest discover -s main_workflow/scope-modeling/scripts -v
       - name: Test the workspace job runner
         run: python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
