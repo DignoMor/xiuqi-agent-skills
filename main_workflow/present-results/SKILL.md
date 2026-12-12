@@ -55,7 +55,13 @@ Rules:
 - `render.sh` is the only machine-specific file. It resolves abstract data
   paths at run time, checks that they exist, and passes explicit arguments to
   `plot.py`; then it runs the validator. Start from
-  [assets/render.sh](assets/render.sh).
+  [assets/render.sh](assets/render.sh). When creating or refreshing it, replace
+  `{{PYTHON_COMMAND}}` with the workspace environment rule's Python command
+  (shell-quote each argument) and `{{PRESENT_RESULTS_VALIDATOR}}` with the
+  shell-quoted absolute path to this installed skill's
+  [validator](scripts/validate_deck.py). For containers, mount the deck,
+  inputs and required skills at their host paths. Refresh the renderer when
+  the environment or installation moves.
 - `serve.py` is an unmodified copy of the server bundled with `xiuqi-slide-deck`, shipped
   with every deck so the user can run `python serve.py` in the folder. Refresh it
   from the asset when updating a deck.
