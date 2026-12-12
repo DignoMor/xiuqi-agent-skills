@@ -226,10 +226,17 @@ From the installed `scope-modeling` skill directory, run the
 [registration helper](scripts/record_artifact.py):
 
 ```sh
-python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path ABSTRACT_DIRECTORY]
+python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path ABSTRACT_DIRECTORY] [--relocate]
 ```
 
-Choose `path` or `url` for `KIND`. Omitting the optional argument preserves
+Choose `path` or `url` for `KIND`. Reuse the registered path or URL on revision.
+For standard Google Slides links with the same presentation ID, the helper
+keeps the original link even when a different slide is selected. If the
+locator conflicts, check the registered artifact before proceeding. Use
+`--relocate` only for an intentional replacement or switch between path and
+URL. This updates the registration without moving or deleting the payload.
+
+Omitting `--materials-path` preserves
 an existing materials directory on revision. The helper merges the entry
 and commits the updated lock in the owning scope repository. Unrelated staged
 changes stay staged. Repeating a registration already recorded in HEAD succeeds

@@ -4,6 +4,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 from urllib.parse import urlsplit
@@ -13,7 +14,13 @@ def git(root, *args):
     return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
 
 
-def record(root, key, kind, value, materials_path=None):
+def same_deck(first, second):
+    pattern = re.compile(r"https://docs\.google\.com/presentation/d/([\w-]+)(?=[/?#]|$)")
+    left, right = pattern.match(first), pattern.match(second)
+    return left and right and left[1] == right[1]
+
+
+def record(root, key, kind, value, materials_path=None, *, relocate=False):
     root = root.resolve()
     checkout = git(root, "rev-parse", "--show-toplevel")
     if checkout.returncode or Path(checkout.stdout.strip()) != root:
@@ -44,9 +51,18 @@ def record(root, key, kind, value, materials_path=None):
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
         entries = json.loads(lock.read_text()) if lock.exists() else {}
+        existing = entries.get(key, {})
+        if key in entries and not relocate and existing.get(kind) != value:
+            if kind == "url" and same_deck(existing.get("url", ""), value):
+                value = existing["url"]
+            else:
+                raise ValueError(
+                    f"Artifact {key!r} already has a different locator. "
+                    "Reuse it or pass --relocate for an intentional change."
+                )
         entry = {kind: value}
         if materials_path is None:
-            materials_path = entries.get(key, {}).get("materials_path")
+            materials_path = existing.get("materials_path")
         if materials_path is not None:
             entry["materials_path"] = materials_path
         entries[key] = entry
@@ -76,8 +92,9 @@ if __name__ == "__main__":
     parser.add_argument("kind", choices=["path", "url"])
     parser.add_argument("value")
     parser.add_argument("--materials-path", help="Abstract workspace data path to presentation materials")
+    parser.add_argument("--relocate", action="store_true", help="Replace an existing artifact locator")
     args = parser.parse_args()
     try:
-        record(args.root, args.key, args.kind, args.value, args.materials_path)
+        record(args.root, args.key, args.kind, args.value, args.materials_path, relocate=args.relocate)
     except (ValueError, OSError, TypeError) as exc:
         parser.exit(1, f"{exc}\n")
