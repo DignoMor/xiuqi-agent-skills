@@ -17,9 +17,12 @@ and fail the other, and a merged list lets one axis mask the other.
    untracked files under those paths.
    Done when: the fixed point resolves and the diff is non-empty.
 
-2. **Dispatch both reviewers.** Start one subagent per axis, each with a fresh
-   context, in parallel. Give each the diff commands and paths, and tell it to
-   report findings only, without editing files or delegating further.
+2. **Coordinate both reviews.** Hold the pending changes fixed across both
+   passes. The coordinator directly assigns each axis to a separate fresh
+   reviewer. Run them in parallel when capacity permits. With one slot,
+   collect and release the first reviewer before starting the second.
+   Give each the diff commands and paths. Reviewers report findings only,
+   without editing files or delegating.
 
    - **Spec reviewer**: also give the spec path. Brief: "Report (a) spec
      requirements that are missing or partial; (b) behavior in the diff the
@@ -34,14 +37,17 @@ and fail the other, and a merged list lets one axis mask the other.
      violations; smells are judgement calls, and a guideline overrides a
      smell. Under 400 words."
 
-   Every report comes from a fresh-context reviewer. When a spawn is refused,
-   such as on the harness's agent limit, wait for a slot and retry. If a
-   reviewer still cannot start, stop and return the review as unfinished with
-   the refusal text.
-   Done when: both axes have a report from their own reviewer.
+   If slots are busy, collect finished work and retry before falling back.
+   When independent reviewers remain unavailable, the coordinator performs
+   each outstanding pass locally using the same brief and evidence. Keep
+   completed independent reports. Label local passes as self-review and
+   record why independence was unavailable. If evidence is inaccessible or
+   a pass cannot be completed, report the review as unfinished.
+   Done when: both axes have separate reports on the same changes.
 
-3. **Resolve findings.** Fix every Spec finding and every guideline violation,
-   keeping the tests green. For each smell, fix it or record one line on why
+3. **Resolve findings.** The coordinator routes corrections through the
+   [implementation procedure](implementation.md). Fix every Spec finding and
+   every guideline violation, keeping the tests green. For each smell, fix it or record one line on why
    it stays. A finding that needs a different contract returns to the
    specification workflow as the implementation procedure describes. Rerun the
    affected acceptance tests after the fixes; rerun the review when a fix
@@ -50,7 +56,9 @@ and fail the other, and a merged list lets one axis mask the other.
    gap, and the acceptance tests pass on the final diff.
 
 4. **Report.** Return the two reports under `Spec` and `Standards` headings
-   with each finding's resolution, and the finding count per axis.
+   with the review method, any fallback reason, each finding's resolution
+   and the finding count per axis. Include fallback disclosures from earlier
+   rounds even when a later review was independent.
 
 ## Smell list
 

@@ -10,16 +10,18 @@ disable-model-invocation: true
 
 # Align to Plan
 
-For a single local script API contract path, delegate only the [implementation procedure](references/implementation.md) for that contract and report its checks and commit. For a scope, run the complete workflow below.
+For a single local script API contract path, coordinate only the [implementation procedure](references/implementation.md) for that contract and report its checks and commit. For a scope, run the complete workflow below.
 
 Coordinate alignment of the working subscope identified by the user or
 established conversation context, and its tree. Use
 `/scope-modeling` for scope and ownership semantics
 and its Git guide for the top-level repository and commit types.
 Keep PLAN and local script API contract requirements fixed during alignment.
-[implementation](references/implementation.md) is this skill's implementation
-worker stage and owns implementation, tests, and specification completion
-metadata; leaf workers own workflow sources.
+The coordinator dispatches implementation, review and leaf work directly.
+Workers return their results without delegating. Release finished workers
+before scheduling more work. When delegation is unavailable, perform the
+same tasks locally in dependency order, including leaf repairs. Follow the
+[review procedure](references/review.md) for independent review and fallback.
 Check the implementation procedure's required skills before dispatching that
 stage. Resolve dependencies by their installed names. If one is unavailable,
 report the missing name and affected stage and continue independent work that
@@ -36,8 +38,6 @@ Ask only for missing information that cannot be resolved from the existing
 contracts or context. Keep destructive operations limited to those explicitly
 required by the PLAN; preserve unrelated data and user work. Return unresolved
 requirements to the planning or specification workflow.
-Implementation runs in subagents; the coordinator can remain in the planning
-conversation.
 
 ## Steps
 
@@ -56,27 +56,17 @@ conversation.
    Build the dependency graph and resolve cycles, missing ownership, and parent
    topology inconsistencies before dispatching affected work. Hold the whole scope if the graph cannot establish which leaves are independent.
 
-2. **Delegate implementation and verify readiness.** For each `Ready` local script API contract,
-   spawn a subagent to run the [implementation procedure](references/implementation.md) for the given spec path. Supply the owning
-   scope, committed PLAN and local script API contract paths, allowed implementation/test
-   paths, runtime, and upstream contracts. Use the applicable workspace's
-   delegation model and give the worker a fresh context based on these durable
-   sources. Implement producers before consumers that depend on their code;
-   independent workers may run in parallel only when their write sets are
-   independent. Serialize every worker's commit phase, since all share the
-   top-level repository, and serialize workers sharing a supporting module
-   through review as well.
-
-   Require each worker to finish acceptance checks, review, and a commit containing
-   implementation, tests, `Implemented` status, and the dated Change Log entry.
-   Collect acceptance commands/results, source revisions and worktree state,
-   runtime environment and dependency versions, review results, and commit IDs.
-   A delegated worker returns to this coordinator rather than launching alignment.
+2. **Coordinate implementation and verify readiness.** For each `Ready`
+   contract, run the [implementation procedure](references/implementation.md).
+   Implement producers before consumers that depend on their code. Parallelize
+   only disjoint write sets. Serialize work sharing a supporting module through
+   review and commit. The coordinator serializes all commits in the shared
+   top-level repository.
 
    For existing `Implemented` local script API contracts, verify implementation/spec/PLAN
    agreement and passing acceptance evidence. Reuse complete evidence only while
    relevant files, worktree contents, and environment match; run existing required
-   tests when evidence is missing or invalidated. Delegate demonstrated defects,
+   tests when evidence is missing or invalidated. Repair demonstrated defects,
    including missing required implementation or acceptance coverage, through
    [implementation](references/implementation.md) against the existing contract. Unavailable environments or
    external prerequisites require resolution, not speculative code changes.
@@ -96,7 +86,7 @@ conversation.
    required data setup, and contract-preserving repairs automatically within the
    resolved scope.
 
-4. **Delegate leaf alignment in dependency order.** Launch one subagent per unit
+4. **Align leaves in dependency order.** Assign one worker per unit
    using `/leaf-plan-alignment`. Supply its scope,
    PLAN and local script API contract paths, the acceptance evidence collected in step 2, upstream
    artifact contracts, and the inherited authorization for in-scope changes
@@ -108,14 +98,13 @@ conversation.
    source contracts, not upstream job execution. Collect source changes, checks,
    data setup requirements, and blockers. Advance each ready branch once its sources align and its pending data setup changes have an explicit resolution plan.
 
-   On an alignment error, call the owning leaf subagent again with the failing
-   command, error output, current changes, and expected contract. Reuse the same
-   subagent when available; otherwise launch a replacement with that context.
-   Have it repair workflow sources and rerun relevant checks automatically,
+   On an alignment error, resume the leaf task with the failing command,
+   error output, current changes and expected contract. Reuse the worker
+   when available. Repair workflow sources and rerun relevant checks automatically,
    without another routine-edit confirmation. Repeat until checks pass or the
    worker identifies a local implementation defect, an unresolved contract,
    unavailable external prerequisite, or work outside the resolved scope.
-   Delegate a demonstrated implementation defect through [implementation](references/implementation.md), collect its repair commit,
+   Repair a demonstrated implementation defect through step 2,
    invalidate affected acceptance evidence, and resume leaf checks and generation.
    Contract changes return to the upstream specification or planning workflow.
    If the same failure
@@ -127,7 +116,7 @@ conversation.
    dependency edges, and job records. Run each eligible leaf's job generator
    on every alignment pass, including unchanged leaves, and inspect expanded
    jobs and log paths. Route generation
-   or expanded-job validation errors through the same leaf-subagent repair loop,
+   or expanded-job validation errors through the same leaf repair loop,
    then regenerate and recheck affected jobs before proceeding. Make one
    alignment commit per ready batch in the top-level repository holding its workflow-source
    and data-setup changes, separate from the implementation commits, and push.
@@ -163,14 +152,14 @@ conversation.
 
    Diagnose failures from job records, exit codes, and logs. When a repair
    fits within Bash workflow sources and existing PLAN/local script API contract
-   contracts, recall the owning leaf worker with the evidence. Fix the template,
+   contracts, resume the leaf task with the evidence. Fix the template,
    standalone Bash, substitution lists, or job generator, run relevant checks,
    regenerate through the job generator, inspect expanded jobs, and commit the repair
    as a further alignment commit.
 
    When the evidence demonstrates a local script violates its committed spec,
-   send the failing command, logs, and expected behavior to the implementation
-   worker under steps 1–2. Require passing acceptance checks, completed review,
+   use the failing command, logs, and expected behavior to coordinate a
+   repair under steps 1–2. Require passing acceptance checks, completed review,
    and the repair commit. Invalidate affected evidence and outputs, including
    those of other leaves using the repaired code. Recheck affected leaves and
    regenerate and validate their jobs under steps 4–5. For either repair,
@@ -190,4 +179,5 @@ conversation.
    Hand off scope-grouped changes, job IDs and states, dependency edges, log
    locations, repairs, blockers, and `/summarize-job <scope>`. Running jobs satisfy
    this initial check; report them as running and end without waiting for full
-   completion. Include pending or unknown states explicitly in the handoff.
+   completion. Include pending or unknown states and disclose any local review passes
+   by contract and axis, with the reason for each fallback.
