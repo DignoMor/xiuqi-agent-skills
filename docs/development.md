@@ -75,7 +75,18 @@ python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
 Run `python3 scripts/check_skills.py` before every commit that touches a skill
 and before cutting a release. It verifies the invariants on this page: the
 `plugin.json` skill list, `SKILL.md` frontmatter, the `agents/openai.yaml`
-invocation policy, relative Markdown links, and `/<name>` skill references. It exits non-zero and prints one line per problem.
+invocation policy, relative Markdown links and slash references. It exits
+non-zero and prints one line per problem.
+
+The checker recognizes backticked skill names such as `/scope-modeling`
+and invocations with arguments such as `/align-to-plan <scope>`. It scans
+skill entry points, the repository README, top-level Markdown in `docs/`
+and tracked Markdown inside each skill, including references and templates.
+Stage new supporting documents before checking them locally.
+
+Use `/<name>` for a placeholder or a fenced code block for a literal
+example. If a filesystem path looks like a skill invocation, exempt only
+the exact code span in the affected document and explain why in the checker.
 
 Keep relative Markdown links inside the skill that ships the linked file.
 Refer to other skills by installed name (for example `/scope-modeling`) and

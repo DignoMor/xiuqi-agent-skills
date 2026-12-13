@@ -24,6 +24,13 @@ PLUGIN_JSON = ".claude-plugin/plugin.json"
 # repository has that name. Add a short reason for each entry.
 SLASH_ALLOWLIST = set()
 
+# Single-component directory names resemble invocations. Match the entire
+# code span in one document so commands with arguments still get checked.
+SLASH_PATH_EXEMPTIONS = {
+    ("main_workflow/setup-xiuqi-workspace/references/cornell-biohpc.md", "/workdir"),
+    ("main_workflow/setup-xiuqi-workspace/templates/doc/tmp.md", "/tmp"),
+}
+
 # Files whose links are placeholders to be filled in by the user of the
 # template, as (tracked path, exact link target) pairs. Keep this narrow: add
 # the specific target, never a whole file or directory.
@@ -150,10 +157,11 @@ def find_skills():
 
 def check_manifest(skills):
     try:
-        entries = json.loads(read_text(ROOT / PLUGIN_JSON)).get("skills")
+        manifest = json.loads(read_text(ROOT / PLUGIN_JSON))
     except (OSError, ValueError) as error:
         report(PLUGIN_JSON, f"cannot read manifest: {error}")
         return
+    entries = manifest.get("skills") if isinstance(manifest, dict) else None
     if not isinstance(entries, list):
         report(PLUGIN_JSON, "`skills` is missing or not an array")
         return
@@ -291,7 +299,10 @@ def check_links(md_path, root, skill_root=None):
 def check_slash_refs(md_rel, known):
     for number, line in body_lines(read_text(ROOT / md_rel)):
         for span in CODE_SPAN_RE.findall(line):
-            match = SLASH_RE.match(span.strip())
+            span = span.strip()
+            if (md_rel, span) in SLASH_PATH_EXEMPTIONS:
+                continue
+            match = SLASH_RE.match(span)
             if match and match.group(1) not in known:
                 report(
                     f"{md_rel}:{number}",
@@ -358,16 +369,18 @@ def main():
     for skill_md in skills.values():
         check_dependencies(skill_md, names)
 
+    slash_files = {rel(path) for path in skills.values()}
     for md_rel in tracked_markdown():
         skill_dir = "/".join(Path(md_rel).parts[:2])
         skill_root = ROOT / skill_dir if skill_dir in skills else None
         check_links(ROOT / md_rel, ROOT, skill_root)
+        if skill_root and (ROOT / md_rel).is_file():
+            slash_files.add(md_rel)
 
     known = names | SLASH_ALLOWLIST
-    slash_files = [rel(path) for path in skills.values()]
     if (ROOT / "README.md").is_file():
-        slash_files.append("README.md")
-    slash_files.extend(rel(path) for path in (ROOT / "docs").glob("*.md"))
+        slash_files.add("README.md")
+    slash_files.update(rel(path) for path in (ROOT / "docs").glob("*.md"))
     for md_rel in sorted(slash_files):
         check_slash_refs(md_rel, known)
 
