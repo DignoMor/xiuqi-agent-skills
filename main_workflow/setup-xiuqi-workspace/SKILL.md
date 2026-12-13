@@ -82,11 +82,17 @@ refresh, show the saved choice. Include both preferences in the comparison.
 
 ### Render and compare
 
-[Render the environment rule](references/environment.md#render-the-rule).
-Use only the chosen data and job variants. Replace every `{{DATA_ROOT}}`
-in `data.path.md` with the confirmed root. Fill the slide preferences and
-check that no `{{...}}` placeholders remain. Compare these outputs against
-their installed copies.
+For generic setup, [preview the rules](references/render.md) with the
+[read-only renderer](scripts/render.py). Pass the confirmed choices,
+including retained local rows and notes.
+
+For Cornell, render manually using the [site guidance](references/cornell-biohpc.md)
+and [environment rendering rules](references/environment.md#render-the-rule).
+Use the chosen variants, substitute the confirmed root for every `{{DATA_ROOT}}`
+in the path variant and fill both slide preferences.
+
+For either path, check that no `{{...}}` placeholders remain and compare
+the final candidates with installed copies.
 
 | Template | Installed path | Referred to as |
 | --- | --- | --- |
