@@ -14,10 +14,10 @@ do not install this reference or create a separate BioHPC rules directory.
 
 ## Execution context first
 
-After confirming the workspace, perform the job-runner choice (step 5)
+After confirming the workspace, [choose the job runner](../SKILL.md#choose-the-job-runner)
 before choosing environment managers. For Slurm, establish the cluster and
 read its guide as directed by the site AGENTS.md. Reuse this choice later
-instead of asking twice.
+instead of asking twice. Leave slide preferences until after data setup.
 
 ## Environment rule
 
