@@ -159,8 +159,8 @@ Job generation also requires `/xp-pipeline-tools`.
    not justify resubmission. Investigate missing or contradictory status evidence.
 
    Diagnose failures from job records, exit codes, and logs. When a repair
-   fits within Bash workflow sources and existing PLAN/local script API contract
-   contracts, resume the leaf task with the evidence. Fix the template,
+   can be made in Bash workflow sources while preserving the PLAN and local
+   script API contracts, resume the leaf task with the evidence. Fix the template,
    standalone Bash, substitution lists, or job generator, run relevant checks,
    regenerate through the job generator, inspect expanded jobs, and commit the repair
    as a further alignment commit.
