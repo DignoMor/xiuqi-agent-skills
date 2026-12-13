@@ -33,8 +33,8 @@ default combined checks.
 ## Locate the work
 
 For scoped analyses, follow [scoped presentations](references/scoped.md)
-to resolve the folder and adopt legacy artifacts. Otherwise use the
-user-selected results folder.
+to locate and reconcile working and saved materials before editing in any
+mode. Otherwise use the user-selected results folder.
 
 Establish the target directory from the request before writing. Inspect its
 existing briefs, plotting scripts, deck, figures, and relevant evidence.
@@ -104,9 +104,10 @@ data for results and distinguish hypotheses and planned work.
 
 **Brief only** — Review the requested Markdown for consistency. Save consistent
 briefs or explicitly marked drafts with consequential open questions. Report
-full paths, open questions, evidence gaps and stale outputs. For scoped work, [register verified
-briefs](references/scoped.md#register-verified-deliverables). Stop here.
-Skip rendering workers, the handoff document and executable checks.
+full paths, open questions, evidence gaps and stale outputs. For scoped work,
+[save reviewed briefs](references/scoped.md#save-verified-materials) and
+[register verified briefs](references/scoped.md#register-verified-deliverables).
+Stop here. Skip rendering workers, the handoff document and executable checks.
 
 ## Coordinate rendering
 
@@ -155,8 +156,8 @@ legacy migration and complete migration in the same task.
 Plot completion requires a successful run, every named output and reported
 scientific and visual checks. For decks, complete the selected host guide's
 verification and report unavailable checks. For scoped work,
-[register verified deliverables](references/scoped.md#register-verified-deliverables)
-and archive materials for scoped decks.
+[save and check affected materials](references/scoped.md#save-verified-materials)
+before [registering verified deliverables](references/scoped.md#register-verified-deliverables).
 
 Return full paths to changed briefs, `render.sh`, the plotting entrypoint and per-plot scripts,
 final figures, deck, and current verification record as applicable, grouped by
