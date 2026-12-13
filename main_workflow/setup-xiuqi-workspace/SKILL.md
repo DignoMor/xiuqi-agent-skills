@@ -18,20 +18,38 @@ Install or refresh shared rules from [templates](templates/doc/) under
 
 ### Choose the site and workspace
 
-Before manager checks or installation proposals, ask “Do you want Cornell BioHPC setup?”
-On refresh, propose the recorded site from the installed environment rule
-(`Site setup: Cornell BioHPC`). Never rely on the hostname alone.
+Locate the directory holding `AGENTS.md` (default to the working directory).
+Read existing rules and setup records there without changing anything.
+Confirm the path and site together before manager checks, proposals or writes.
+Ask “Do you want Cornell BioHPC setup?” Propose the recorded site on refresh
+(`Site setup: Cornell BioHPC`). Never rely on the hostname alone. If the
+path changes, repeat discovery there and resolve any site conflict first.
 
 For Cornell, read [BioHPC setup](references/cornell-biohpc.md) now and
-apply its overrides throughout. Otherwise follow the generic procedure.
-When leaving Cornell, follow [Persist and review](references/cornell-biohpc.md#persist-and-review)
+apply its overrides throughout. [Choose the job runner](#choose-the-job-runner)
+before manager checks. When leaving Cornell, follow
+[Persist and review](references/cornell-biohpc.md#persist-and-review)
 to resolve site-specific changes.
 
-Confirm the directory holding `AGENTS.md` (default to the working directory)
-with the user before writing anything. For Cornell, [choose the job runner](#choose-the-job-runner)
-now, then return here to configure environments.
+### Prepare one setup proposal
 
-### Configure environments
+Use the sections below to gather choices before asking routine questions.
+Check available managers first. Group any install offers, get explicit
+approval for each install and recheck availability before proposing defaults.
+
+Show current and proposed settings together. On refresh, summarize unchanged
+settings in one block and highlight changes. Include availability, both
+defaults, shipped assignments grouped by manager, local and unavailable
+rows, data settings, runner and slide preferences. Reuse decisions already
+made during this run.
+
+Ask for confirmation of routine settings as a group and collect unresolved
+choices in the same message. Let the user accept the group with exceptions.
+Ask only about remaining gaps or choices affected by new answers. Keep
+slide credit a distinct opt-in. Review switches and file changes against
+the final diff before applying them.
+
+#### Configure environments
 
 On every run, follow [environment setup](references/environment.md) to check
 managers, offer eligible installs and confirm availability, both defaults
@@ -39,9 +57,9 @@ and environment assignments. On refresh, apply the
 [migration rules](references/environment-refresh.md) before proposing assignments.
 Keep unavailable rows and continue setup. Never create or rebuild environments.
 
-### Confirm data management
+#### Confirm data management
 
-Ask which data manager the workspace uses.
+Include the data manager and any required root in the proposal.
 
 - `yulab-data-allocator` — use `YuLabDataAllocator` as the resolver.
 - `path` — use one plain data root directory. Ask for its absolute path,
@@ -54,10 +72,10 @@ When `.xp-agent-skills/doc/data.md` is already installed, read its
 values as the default. An installed copy without a `Data manager:` line
 is the older YuLabDataAllocator rule.
 
-### Choose the job runner
+#### Choose the job runner
 
-If Cornell setup already confirmed a runner, proceed to slide preferences.
-Otherwise ask the user how the workspace runs jobs.
+For Cornell, confirm the runner early and reuse it in the proposal.
+Otherwise include the runner choice with the other settings.
 
 - `slurm` — submit to a Slurm cluster.
 - `bash` — run detached on this machine, with no scheduler.
@@ -68,17 +86,19 @@ is recorded, propose `slurm`. When switching
 runners, explain that each leaf keeps its old generator and generated-job
 folder until its next `/align-to-plan` pass.
 
-### Confirm slide preferences
+#### Confirm slide preferences
 
-Ask which slide host to use: **Google Slides** or **local slide deck**.
+Offer **Google Slides** or **local slide deck** in the proposal.
 On refresh propose the installed preference. Fill `{{SLIDE_HOST}}` in
-the slides rule with the confirmed label. Then ask exactly:
+the slides rule with the confirmed label. Include this separate question verbatim.
 
 > Can I add a mark crediting the skill repo in all slides? (´・ω・)
 
 Show the proposed corner text, `Made with DignoMor/xiuqi-agent-skills`.
 Fill `{{REPO_CREDIT}}` with `yes` only on opt-in, otherwise `no`. On
-refresh, show the saved choice. Include both preferences in the comparison.
+refresh, show the saved choice. Group acceptance alone never grants credit.
+If the answer is unclear, resolve it before changing a saved opt-in.
+Include both preferences in the comparison.
 
 ### Render and compare
 
@@ -106,15 +126,17 @@ Compare other standalone templates under their own names. Never install
 fragments separately. For Bash only, also compare the
 [chain driver](templates/bin/run-chain.sh) with `.xp-agent-skills/bin/run-chain.sh`.
 
-Report new, unchanged and differing files. Show each diff and ask before
-overwriting. Carry local edits into the template or workspace-local rows
+Report new, unchanged and differing files. Present all diffs in one review.
+Request approval for new files and instruction edits together. Identify each
+overwrite, removal and switch and require explicit approval for each. Allow
+any subset in one reply. Routine settings approval grants no file changes.
+Skip unchanged writes. Carry local edits into the template or workspace-local rows
 as needed. Show and explicitly confirm every change of data manager, job
 runner, default manager or individual environment manager.
 
 Report files in `.xp-agent-skills/doc/` or `.xp-agent-skills/bin/` that no
-chosen template produces. Ask before removing any. For each retained custom
-rule, ask whether to list it in the workspace pointer. Preserve prior
-explicit choices on refresh.
+chosen template produces. For retained custom rules, preserve prior explicit
+pointer choices and group undecided inclusions in the review.
 
 Include the proposed [workspace instructions](#update-workspace-instructions)
 in the same diff package. Check files that harnesses load as instructions
@@ -163,8 +185,9 @@ it now and follow the guide only on approval.
 
 ### Update workspace instructions
 
-List the actual paths of accepted, installed rules and selected custom
-rules in `AGENTS.md`. Include any existing version the user kept active.
+Apply approved edits only. If review changed the proposed instructions,
+show the revised diff for approval first. List accepted, installed rules and selected custom
+rules by their actual paths in `AGENTS.md`. Include any existing version the user kept active.
 Replace an existing `## Workspace rules` pointer in place, preserving
 surrounding guidance. Otherwise insert it after `## Instruction priority`
 or, if absent, right after the title.

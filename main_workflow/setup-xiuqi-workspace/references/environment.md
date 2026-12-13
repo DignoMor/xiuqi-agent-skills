@@ -28,7 +28,7 @@ default `.venv` or any environment.
 
 ## Confirm defaults
 
-Confirm the result with the user; never settle it silently: the
+Include these choices in the grouped setup confirmation. Show the
 list of available managers, the default `python` manager (`uv` or
 `conda`), and the default `binary` manager (`docker` or `conda`). A
 default must be available. Propose the defaults of an installed current
@@ -40,11 +40,9 @@ The default `.venv` is always a `uv` environment, so when `uv` stays
 missing, also report that the default environment cannot be created or
 changed. Plain `venv` is not a supported manager.
 
-Repeat manager checks and confirmation on every rerun. An installed rule's available
-managers and defaults are only proposals: rerun the three checks, report
-what changed since the installed copy (a manager that appeared or
-disappeared), and ask the user to confirm the list and both defaults
-again, even when nothing changed.
+On refresh, rerun the checks and report managers that appeared or
+disappeared. Include the list and both defaults in the group even when
+nothing changed.
 
 ## Choose environments
 
@@ -57,14 +55,13 @@ Record a manager for every shipped environment with a compatible manager
 available. Propose the default Python manager and ask which environments
 should use the other available Python manager, if any.
 
-Then ask whether the workspace uses other environments that no skill
-ships, and record for each its name, what it holds (`python` or
+In the same proposal, invite additions to the local environments.
+Record each name, what it holds (`python` or
 `binary`), the executables it provides, the skills that use it if any,
 a note on what it is used for, and its manager, proposing the default
 manager for its kind. Never record a manager that the kind does not
 allow or that is not available.
-Also ask for a note on any shipped environment, such as a pinned
-version.
+Invite notes on shipped environments, such as pinned versions.
 
 When no manager is available for a kind, continue with data and job setup.
 
