@@ -1,6 +1,8 @@
 ---
 name: audit-scope
 description: Create a standalone HTML review of a scope's PLAN aims, data flow, glossary, and job status. Use with existing PLANs, or from am-i-crazy for plan approval and the final audit.
+metadata:
+  xp-optional-job-status: "summarize-job"
 ---
 
 # Audit Scope

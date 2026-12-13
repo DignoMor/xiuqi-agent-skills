@@ -28,6 +28,36 @@ frontmatter is the source of truth, and `npx skills` installs and updates track
 plugin installers install; `agents/openai.yaml` mirrors the frontmatter for
 Codex and must not contradict it.
 
+### Skill dependencies
+
+Declare direct dependencies in the consuming skill's frontmatter. These
+repository conventions use the [Agent Skills metadata field](https://agentskills.io/specification#metadata-field).
+They apply across harnesses and leave installation and invocation unchanged.
+
+```yaml
+metadata:
+  xp-requires: "scope-modeling xiuqi-engineering-guide"
+  xp-requires-alignment-readiness: "align-to-plan"
+  xp-optional: "audit-scope"
+```
+
+- Use `xp-requires` for skills needed throughout the workflow and
+  `xp-requires-<stage>` for a specific mode or stage. A stage can require
+  another skill's instructions without invoking it.
+- Use `xp-optional` or `xp-optional-<stage>` when the workflow defines a
+  fallback that still produces its deliverable.
+- Count skills the workflow loads, invokes or consults directly. Omit
+  routing suggestions, later user invocations, tools listed in templates
+  and dependencies used only by another skill. Omit empty fields.
+- Indent keys two spaces under `metadata:`. Use lowercase hyphenated
+  stage names and a double-quoted string of installed names separated
+  by single spaces. A dependency may serve multiple stages.
+
+The checker validates these declarations against the repository's skill
+names and rejects self-dependencies, repeated keys and duplicate names
+within a field. Reviewers check that declarations match the workflow.
+A subset install still contains only explicitly selected skills.
+
 ## Checks
 
 Pull requests targeting `dev` run the following checks on Linux. Run the

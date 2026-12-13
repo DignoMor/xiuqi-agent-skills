@@ -5,6 +5,12 @@ description: >-
   scope in dependency order, submit jobs, check them after ten minutes,
   and automatically repair and resubmit within the agreed contracts.
 disable-model-invocation: true
+metadata:
+  xp-requires: "scope-modeling"
+  xp-requires-implementation: "xiuqi-engineering-guide"
+  xp-requires-leaf-alignment: "leaf-plan-alignment xp-pipeline-tools"
+  xp-requires-jobs: "xp-pipeline-tools pipeline-finish"
+  xp-requires-contract-gap: "am-i-crazy"
 ---
 
 # Align to Plan

@@ -212,6 +212,43 @@ def check_skill(skill_dir, skill_md):
     return dir_name
 
 
+def check_dependencies(skill_md, names):
+    """Validate the repository's flat, string-valued metadata convention."""
+    in_metadata = False
+    keys = set()
+    for number, line in enumerate(read_text(skill_md).splitlines()[1:], 2):
+        if line.strip() == "---":
+            break
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            in_metadata = line.rstrip() == "metadata:"
+        if not re.match(r"^\s*xp-(?:requires|optional)[^\s:]*\s*:", line):
+            continue
+        where = f"{rel(skill_md)}:{number}"
+        field = re.fullmatch(
+            r'  (xp-(?:requires|optional)(?:-[a-z0-9]+)*): "([a-z0-9-]+(?: [a-z0-9-]+)*)"',
+            line.rstrip(),
+        )
+        if not in_metadata or not field:
+            report(where, 'invalid dependency field, expected metadata entry like '
+                          '  xp-requires: "skill-name"')
+            continue
+        key, value = field.groups()
+        if key in keys:
+            report(where, f"duplicate dependency field `{key}`")
+        keys.add(key)
+        seen = set()
+        for name in value.split():
+            if name not in names:
+                report(where, f"unknown dependency `{name}`")
+            if name == skill_md.parent.name:
+                report(where, "self-dependency")
+            if name in seen:
+                report(where, f"duplicate dependency `{name}`")
+            seen.add(name)
+
+
 def is_placeholder(target):
     return (
         target.startswith("<")
@@ -318,6 +355,8 @@ def main():
         if len(dirs) > 1:
             report(", ".join(dirs), f"duplicate installed skill name `{name}`")
     names = set(dirs_by_name)
+    for skill_md in skills.values():
+        check_dependencies(skill_md, names)
 
     for md_rel in tracked_markdown():
         skill_dir = "/".join(Path(md_rel).parts[:2])
