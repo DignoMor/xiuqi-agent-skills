@@ -1,20 +1,39 @@
 ---
 name: align-to-plan
 description: >-
-  Automatically implement local scripts, align leaves in dependency order,
-  generate and submit jobs with their dependency edges under the workspace job
-  rule, and check jobs after ten minutes with automatic contract-preserving repairs and
-  resubmission.
+  Implement or repair one committed local script API contract, or align a
+  scope in dependency order, submit jobs, check them after ten minutes,
+  and automatically repair and resubmit within the agreed contracts.
 disable-model-invocation: true
 ---
 
 # Align to Plan
 
-For a single local script API contract path, coordinate only the [implementation procedure](references/implementation.md) for that contract and report its checks and commit. For a scope, run the complete workflow below.
+## Invocation and authorization
 
-Coordinate alignment of the working subscope identified by the user or
-established conversation context, and its tree. Use
-`/scope-modeling` for scope and ownership semantics
+Resolve the target from the request and established conversation context.
+
+- **Contract path.** Run the [implementation procedure](references/implementation.md)
+  for that contract only. Authorization covers implementation or contract-preserving
+  repair, tests, review and the completion commit including spec metadata.
+  Report missing external prerequisites as blockers. End with the implementation
+  handoff. Workflow edits, data setup and job operations are outside this mode.
+- **Scope.** Run the scope workflow below for the working subscope and its
+  tree. Authorization covers implementation, tests, review, commits, workflow
+  integration, required data setup changes, job generation, dependency-ordered
+  submission, the ten-minute check, contract-preserving script and Bash repairs,
+  and resubmission.
+
+State the target and planned actions, then proceed without further confirmation.
+Pass only the authorized scope and actions to each worker and supporting skill.
+Ask only for missing information that cannot be resolved from the existing
+contracts or context. Limit destructive operations to those explicitly
+required by the PLAN within the selected mode. Preserve unrelated data and
+user work. Return unresolved requirements to planning or specification.
+
+## Coordination
+
+Use `/scope-modeling` for scope and ownership semantics
 and its Git guide for the top-level repository and commit types.
 Keep PLAN and local script API contract requirements fixed during alignment.
 The coordinator dispatches implementation, review and leaf work directly.
@@ -27,19 +46,8 @@ stage. Resolve dependencies by their installed names. If one is unavailable,
 report the missing name and affected stage and continue independent work that
 can proceed. Leaf alignment uses `/leaf-plan-alignment` and `/xp-pipeline-tools`.
 Job generation also requires `/xp-pipeline-tools`.
-Invoking this skill authorizes the complete in-scope workflow: implementation,
-contract-preserving repairs, checks, commits, required data setup changes,
-job generation, dependency-ordered submission, and post-submission script and Bash
-repairs and resubmission. Proceed without confirmation
-gates. Carry this authorization into every delegated worker and supporting skill;
-the coordinator supplies the scope and authorization those workflows require.
-State the resolved scope and planned actions as progress updates, then continue.
-Ask only for missing information that cannot be resolved from the existing
-contracts or context. Keep destructive operations limited to those explicitly
-required by the PLAN; preserve unrelated data and user work. Return unresolved
-requirements to the planning or specification workflow.
 
-## Steps
+## Scope workflow
 
 1. **Check PLANs and inventory local scripts.** Read `top_level_scope` from
    the working subscope's PLAN frontmatter and state both scopes. Walk the

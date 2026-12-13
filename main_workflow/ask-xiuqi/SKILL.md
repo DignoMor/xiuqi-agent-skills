@@ -70,11 +70,11 @@ in terms of what the user can learn or do. Review is optional.
 
 ## Authorization
 
-Follow the selected skill's authorization rules and applicable workspace
-instructions. Reuse existing approval for the same scope and actions; the router
-adds no confirmation gates. Invoking `/align-to-plan` authorizes its required
-data setup changes and job submission without a further gate; outside that
-workflow, both need explicit approval.
+Follow the selected skill's authorization for the requested target and
+applicable workspace instructions. Reuse existing approval for the same
+scope and actions. The router adds no confirmation gates. Data setup
+changes and job submission require explicit approval unless already
+authorized by the selected invocation.
 
 Keep data paths abstract, resolve them at runtime per the workspace data rule,
 and edit job-generation source
