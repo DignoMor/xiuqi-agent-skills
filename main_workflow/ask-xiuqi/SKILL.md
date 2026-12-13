@@ -6,76 +6,83 @@ disable-model-invocation: true
 
 # Ask Xiuqi
 
-Route by where the work is in the analysis lifecycle. A **flow** crosses
-multiple skills; an **entry point** joins at the latest stage whose inputs are
-already trustworthy.
+## Routing principles
 
-Use the selected workflow's dependency instructions. If a required skill is
-unavailable, name it and the affected stage.
+Use the request, conversation and available artifacts to identify the
+deliverable and target. Enter at the latest stage whose inputs are
+trustworthy. If the user asks what comes next, [suggest the next step](#suggest-the-next-step)
+and let them choose. Only the user initiates presentation work.
 
-## Main flow: question → plan → local scripts → aligned results
+Follow the selected skill's dependency and authorization instructions and
+the applicable workspace rules. Name any missing required skill and the
+affected stage. Reuse approval for the same scope and actions. The router
+adds no confirmation gates. Data setup changes and job submission require
+explicit approval unless the selected invocation already authorizes them.
 
-1. Use `/am-i-crazy` to stress-test an analysis, agree on Aims, data flow, and Glossaries, write the PLAN tree, and commit local script API contracts. Resume settled work from the conversation or scope handoff.
-2. Use `/align-to-plan <scope>` to implement ready local script API contracts, integrate the scope, submit jobs, and check them after ten minutes. Route contract changes back to `/am-i-crazy`.
-3. Once results exist, the user invokes `/present-results <results-folder>` to build the results deck for review. No workflow starts it; name it as the next step.
+Keep data paths abstract and resolve them at runtime per the workspace data
+rule. Edit job-generation sources only, never generated jobs.
 
-## Human review points
+## Choose the workflow
 
-When the user asks what comes next, use the conversation and available artifacts
-to say where they are in the workflow. At these handoffs, offer both options
-in terms of what the user can learn or do. Review is optional.
+### Plan or change an analysis
 
-- **After planning.** When the PLAN and committed local script API contracts are ready,
-  suggest `/align-to-plan <scope>` to implement and run the work. Also offer
-  `/audit-scope` to read the aims and check what each scope hands to the next
-  while there is still time to revisit the plan before running it.
-- **After alignment.** Offer `/audit-scope` to see how the run stands against
-  the plan, and `/present-results <results-folder>` to inspect the findings
-  together. If results are still pending, say what the audit can show now and
-  suggest the results deck once the outputs are ready. Let the user choose.
+| User intent | Route |
+| --- | --- |
+| Stress-test a question or turn settled analysis into trustworthy plans | `/am-i-crazy`. Resume settled decisions from the conversation or scope handoff. Agree on Aims, data flow and Glossaries, write the PLAN tree and commit local script API contracts. |
+| Revise an existing PLAN or change a local script API contract | Start a fresh `/am-i-crazy` session on the scope. |
+| Explore simpler data flow for crowded scopes or too many dependency edges | Use the `/improve-scope` data flow review, then its `/am-i-crazy` handoff for the chosen option. |
+| Review outdated data and stale outputs for cleanup | Use the `/improve-scope` cleanup review. |
 
-## Entry points
+### Implement or run
 
-- Existing plans and proposed changes to them → a fresh `/am-i-crazy`
-  session on the scope.
-- Existing plans whose data flow has too many dependency edges or crowded
-  scopes → `/improve-scope` data flow review, then its `/am-i-crazy` handoff
-  for the chosen option.
-- Outdated data and stale outputs in a scope → `/improve-scope` cleanup review.
-- Settled analysis without trustworthy plans → `/am-i-crazy`.
-- Scope with committed `Ready` or `Implemented` local script API contracts → `/align-to-plan <scope>`.
-- Implementation or repair of one committed local script API contract → `/align-to-plan <spec-path>`.
-- Review existing PLAN aims, scope handoffs, and job status together → `/audit-scope`.
-- Read-only run or deliverable status, including detached runs → `/summarize-job`.
-- A presentation from supplied material, or an outline alone → `/xiuqi-slide-deck`.
-- A native Google Slides deck or an in-place revision → `/google-slide-deck`.
-- Results ready for human review or sharing → `/present-results` on the
-  results folder.
-- Jobs that ended yesterday and today across scopes → `/morning-brief`, which
-  discovers scopes and delegates one `/summarize-job` audit per scope.
+| Requested target | Route |
+| --- | --- |
+| Implement or repair one committed local script API contract | `/align-to-plan <spec-path>`. Keep the contract fixed. Workflow edits, data setup and job operations are outside this mode. |
+| Align a scope with committed `Ready` or `Implemented` local script API contracts | `/align-to-plan <scope>` implements ready work, integrates the scope, submits jobs and checks them after ten minutes. |
 
-## Vocabulary underneath
+Resolve the target from context. If it remains unclear whether the user
+wants one implementation or the scope run, ask which target they mean.
 
-- **`/xiuqi-engineering-guide`** owns analysis-plan boundaries, contracts, scope
-  decomposition, ordered workflows and scope handoffs, mutual
-  understanding, deliverables, required local capabilities, spec paths, and
-  open questions. It also owns CLI interface design and coding guidelines.
-- **`/scope-modeling`** owns scope roles and tree semantics, local script/spec
-  ownership, runtime environments, abstract data paths, and the Git guide: one
-  repository per top-level scope and the commit types with their gates.
-- **`/migrate-scope-git`** flattens a top-level scope that still carries nested
-  per-scope repositories.
-- **`/pipeline-finish`** owns completion markers, deliverable checks, and run
-  verdicts, including green with warning when file-time fallback checks pass.
+### Review work
 
-## Authorization
+| User intent | Route |
+| --- | --- |
+| Check run completion or deliverables, including detached runs | `/summarize-job` for a read-only status report. |
+| Review PLAN aims, scope handoffs and job status together | `/audit-scope` for an HTML review. |
+| Review jobs that ended yesterday and today across scopes | `/morning-brief` discovers scopes and delegates one `/summarize-job` audit per scope. |
 
-Follow the selected skill's authorization for the requested target and
-applicable workspace instructions. Reuse existing approval for the same
-scope and actions. The router adds no confirmation gates. Data setup
-changes and job submission require explicit approval unless already
-authorized by the selected invocation.
+### Present results or author slides
 
-Keep data paths abstract, resolve them at runtime per the workspace data rule,
-and edit job-generation source
-artifacts rather than generated jobs.
+For example, use `/present-results` to turn a results folder into Google
+Slides. Use `/google-slide-deck` to revise supplied slides in place when
+the request concerns only the standalone deck.
+
+| User intent | Route |
+| --- | --- |
+| Present analysis results or work on their figure brief, plots, outline or deck | `/present-results <results-folder>` for either host. Preserve partial requests, including an outline alone. |
+| Draft a standalone outline, or create or revise an offline HTML deck from supplied material | `/xiuqi-slide-deck` |
+| Create a standalone native Google Slides deck from supplied material or revise it in place | `/google-slide-deck` |
+
+## Suggest the next step
+
+Explain where the work stands. At these handoffs offer both options in
+terms of what the user can learn or do. Review is optional.
+
+- **After planning**, once the PLAN and committed local script API contracts
+  are ready, suggest `/align-to-plan <scope>` to implement and run the work.
+  Offer `/audit-scope` to check aims and handoffs while the plan can still
+  be revised before execution.
+- **After alignment**, offer `/audit-scope` to compare the run with the plan
+  and `/present-results <results-folder>` to inspect the findings together.
+  If outputs are pending, explain what the audit can show now and suggest
+  the deck once results are ready.
+
+## Supporting skills
+
+- `/xiuqi-engineering-guide` covers planning boundaries, contracts, scope
+  decomposition, handoffs, CLI design and coding conventions.
+- `/scope-modeling` defines scope roles, script and spec ownership,
+  environments, abstract data paths and Git conventions.
+- `/migrate-scope-git` flattens nested scope repositories into one
+  repository per top-level scope.
+- `/pipeline-finish` defines completion markers, deliverable checks and run verdicts.
