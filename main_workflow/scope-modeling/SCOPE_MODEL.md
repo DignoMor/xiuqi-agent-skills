@@ -202,9 +202,10 @@ the output. Local worktree payloads must exist, be ignored and be untracked.
 
 Each key has one opening location: a scope-repository-relative `path` or a
 Google Drive `url`. A presentation can also have a `materials_path`, the
-abstract workspace data path of the directory holding its generated plots,
-plotting code, briefs and figure provenance. Resolve it with the workspace
-data rule. Source datasets are identified in figure provenance.
+abstract workspace data path of the canonical saved copy of its generated
+plots, plotting code, briefs and figure provenance. Resolve `materials_path` with
+the workspace data rule. The ignored presentation folder is the working
+copy. Source datasets are identified in figure provenance.
 
 ```json
 {
