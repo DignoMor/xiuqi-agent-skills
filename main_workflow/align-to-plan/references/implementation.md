@@ -1,8 +1,8 @@
 # Implementation
 
 The coordinator runs this procedure for each contract, including standalone
-repairs. An implementation worker performs only the worker task in step 2. The coordinator owns
-review scheduling, completion metadata and the commit.
+repairs. Assign only the worker task in step 2 to the implementer. The
+coordinator owns review scheduling, completion metadata and the commit.
 
 ## Steps
 
@@ -33,23 +33,25 @@ Resolve decisions about new durable artifacts or stronger guarantees through
    runtime, upstream contracts and the guidance above. Release the worker
    after collecting its evidence.
 
-   **Worker task.** Follow [test-first](test-first.md) and build the
-   specified behavior in red-green slices at the seam the committed spec's
-   acceptance criteria name. Apply the coding guidelines in
-   `/xiuqi-engineering-guide` through the committed interface. Allow small supporting modules under
-   `/xiuqi-engineering-guide`'s local program boundary, respecting planned ownership and
-   dependencies and testing observable behavior through the public interface.
-   Return conflicting interfaces to the coordinator for planning.
-   Keep PLAN changes and integration/submission outside this local implementation
-   task. Complete relevant acceptance checks
-   in the documented environment.
-   Run single test files regularly and, once at the end, the owning script's
-   acceptance tests and relevant tests within its scope. Expand testing when changed shared behavior or dependency contracts
-   require it.
-   Return the pending paths (including new files), changes, acceptance
-   commands and results, source revisions, worktree state, runtime and
-   dependency versions. Report contract gaps to the coordinator. Stop before
-   review, spec edits or commit.
+   **Worker task.** These limits also apply when correcting review findings.
+
+   - **Edits.** Work within the assigned implementation and test paths.
+     Small supporting modules must follow the local program boundary in
+     `/xiuqi-engineering-guide` and respect planned ownership and dependencies.
+   - **Read-only inputs.** Use the committed PLAN, spec and upstream contracts
+     as fixed requirements. Return conflicting interfaces and contract gaps
+     to the coordinator for planning.
+   - **Checks.** Follow [test-first](test-first.md) in red-green slices at
+     the seam named by the committed acceptance criteria. Apply the coding
+     guidelines in `/xiuqi-engineering-guide` and test observable behavior
+     through the public interface. Run single test files regularly. Finish
+     with the owning script's acceptance tests and relevant scope tests in
+     the documented environment. Expand coverage when changed shared behavior
+     or dependency contracts require it.
+   - **Handoff.** Return pending paths (including new files), changes,
+     acceptance commands and results, source revisions, worktree state,
+     runtime and dependency versions. Stop before review, spec edits or commit.
+     Integration and submission are outside this task.
 
 3. **Coordinate [review](review.md).** Use the original fixed point and
    pending paths. For corrections, resume the implementer or supply a new

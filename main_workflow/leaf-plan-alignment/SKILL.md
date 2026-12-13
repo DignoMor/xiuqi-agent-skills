@@ -7,34 +7,44 @@ description: >-
 
 # Leaf Plan Alignment
 
-Own source alignment for one confirmed leaf. The coordinator owns recursive
-preflight, dependency scheduling, job generation, commits, and submission.
+## Responsibilities
+
+These rules apply to initial alignment and every repair call.
+
+- **Leaf worker.** Align one confirmed leaf. Resolve routine details from
+  the PLAN and local script API contracts without per-edit confirmation.
+- **Allowed changes.** Within the coordinator's authorization, edit template
+  `.sh` files, standalone Bash, `lists/` and the job generator, apply data
+  setup changes and archive obsolete workflow material. Preserve delivered
+  local code and unrelated work.
+- **Read-only inputs.** Keep PLANs, local script API contracts, implementations,
+  tests and upstream artifact contracts unchanged.
+- **Coordinator.** Leave recursive preflight, dependency scheduling, job
+  generation and regeneration, commits and submission to the coordinator.
+- **Escalation.** Return missing or contradictory inputs, demonstrated
+  defects in read-only inputs, unavailable required checks and operations
+  outside your authority to the coordinator as blockers. Flag missing
+  required parameters as specification or implementation gaps. Refer new
+  durable artifacts or stronger guarantees to the coordinator for a
+  contract decision.
+
+## Inputs
+
 Load `/scope-modeling` for ownership and `/xp-pipeline-tools` for workflow
 tooling and portable data paths. If either is unavailable, report the missing
 skill and the affected leaf checks to the coordinator. Use the workspace job
 rule for the job generator and generated-job folder.
-
-## Inputs
 
 Require the leaf path, PLAN and implemented specs, passing preflight evidence,
 upstream artifact contracts, and authorized edits. Preflight evidence includes
 acceptance commands and results, relevant source paths and revisions, worktree
 state, and the runtime environment and dependency versions. Verify that the
 relevant files, including worktree contents, and environment still match; a
-matching commit alone is insufficient. Report missing inputs or contradictions
-to the coordinator; keep PLANs, local script API contracts, implementations, and tests read-only.
-
-Execute routine source alignment and repairs automatically within the confirmed
-scope. Settle implementation details from the PLAN and local script API contract without
-asking for per-edit confirmation. Refer operations needing additional authority
-to the coordinator.
+matching commit alone is insufficient.
 
 Apply the "Minimal design" section of `/xiuqi-engineering-guide` during
-alignment and repairs.
-New durable artifacts or stronger guarantees require a contract decision;
-return those proposals to the coordinator instead of treating them as routine
-source edits. Required acceptance, wiring, and completion-marker checks remain
-in force.
+alignment and repairs. Keep all required acceptance, wiring and
+completion-marker checks.
 
 ## Align the leaf
 
@@ -43,28 +53,23 @@ in force.
    workspace data rule; check resolved paths exist separately.
    Distinguish future outputs of scheduled producers from missing external inputs.
 
-2. Apply authorized changes to template `.sh`, standalone Bash, `lists/`, and
-   the job generator. When the leaf is wired for a job runner other than the
-   job rule's, replace its job generator with the rule's, carry over the PLAN
+2. Align workflow sources. If the leaf uses a different runner from the
+   workspace job rule, switch to the required generator, carry over the PLAN
    resources and environment the rule's runner supports, and remove the old
    generator. Use documented file entrypoints for local scripts; resolve
    abstract data paths in Bash at runtime and pass resolved paths to Python.
    Follow the "Python and Bash responsibilities" section of `/xiuqi-engineering-guide`.
    Set dataset selections, thresholds, model selections, and other run-specific
    values in templates or substitution lists and pass them through documented
-   arguments. Report any missing required parameter as a specification or
-   implementation gap for the coordinator; those inputs remain read-only.
+   arguments.
    Inspect current help for the `buddingScripts` subcommand the job rule names
    when constructing the generator; match resources and environments to the PLAN
    and keep substitution lists equal in length. Install the completion trap from
    `/pipeline-finish` in workflow sources.
 
-3. Report data setup changes with exact abstract data paths. Perform the
-   data setup changes covered by the coordinator's inherited authorization
-   without asking; return any change outside it to the coordinator as a
-   blocker. Archive obsolete workflow material only within authorized edits,
-   preserving delivered local code and unrelated work. Leave generated jobs
-   for the coordinator to regenerate.
+3. Report data setup changes with exact abstract data paths. Perform
+   authorized changes automatically and archive obsolete workflow material
+   within the approved edits.
 
 4. Check shell syntax, substitutions, entrypoint arguments, and declared input/
    output wiring. Run existing tests relevant to changed wiring in their
@@ -73,10 +78,7 @@ in force.
    runtime environment remain unchanged. Rerun affected acceptance tests when
    changes invalidate that evidence or wiring changes affect behavior covered
    by those tests; run required tests whose prior evidence is incomplete.
-   Report unavailable required checks as blockers. Fix alignment errors in
-   workflow sources and rerun failed checks. Keep local programs and their
-   contracts read-only; report a demonstrated defect in those inputs as an
-   upstream blocker.
+   Fix alignment errors in workflow sources and rerun failed checks.
 
 ## Repair calls
 
@@ -94,4 +96,3 @@ Report the leaf path, changed source files, validation commands/results
 producer/consumer artifact mapping, data setup state and pending changes, and
 blockers. Source alignment is complete when sources match contracts and checks
 pass. State pending data setup changes explicitly for resolution before submission.
-Leave generation, commits, and submission to the coordinator.
