@@ -56,3 +56,19 @@ Run `python3 scripts/check_skills.py --check-install` to smoke-test the
 packaging with `npx`. It tests a full install and an explicit
 `align-to-plan`-only install in separate temporary workspaces, then checks
 links in the installed copies.
+
+## Maintaining workspace rules
+
+Edit the templates in `main_workflow/setup-xiuqi-workspace/templates/doc/`.
+Rerun `/setup-xiuqi-workspace` in each workspace to refresh installed copies.
+Skills refer to a rule by name (for example, “follow the workspace
+environment rule”) and leave its content in the rule.
+
+- Keep shared environment policy, including the kind table and combining
+  policy, in `environment.md`. Put manager-specific resolution and activation
+  in `environment/<manager>.md`. Start each fragment with
+  ``### `<manager>` environments`` and end with the table header.
+- Record each tool environment, its executables and skill name in one row
+  in `environment/catalog.md`.
+- Apply shared data conventions to every `data.<manager>.md` variant and
+  shared job terms to every `jobs.<runner>.md` variant.
