@@ -60,7 +60,7 @@ A subset install still contains only explicitly selected skills.
 
 ## Checks
 
-Pull requests targeting `dev` run the following checks on Linux. Run the
+Pull requests targeting `dev` or `main` run the following checks on Linux. Run the
 same commands from the repository root to reproduce them locally.
 
 ```bash
@@ -93,10 +93,21 @@ Refer to other skills by installed name (for example `/scope-modeling`) and
 name any needed file relative to that skill's directory. Use a web link for
 the repository README.
 
-Run `python3 scripts/check_skills.py --check-install` to smoke-test the
-packaging with `npx`. It tests a full install and an explicit
-`align-to-plan`-only install in separate temporary workspaces, then checks
-links in the installed copies.
+### Installation smoke test
+
+CI runs `python3 scripts/check_skills.py --check-install` in a separate job
+on every release PR to `main`. For PRs to `dev`, it runs when a skill group,
+plugin packaging, the checker or the PR workflow changes. This command
+requires Node.js, `npx` and access to the npm registry. The regular checks
+above remain independent of the installer.
+
+The smoke test installs the checkout with `skills@latest` in two temporary
+workspaces using the all-agent selector. It checks the shared install for
+the expected skill names and Markdown links in both the full collection
+and an explicit `align-to-plan`-only install. From the full install it also
+generates Google Slides requests and previews workspace rules to verify
+bundled templates and the environment catalog. Neither probe calls Google
+or installs rules in a user workspace.
 
 ## Maintaining workspace rules
 

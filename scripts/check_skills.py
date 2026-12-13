@@ -323,13 +323,41 @@ def tracked_markdown():
     return sorted(name for name in out.split("\0") if name)
 
 
+def check_installed_helpers(installed, workspace):
+    """Exercise installed scripts and their bundled assets from outside each skill."""
+    config = dict(
+        managers=["uv"], python="uv", binary=None, shipped={}, local=[],
+        data="path", root=workspace, runner="bash", host="local slide deck", credit=False,
+    )
+    probes = [
+        ("google-slide-deck/scripts/template_slide.py",
+         ["title", "welcome01", "--title", "Hello"], None,
+         lambda result: result[0]["createSlide"]["objectId"] == "welcome01"),
+        ("setup-xiuqi-workspace/scripts/render.py", [workspace], json.dumps(config),
+         lambda result: "`xp-pipeline-tools`" in result["doc/environment.md"]["content"]
+         and result["bin/run-chain.sh"]["content"].startswith("#!")),
+    ]
+    for script, args, stdin, verify in probes:
+        try:
+            output = subprocess.run(
+                [sys.executable, installed / script, *args], input=stdin, cwd=workspace,
+                check=True, capture_output=True, text=True, timeout=30,
+            )
+            if not verify(json.loads(output.stdout)):
+                report(script, "unexpected installed helper output")
+        except subprocess.CalledProcessError as error:
+            report(script, f"installed helper failed: {error.stderr.strip()}")
+        except (OSError, subprocess.TimeoutExpired, ValueError, LookupError, TypeError) as error:
+            report(script, f"installed helper check failed: {error}")
+
+
 def check_install(selection, expected):
     label = f"npx skills install ({', '.join(selection)})"
     with tempfile.TemporaryDirectory(prefix="xp-skills-install-") as workspace:
         try:
             result = subprocess.run(
                 ["npx", "--yes", "skills@latest", "add", str(ROOT), "--skill",
-                 *selection, "--agent", "codex", "--yes"],
+                 *selection, "--agent", "*", "--yes"],
                 cwd=workspace, env={**os.environ, "DISABLE_TELEMETRY": "1"},
                 check=True, capture_output=True, text=True, timeout=120,
             )
@@ -349,6 +377,8 @@ def check_install(selection, expected):
             skill_root = installed / name
             for md_path in sorted(skill_root.rglob("*.md")):
                 check_links(md_path, installed, skill_root.resolve())
+        if selection == ["*"]:
+            check_installed_helpers(installed, workspace)
         print(f"Checked {label}: {len(actual)} installed skill(s).")
 
 

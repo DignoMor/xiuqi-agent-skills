@@ -2,7 +2,7 @@ name: Repository checks
 
 on:
   pull_request:
-    branches: [dev]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -24,3 +24,28 @@ jobs:
         run: python3 -m unittest discover -s main_workflow/scope-modeling/scripts -v
       - name: Test the workspace job runner
         run: python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
+
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select packaging changes and releases
+        id: packaging
+        run: |
+          # The first parent of the PR merge commit is the target branch.
+          if [[ "$GITHUB_BASE_REF" == main ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet HEAD^1 HEAD -- \
+              .claude-plugin .github/workflows/pr-checks.yml scripts/check_skills.py \
+              main_workflow external_tools experimental slide_skills; then
+            echo "No packaging changes"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Smoke-test full and subset installs and installed helpers
+        if: steps.packaging.outputs.run == 'true'
+        run: python3 scripts/check_skills.py --check-install
