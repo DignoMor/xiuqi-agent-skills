@@ -4,6 +4,8 @@ description: >-
   Formulate analysis plans and define their scope, data flow, and artifact
   contracts. Use also when deciding whether an analysis needs a local
   script or when specifying, implementing, testing, or reviewing one.
+metadata:
+  xp-requires-analysis-scopes: "scope-modeling"
 ---
 
 # Xiuqi Engineering Guide

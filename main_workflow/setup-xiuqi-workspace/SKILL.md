@@ -7,6 +7,10 @@ description: >-
   workspace for the XP agent skills, or when a rule document (for example the
   workspace environment rule) changed and the workspace copy must be updated.
 disable-model-invocation: true
+metadata:
+  xp-requires-local-slide-test: "xiuqi-slide-deck"
+  xp-requires-google-slide-test: "google-slide-deck"
+  xp-requires-allocator-check: "xp-pipeline-tools"
 ---
 
 # Setup Xiuqi workspace

@@ -2,6 +2,8 @@
 name: migrate-scope-git
 description: Migrate one top-level pipeline scope from nested per-scope Git repositories to a single repository.
 disable-model-invocation: true
+metadata:
+  xp-requires: "scope-modeling xiuqi-engineering-guide"
 ---
 
 # Migrate Scope Git

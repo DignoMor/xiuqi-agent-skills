@@ -1,6 +1,11 @@
 ---
 name: present-results
 description: Create or revise a presentation of analysis results in a selected results folder. Use for a native Google Slides or offline HTML deck or its individual components, including the slide outline, figure brief, and reproducible presentation figures.
+metadata:
+  xp-requires-html: "xiuqi-slide-deck"
+  xp-requires-google: "google-slide-deck"
+  xp-requires-scoped: "scope-modeling"
+  xp-requires-pipeline-wrappers: "xp-pipeline-tools"
 ---
 
 # Present results

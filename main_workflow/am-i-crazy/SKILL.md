@@ -2,6 +2,10 @@
 name: am-i-crazy
 description: Stress-test an analysis, write the agreed PLAN tree, and commit its local script API contracts.
 disable-model-invocation: true
+metadata:
+  xp-requires: "scope-modeling xiuqi-engineering-guide"
+  xp-requires-alignment-readiness: "align-to-plan"
+  xp-optional: "audit-scope"
 ---
 
 Load the Plan writing reference of installed `/xiuqi-engineering-guide` for the interview. If it is unavailable,

@@ -3,6 +3,8 @@ name: leaf-plan-alignment
 description: >-
   Automatically align one pipeline leaf's workflow sources and data setup to
   its PLAN and implemented specs, including delegated alignment-error repairs.
+metadata:
+  xp-requires: "scope-modeling xp-pipeline-tools xiuqi-engineering-guide pipeline-finish"
 ---
 
 # Leaf Plan Alignment
