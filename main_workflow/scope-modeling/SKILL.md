@@ -5,6 +5,10 @@ description: >-
   leaves, local script API contracts, sidecars, runtime environments, top-level Git
   repositories, artifact registration, and scope dependencies. Use when an analysis plan or pipeline
   discussion involves those concepts.
+metadata:
+  xp-requires-analysis-runs: "xiuqi-engineering-guide"
+  xp-requires-local-programs: "xiuqi-engineering-guide"
+  xp-requires-run-verdicts: "pipeline-finish"
 ---
 
 # Scope Modeling

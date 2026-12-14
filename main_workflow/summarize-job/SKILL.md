@@ -4,6 +4,8 @@ description: >-
   Audit a pipeline scope: build the recursive job tree, check leaf scripts for
   finish status and outputs, report green or inconsistencies.
 disable-model-invocation: true
+metadata:
+  xp-requires: "scope-modeling pipeline-finish"
 ---
 
 # Summarize Job

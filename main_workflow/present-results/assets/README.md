@@ -11,6 +11,10 @@ of the latest regeneration. State what changed since the previous version.]
 
 ## Reproduce
 
+[For plots only, put `--plots-only` immediately after the renderer path.
+For slides only, describe how to rebuild using supplied figures. Omit
+inapplicable commands and opening instructions.]
+
 If the workspace data rule resolves paths through a tool, activate that
 tool's environment first. Then run:
 
@@ -36,7 +40,9 @@ from the current deck. Write "None yet." when the folder is empty.]
 
 ## Verification
 
-[Latest record: `verification/latest.json`. State which structural and browser
+[Name the mode. For HTML use `verification/latest.json` for combined runs or
+`verification-slides/latest.json` for slides only. For plots only, report
+output and provenance checks and any stale decks. State which structural and browser
 checks ran, which were reused and why, the visual review status, and any
 checks that could not be performed.]
 

@@ -24,6 +24,13 @@ PLUGIN_JSON = ".claude-plugin/plugin.json"
 # repository has that name. Add a short reason for each entry.
 SLASH_ALLOWLIST = set()
 
+# Single-component directory names resemble invocations. Match the entire
+# code span in one document so commands with arguments still get checked.
+SLASH_PATH_EXEMPTIONS = {
+    ("main_workflow/setup-xiuqi-workspace/references/cornell-biohpc.md", "/workdir"),
+    ("main_workflow/setup-xiuqi-workspace/templates/doc/tmp.md", "/tmp"),
+}
+
 # Files whose links are placeholders to be filled in by the user of the
 # template, as (tracked path, exact link target) pairs. Keep this narrow: add
 # the specific target, never a whole file or directory.
@@ -150,10 +157,11 @@ def find_skills():
 
 def check_manifest(skills):
     try:
-        entries = json.loads(read_text(ROOT / PLUGIN_JSON)).get("skills")
+        manifest = json.loads(read_text(ROOT / PLUGIN_JSON))
     except (OSError, ValueError) as error:
         report(PLUGIN_JSON, f"cannot read manifest: {error}")
         return
+    entries = manifest.get("skills") if isinstance(manifest, dict) else None
     if not isinstance(entries, list):
         report(PLUGIN_JSON, "`skills` is missing or not an array")
         return
@@ -212,6 +220,43 @@ def check_skill(skill_dir, skill_md):
     return dir_name
 
 
+def check_dependencies(skill_md, names):
+    """Validate the repository's flat, string-valued metadata convention."""
+    in_metadata = False
+    keys = set()
+    for number, line in enumerate(read_text(skill_md).splitlines()[1:], 2):
+        if line.strip() == "---":
+            break
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            in_metadata = line.rstrip() == "metadata:"
+        if not re.match(r"^\s*xp-(?:requires|optional)[^\s:]*\s*:", line):
+            continue
+        where = f"{rel(skill_md)}:{number}"
+        field = re.fullmatch(
+            r'  (xp-(?:requires|optional)(?:-[a-z0-9]+)*): "([a-z0-9-]+(?: [a-z0-9-]+)*)"',
+            line.rstrip(),
+        )
+        if not in_metadata or not field:
+            report(where, 'invalid dependency field, expected metadata entry like '
+                          '  xp-requires: "skill-name"')
+            continue
+        key, value = field.groups()
+        if key in keys:
+            report(where, f"duplicate dependency field `{key}`")
+        keys.add(key)
+        seen = set()
+        for name in value.split():
+            if name not in names:
+                report(where, f"unknown dependency `{name}`")
+            if name == skill_md.parent.name:
+                report(where, "self-dependency")
+            if name in seen:
+                report(where, f"duplicate dependency `{name}`")
+            seen.add(name)
+
+
 def is_placeholder(target):
     return (
         target.startswith("<")
@@ -254,7 +299,10 @@ def check_links(md_path, root, skill_root=None):
 def check_slash_refs(md_rel, known):
     for number, line in body_lines(read_text(ROOT / md_rel)):
         for span in CODE_SPAN_RE.findall(line):
-            match = SLASH_RE.match(span.strip())
+            span = span.strip()
+            if (md_rel, span) in SLASH_PATH_EXEMPTIONS:
+                continue
+            match = SLASH_RE.match(span)
             if match and match.group(1) not in known:
                 report(
                     f"{md_rel}:{number}",
@@ -275,13 +323,41 @@ def tracked_markdown():
     return sorted(name for name in out.split("\0") if name)
 
 
+def check_installed_helpers(installed, workspace):
+    """Exercise installed scripts and their bundled assets from outside each skill."""
+    config = dict(
+        managers=["uv"], python="uv", binary=None, shipped={}, local=[],
+        data="path", root=workspace, runner="bash", host="local slide deck", credit=False,
+    )
+    probes = [
+        ("google-slide-deck/scripts/template_slide.py",
+         ["title", "welcome01", "--title", "Hello"], None,
+         lambda result: result[0]["createSlide"]["objectId"] == "welcome01"),
+        ("setup-xiuqi-workspace/scripts/render.py", [workspace], json.dumps(config),
+         lambda result: "`xp-pipeline-tools`" in result["doc/environment.md"]["content"]
+         and result["bin/run-chain.sh"]["content"].startswith("#!")),
+    ]
+    for script, args, stdin, verify in probes:
+        try:
+            output = subprocess.run(
+                [sys.executable, installed / script, *args], input=stdin, cwd=workspace,
+                check=True, capture_output=True, text=True, timeout=30,
+            )
+            if not verify(json.loads(output.stdout)):
+                report(script, "unexpected installed helper output")
+        except subprocess.CalledProcessError as error:
+            report(script, f"installed helper failed: {error.stderr.strip()}")
+        except (OSError, subprocess.TimeoutExpired, ValueError, LookupError, TypeError) as error:
+            report(script, f"installed helper check failed: {error}")
+
+
 def check_install(selection, expected):
     label = f"npx skills install ({', '.join(selection)})"
     with tempfile.TemporaryDirectory(prefix="xp-skills-install-") as workspace:
         try:
             result = subprocess.run(
                 ["npx", "--yes", "skills@latest", "add", str(ROOT), "--skill",
-                 *selection, "--agent", "codex", "--yes"],
+                 *selection, "--agent", "*", "--yes"],
                 cwd=workspace, env={**os.environ, "DISABLE_TELEMETRY": "1"},
                 check=True, capture_output=True, text=True, timeout=120,
             )
@@ -301,6 +377,8 @@ def check_install(selection, expected):
             skill_root = installed / name
             for md_path in sorted(skill_root.rglob("*.md")):
                 check_links(md_path, installed, skill_root.resolve())
+        if selection == ["*"]:
+            check_installed_helpers(installed, workspace)
         print(f"Checked {label}: {len(actual)} installed skill(s).")
 
 
@@ -318,17 +396,21 @@ def main():
         if len(dirs) > 1:
             report(", ".join(dirs), f"duplicate installed skill name `{name}`")
     names = set(dirs_by_name)
+    for skill_md in skills.values():
+        check_dependencies(skill_md, names)
 
+    slash_files = {rel(path) for path in skills.values()}
     for md_rel in tracked_markdown():
         skill_dir = "/".join(Path(md_rel).parts[:2])
         skill_root = ROOT / skill_dir if skill_dir in skills else None
         check_links(ROOT / md_rel, ROOT, skill_root)
+        if skill_root and (ROOT / md_rel).is_file():
+            slash_files.add(md_rel)
 
     known = names | SLASH_ALLOWLIST
-    slash_files = [rel(path) for path in skills.values()]
     if (ROOT / "README.md").is_file():
-        slash_files.append("README.md")
-    slash_files.extend(rel(path) for path in (ROOT / "docs").glob("*.md"))
+        slash_files.add("README.md")
+    slash_files.update(rel(path) for path in (ROOT / "docs").glob("*.md"))
     for md_rel in sorted(slash_files):
         check_slash_refs(md_rel, known)
 

@@ -87,6 +87,35 @@ Implement the assigned plot and every requested format for it. Treat other
 workers’ outputs and shared briefs as read-only; report needed changes to the
 coordinator.
 
+#### Plot provenance
+
+Write one UTF-8 JSON object beside each plot script. For example:
+
+```json
+{
+  "inputs": [
+    {
+      "path": "analysis/results.tsv",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ],
+  "transformations": ["Exclude rows with missing survival times"],
+  "outputs": ["survival.png"],
+  "command": "python plot_survival.py --input analysis/results.tsv"
+}
+```
+
+All four fields are required. Record at least one input with its source path
+and actual SHA-256 digest (64 hexadecimal digits). List transformations in
+order as nonblank strings, using an empty list when none were applied.
+Include every output format as a bare filename under `figures/` (at least
+one), and the full generating command as a nonblank string. The layout check
+verifies structure and nonempty output files. It does not recompute hashes.
+
+When migrating a legacy record, verify the original inputs and command
+before converting it. Report missing evidence and regenerate the plot when
+authorized. Preserve historical records until the replacement is verified.
+
 #### Styling defaults
 
 When generating plots, read [assets/plot_template.py](../assets/plot_template.py)

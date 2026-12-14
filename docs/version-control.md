@@ -35,7 +35,8 @@ behavior-changing change set.
    installs pick up the release. Commit that change alone as
    `chore(release): vX.Y.Z` and merge it through a pull request to `dev`.
 4. Open a pull request from `dev` to `main` titled `Release vX.Y.Z`.
-5. Merge it with a merge commit. Squashing or rebasing rewrites the commits
+5. Verify that the release PR passes the repository checks and installation
+   smoke test. Merge it with a merge commit. Squashing or rebasing rewrites the commits
    and makes `main` and `dev` diverge.
 6. Tag after the merge, never before. Tag the merge commit on `main` and push
    the tag:

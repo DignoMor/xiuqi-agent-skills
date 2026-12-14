@@ -28,30 +28,100 @@ frontmatter is the source of truth, and `npx skills` installs and updates track
 plugin installers install; `agents/openai.yaml` mirrors the frontmatter for
 Codex and must not contradict it.
 
+### Skill dependencies
+
+Declare direct dependencies in the consuming skill's frontmatter. These
+repository conventions use the [Agent Skills metadata field](https://agentskills.io/specification#metadata-field).
+They apply across harnesses and leave installation and invocation unchanged.
+
+```yaml
+metadata:
+  xp-requires: "scope-modeling xiuqi-engineering-guide"
+  xp-requires-alignment-readiness: "align-to-plan"
+  xp-optional: "audit-scope"
+```
+
+- Use `xp-requires` for skills needed throughout the workflow and
+  `xp-requires-<stage>` for a specific mode or stage. A stage can require
+  another skill's instructions without invoking it.
+- Use `xp-optional` or `xp-optional-<stage>` when the workflow defines a
+  fallback that still produces its deliverable.
+- Count skills the workflow loads, invokes or consults directly. Omit
+  routing suggestions, later user invocations, tools listed in templates
+  and dependencies used only by another skill. Omit empty fields.
+- Indent keys two spaces under `metadata:`. Use lowercase hyphenated
+  stage names and a double-quoted string of installed names separated
+  by single spaces. A dependency may serve multiple stages.
+
+The checker validates these declarations against the repository's skill
+names and rejects self-dependencies, repeated keys and duplicate names
+within a field. Reviewers check that declarations match the workflow.
+A subset install still contains only explicitly selected skills.
+
 ## Checks
 
-Pull requests targeting `dev` run the following checks on Linux. Run the
+Pull requests targeting `dev` or `main` run the following checks on Linux. Run the
 same commands from the repository root to reproduce them locally.
 
 ```bash
 python3 scripts/check_skills.py
 python3 -m unittest discover -s scripts -v
 python3 -m unittest discover -s slide_skills/xiuqi-slide-deck/scripts -v
+python3 -m unittest discover -s slide_skills/google-slide-deck/scripts -v
+python3 -m unittest discover -s experimental/xiuqi-clean-up/scripts -v
 python3 -m unittest discover -s main_workflow/present-results/scripts -v
+python3 -m unittest discover -s main_workflow/scope-modeling/scripts -v
 python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
 ```
 
 Run `python3 scripts/check_skills.py` before every commit that touches a skill
 and before cutting a release. It verifies the invariants on this page: the
 `plugin.json` skill list, `SKILL.md` frontmatter, the `agents/openai.yaml`
-invocation policy, relative Markdown links, and `/<name>` skill references. It exits non-zero and prints one line per problem.
+invocation policy, relative Markdown links and slash references. It exits
+non-zero and prints one line per problem.
+
+The checker recognizes backticked skill names such as `/scope-modeling`
+and invocations with arguments such as `/align-to-plan <scope>`. It scans
+skill entry points, the repository README, top-level Markdown in `docs/`
+and tracked Markdown inside each skill, including references and templates.
+Stage new supporting documents before checking them locally.
+
+Use `/<name>` for a placeholder or a fenced code block for a literal
+example. If a filesystem path looks like a skill invocation, exempt only
+the exact code span in the affected document and explain why in the checker.
 
 Keep relative Markdown links inside the skill that ships the linked file.
 Refer to other skills by installed name (for example `/scope-modeling`) and
 name any needed file relative to that skill's directory. Use a web link for
 the repository README.
 
-Run `python3 scripts/check_skills.py --check-install` to smoke-test the
-packaging with `npx`. It tests a full install and an explicit
-`align-to-plan`-only install in separate temporary workspaces, then checks
-links in the installed copies.
+### Installation smoke test
+
+CI runs `python3 scripts/check_skills.py --check-install` in a separate job
+on every PR targeting `dev` or `main`, including documentation-only changes. It
+requires Node.js, `npx` and access to the npm registry. The regular checks
+above remain independent of the installer.
+
+The smoke test installs the checkout with `skills@latest` in two temporary
+workspaces using the all-agent selector. It checks the shared install for
+the expected skill names and Markdown links in both the full collection
+and an explicit `align-to-plan`-only install. From the full install it also
+generates Google Slides requests and previews workspace rules to verify
+bundled templates and the environment catalog. Neither probe calls Google
+or installs rules in a user workspace.
+
+## Maintaining workspace rules
+
+Edit the templates in `main_workflow/setup-xiuqi-workspace/templates/doc/`.
+Rerun `/setup-xiuqi-workspace` in each workspace to refresh installed copies.
+Skills refer to a rule by name (for example, “follow the workspace
+environment rule”) and leave its content in the rule.
+
+- Keep shared environment policy, including the kind table and combining
+  policy, in `environment.md`. Put manager-specific resolution and activation
+  in `environment/<manager>.md`. Start each fragment with
+  ``### `<manager>` environments`` and end with the table header.
+- Record each tool environment, its executables and skill name in one row
+  in `environment/catalog.md`.
+- Apply shared data conventions to every `data.<manager>.md` variant and
+  shared job terms to every `jobs.<runner>.md` variant.

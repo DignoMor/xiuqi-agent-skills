@@ -202,9 +202,10 @@ the output. Local worktree payloads must exist, be ignored and be untracked.
 
 Each key has one opening location: a scope-repository-relative `path` or a
 Google Drive `url`. A presentation can also have a `materials_path`, the
-abstract workspace data path of the directory holding its generated plots,
-plotting code, briefs and figure provenance. Resolve it with the workspace
-data rule. Source datasets are identified in figure provenance.
+abstract workspace data path of the canonical saved copy of its generated
+plots, plotting code, briefs and figure provenance. Resolve `materials_path` with
+the workspace data rule. The ignored presentation folder is the working
+copy. Source datasets are identified in figure provenance.
 
 ```json
 {
@@ -226,10 +227,23 @@ From the installed `scope-modeling` skill directory, run the
 [registration helper](scripts/record_artifact.py):
 
 ```sh
-python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path ABSTRACT_DIRECTORY]
+python3 scripts/record_artifact.py SCOPE_ROOT KEY KIND VALUE [--materials-path ABSTRACT_DIRECTORY] [--relocate]
 ```
 
-Choose `path` or `url` for `KIND`. Omitting the optional argument preserves
+Choose `path` or `url` for `KIND`. For URLs, supply an HTTPS link to a
+specific resource. The helper accepts Google Slides, Docs and Sheets links
+containing `/d/<id>`, and Drive links using `/file/d/<id>`,
+`/drive/folders/<id>` or `/open?id=<id>`. It checks the link structure
+offline. The producing workflow verifies the artifact and access.
+
+Reuse the registered path or URL on revision.
+For standard Google Slides links with the same presentation ID, the helper
+keeps the original link even when a different slide is selected. If the
+locator conflicts, check the registered artifact before proceeding. Use
+`--relocate` only for an intentional replacement or switch between path and
+URL. This updates the registration without moving or deleting the payload.
+
+Omitting `--materials-path` preserves
 an existing materials directory on revision. The helper merges the entry
 and commits the updated lock in the owning scope repository. Unrelated staged
 changes stay staged. Repeating a registration already recorded in HEAD succeeds
