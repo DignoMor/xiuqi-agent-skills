@@ -2,7 +2,7 @@ name: Repository checks
 
 on:
   pull_request:
-    branches: [dev]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -24,3 +24,13 @@ jobs:
         run: python3 -m unittest discover -s main_workflow/scope-modeling/scripts -v
       - name: Test the workspace job runner
         run: python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
+
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Smoke-test full and subset installs and installed helpers
+        run: python3 scripts/check_skills.py --check-install
