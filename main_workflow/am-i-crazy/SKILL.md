@@ -5,7 +5,8 @@ disable-model-invocation: true
 metadata:
   xp-requires: "scope-modeling xiuqi-engineering-guide"
   xp-requires-alignment-readiness: "align-to-plan"
-  xp-optional: "audit-scope"
+  xp-requires-plan-approval: "audit-scope"
+  xp-optional-final-audit: "audit-scope"
 ---
 
 Load the Plan writing reference of installed `/xiuqi-engineering-guide` for the interview. If it is unavailable,
@@ -42,8 +43,32 @@ before the PLAN commit. Resume from existing plans or scratch
 handoffs when possible. After the PLAN commit, resolve consequential interface
 decisions and commit the required local script API contracts using the linked procedures.
 Finish with the branch readiness check in plan-writing step 10 and report the alignment handoff.
-Before the final response, including a plans-only finish, run
-`/audit-scope` on the working scope again, now with job status. Save the HTML
-using the same dated path as the approval page,
-and include its absolute path in the handoff. If `/audit-scope` is unavailable, report it as the missing skill
-for the final HTML audit and include any completed planning work in the handoff.
+Before the final response, including a plans-only finish, follow **Audit
+delegation** in full mode with job status. Reuse the dated approval path.
+Include the verified report's absolute path and any evidence gaps in the
+handoff. If the final audit is incomplete, report the blocker and completed
+planning work. Never present the approval page as the final audit.
+
+## Audit delegation
+
+For each approval review, revision, final audit, and retry, start a new
+subagent with no inherited conversation history. Supply the absolute working
+scope and HTML output paths, mode, and any applicable run selection, job
+record snapshot, or prior job results. Give the subagent these instructions:
+
+1. Before auditing, read the complete installed `/audit-scope` skill, its
+   HTML template, and all applicable dependencies, including
+   `/summarize-job` when full mode needs additional job evidence.
+2. Independently discover and read the current working-tree PLANs, including
+   uncommitted edits. Generate the requested report following `/audit-scope`.
+3. Reopen the saved HTML and verify every requirement for the requested mode,
+   including graph interactions. Return the absolute report path, PLANs
+   covered, results by section and check, and unresolved issues. Separate
+   unavailable evidence (what you tried and why it was unavailable) from
+   skipped work (which required steps remain undone).
+
+As parent, compare the returned coverage with the current scope inventory
+and requested mode. Accept evidence gaps only where `/audit-scope` permits
+them and the page documents them. Treat unavailable isolation, a missing
+audit skill or report, unaccounted PLANs, skipped requirements, or failed
+checks as an incomplete audit. Report the gaps and retry after resolving them.
