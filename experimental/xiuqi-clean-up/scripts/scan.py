@@ -35,8 +35,8 @@ PRESENT_FILES = {'plot.md', 'slide.md', 'render.sh', 'plot.py', 'index.html', 's
 PRESENT_DIRS = {'figures', 'verification', 'verification-slides', 'snapshots'}
 PRESENT_PATTERNS = (re.compile(r'^plot_[A-Za-z0-9_]+\.py$'),
                     re.compile(r'^plot_[A-Za-z0-9_]+\.provenance\.json$'))
-GITIGNORE_LINES = ['.scratch/', '.archive/', '.artifacts/', 'slurm/*.slurm', 'slurm/*.out',
-                   'slurm/*.err', 'bash/*.sh', 'bash/*.out', 'bash/*.err', '__pycache__/',
+GITIGNORE_LINES = ['.scratch/', '.archive/', '.artifacts/', '**/slurm/*.slurm', '**/slurm/*.out',
+                   '**/slurm/*.err', '**/bash/*.sh', '**/bash/*.out', '**/bash/*.err', '__pycache__/',
                    '*.py[cod]', '.pytest_cache/', '*.tmp', '.*.tmp.*']
 RULE_CANDIDATES = [
     (re.compile(r'conda (activate|run)'), 'environment activation; owned by the environment rule'),
@@ -383,7 +383,7 @@ def scan_present(ws, root, dirs, files):
 
 def scan_gitignore(ws, root, runner):
     """Flag ignore lines whose absence lets generated or scratch files into a commit here."""
-    other = {'slurm': 'bash/', 'bash': 'slurm/'}.get(runner)
+    other = {'slurm': '**/bash/', 'bash': '**/slurm/'}.get(runner)
     present = set(read(os.path.join(root, '.gitignore')).split())
     missing = [line for line in GITIGNORE_LINES
                if line not in present and not (other and line.startswith(other))]

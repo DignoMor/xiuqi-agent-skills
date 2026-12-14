@@ -1,6 +1,6 @@
 ---
 name: migrate-scope-git
-description: Migrate one top-level pipeline scope from nested per-scope Git repositories to a single repository.
+description: Migrate a pipeline scope to one top-level repository and reconcile existing changes during a scope upgrade.
 disable-model-invocation: true
 metadata:
   xp-requires: "scope-modeling xiuqi-engineering-guide"
@@ -8,77 +8,97 @@ metadata:
 
 # Migrate Scope Git
 
-Flatten one top-level scope so that it alone holds `.git`, following
-`GIT_GUIDE.md` in `/scope-modeling`. Subscope history is discarded;
-subscope files and their uncommitted edits survive as plain content. Every
-destructive step below waits for the user's confirmation, and the migration
-ends with one migration commit.
+Read the scope model and Git guide in `/scope-modeling` and Plan writing
+in `/xiuqi-engineering-guide`. Use the guide's minimal design rule. During
+an explicit scope upgrade in `/am-i-crazy`, run discovery before the interview
+and reconciliation after PLAN approval, even for an already flat repository.
+A standalone Git migration stops after repository verification. It grants
+no approval for PLAN bodies, specifications or workflow changes.
 
-## Steps
+## Discover once
 
-1. **Pin the top-level scope.** Accept the scope path named by the user and
-   confirm its workspace directory holds `.git`. Identify the category folder
-   above it (for example `8-Reporter` above
-   `8-Reporter/Alex_TRECC01_QUASARR_202609`) and whether that folder is itself a
-   repository.
-   Done when: the top-level directory, its repository, and the category folder
-   state are stated.
+1. Pin the requested working scope and its top-level repository. Use existing
+   PLAN metadata, scope roles and the workspace layout for legacy trees.
+   Ask only if the boundary is ambiguous or expanding the request is necessary.
+   Exclude `.archive`, `.artifacts` and `.scratch`. Inventory every active PLAN,
+   nested Git directory or gitfile, gitlink, submodule registration, category
+   link and corresponding bare origin. Check local branches, unpushed work
+   and whether any Git storage is shared. Inspect each repository from its
+   own root before detaching it.
+2. Compare HEAD, index, working files and untracked paths, including deletions
+   and ignored sources. Use the current working tree as planning evidence.
+   Preserve paths, data, historical records and settled requirements by
+   default. Record pre-existing changes by scope, commit type and purpose in
+   the planning inventory. A diff alone cannot establish scientific intent.
+   Never ask the user to choose a Git baseline, split hunks or group commits.
+3. If topology, origin, tracked files, ignore rules and scope fields conform, skip
+   repository changes entirely. An older plan layout alone belongs to plan
+   writing. Return the inventory to the caller.
 
-2. **Inventory nested Git state.** Under the top-level directory, excluding
-   `.archive`, `.artifacts`, and `.scratch`, list every nested `.git` entry
-   (directory or gitfile), every `.gitmodules` entry, each nested repository's
-   `git status --short` and unpushed commits, and each matching bare repository
-   under `.scope-repositories/`. List every `PLAN.md` in the tree.
-   Done when: the inventory names each nested repository with its worktree
-   state and bare origin, and each PLAN.md with its intended `scope_role`.
+## Repair only what is missing
 
-3. **Annotate every PLAN.md.** Prepend the frontmatter from
-   `references/PLAN_TEMPLATE.md` in `/xiuqi-engineering-guide` to each PLAN.md
-   lacking it: `top_level_scope` is the pinned path; `scope_role` is `top-level`
-   for the pinned scope, `leaf` for a scope holding workflow sources, and
-   `intermediate` otherwise, following the rule of thumb in
-   `SCOPE_MODEL.md` in `/scope-modeling`. Do not add
-   `plan_contract` or reorder sections here; `/am-i-crazy` migrates the
-   body layout when it next writes the plan.
-   Done when: every PLAN.md in the tree begins with both fields.
+- Verify the top-level repository and its canonical bare origin before edits.
+  Restore a missing origin pointing to the verified existing bare repository.
+  Preserve conflicting remotes or divergent histories and report the specific
+  conflict. Never force a push.
+- For nested scopes, retain recoverable copies of Git metadata, index and
+  local-only work outside the tracked tree before detaching. Import the
+  committed source trees as ordinary files, deepest first, replacing gitlinks
+  in their owning indexes. Preserve staged and unstaged differences separately
+  against that baseline, including deleted and untracked files. Stop the
+  affected conversion if this cannot be done losslessly. Resolve gitfiles
+  and submodule names from Git configuration, never guess storage paths.
+  Remove only matching registrations and empty submodule manifests.
+- Merge `top_level_scope` and `scope_role` into each active PLAN's frontmatter
+  using the scope model. Use `top-level` for the root, `leaf` for runnable
+  children and `intermediate` for grouping scopes. Preserve other fields
+  and body edits. Leave
+  `plan_contract` unchanged until plan writing migrates the body. Apply the
+  Git guide's ignore rules at every depth, remove redundant nested rules,
+  and untrack generated files without removing working copies. Check that
+  templates, lists and generators remain tracked.
+- Isolate structural changes from pending content (use a temporary index
+  if needed). Inspect the staged diff, commit only a nonempty migration
+  with the Git guide's subject and push. Verify the remote tip, scope fields,
+  tracked sources, absence of active nested Git entries, gitlinks and tracked
+  ignored files, and preservation of the original pending changes.
+- Detach a category gitlink only with independent top-level Git storage.
+  Isolate and report category changes separately. Leave sibling projects,
+  shared storage and the top-level bare repository intact. Retain displaced
+  metadata and nested bare repositories by default. If permanent cleanup is
+  requested, verify ownership, sibling independence and recovery first, then
+  get one informed confirmation covering the exact deletions and any history
+  loss, including category Git metadata or category PLAN removal. Omit uncertain
+  targets. Optional cleanup never blocks planning.
 
-4. **Flatten, leaves first.** Show the inventory and ask once for confirmation
-   to proceed. Then for each nested repository, deepest first, from the
-   top-level directory:
+Report repairs, commits, retained storage and unresolved paths. Resume the
+calling workflow in the same session.
 
-   ```bash
-   git rm --cached <subscope>                                  # drop the gitlink
-   git config -f .gitmodules --remove-section submodule.<subscope>
-   rm -rf <subscope>/.git .git/modules/<subscope>              # directory or gitfile target
-   git add <subscope>
-   ```
+## Reconcile an explicit scope upgrade
 
-   Remove `.gitmodules` when it has no sections left. Replace the top-level
-   `.gitignore` with the canonical list in
-   the "Ignore rules" section of `GIT_GUIDE.md` in `/scope-modeling`, delete nested
-   `.gitignore` files, and `git rm --cached` any tracked file the new rules
-   ignore, such as generated jobs (`slurm/*.slurm`, `bash/*.sh`).
-   Done when: `find <top-level> -name .git` returns only the top-level entry,
-   `git submodule status` prints nothing, and `git ls-files` lists no ignored
-   paths.
+After the approved PLAN commit (or approval with no PLAN diff), refresh the
+inventory. Apply the Git guide's commit types and the engineering guide to
+each in-scope change. Only adopt existing edits demonstrably required by the
+upgrade or an approved decision. Preserve unrelated or uncertain hunks and
+their staging. Never sweep the worktree into a migration commit.
 
-5. **Detach from the category folder.** When the category folder is a
-   repository that tracks the top-level scope as a submodule, remove that
-   gitlink and `.gitmodules` entry there. Remove the category folder's own
-   `.git` and `PLAN.md` only after the user confirms that every sibling project
-   is migrated or does not depend on it.
-   Done when: the category folder no longer references the migrated scope, and
-   its repository state matches the user's decision.
+- Include relevant existing PLAN edits in the written review and approved
+  PLAN commit. Never ask for a second baseline or diff approval.
+- For an existing spec edit, check the approved capability, callers, interface
+  rules, acceptance criteria and status using the caller's specification
+  procedure. If consistent and complete, commit and push it per script before the
+  step 7 recheck, then refresh its status. Preserve unresolved specs
+  and handoffs. Ask only for a consequential missing requirement.
+- For existing alignment edits, verify routine conventions against workspace
+  rules and sources. For example, check job identifier logging across runner
+  branches and syntax-check affected templates. Accept an existing historical
+  deletion only when approved retirement covers it, no active consumer needs
+  it and history preserves it. Group related verified hunks by purpose, commit
+  and push separately from specs. Never infer retirement from absence alone.
+- Leave substantive active workflow edits for alignment, including remaining
+  hunks in partially committed templates. Preserve implementation and test
+  changes for their owner. Do not run alignment or change data during planning.
 
-6. **Delete nested bare repositories.** After confirmation, delete each bare
-   repository under `.scope-repositories/` that belonged to a flattened
-   subscope. Keep `.scope-repositories/<top_level_scope>.git` and ensure the
-   top-level repository's `origin` points at it.
-   Done when: only the top-level bare repository remains for this scope.
-
-7. **Commit and verify.** Commit everything staged as
-   `Migrate <top_level_scope> to a single repository`, push to `origin`, and
-   verify: `git status` is clean, no nested `.git` exists, every PLAN.md carries
-   the frontmatter, and `git ls-files` lists the subscope files.
-   Done when: the verification passes and the report lists the commit, removed
-   repositories, and any step the user declined.
+Recheck both staged and unstaged diffs after each commit. Report every remaining
+change with its owner and impact. Only hold branches that depend on unresolved
+requirements or affected implementation/test work. Continue independent work.

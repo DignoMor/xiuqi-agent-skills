@@ -33,14 +33,16 @@ preserves unrelated staged and unstaged changes.
 | Local script API contract | `spec/*.md`, plus a minor PLAN correction as defined by the specification procedure | `feat(spec): specify <script_name>` or `feat(spec): update <script_name>` | None | `references/specification.md` in `/am-i-crazy` |
 | Implementation | `script/`, `test/`, and the spec's `Implemented` status and Change Log entry | one-line imperative | None | `references/implementation.md` in `/align-to-plan` |
 | Alignment | template `.sh`, `lists/`, job generator, standalone Bash, data setup records | one-line imperative | None | `/align-to-plan` |
-| Migration | flattened subscope files, frontmatter, removed `.gitmodules` | `Migrate <top_level_scope> to a single repository` | Confirm each destructive step | `/migrate-scope-git` |
+| Migration | flattened committed sources, scope fields, Git metadata and ignore rules | `Migrate <top_level_scope> to a single repository` | Confirm permanent cleanup as one batch | `/migrate-scope-git` |
 
-The PLAN gate is the only human approval in the commit flow, and it comes
-before the plans are written: `/am-i-crazy` then commits and reports the
-PLAN diff without waiting. `/align-to-plan`
-produces implementation and alignment commits in one invocation without
-further approval. Serialize commit phases of parallel workers, since they share
-the repository.
+Review the written plans once before the PLAN commit. No separate Git
+approval is needed for staging, grouping, committing or pushing. During an
+explicit scope upgrade, follow `/migrate-scope-git` for pre-existing edits
+even when the repository is already flat. Keep content changes in their
+normal commit types. Preserve unrelated work. Permanent removal of retained
+history is optional and separate from the commit flow.
+
+Serialize commit phases of parallel workers since they share the repository.
 
 ## Ignore rules
 
@@ -53,12 +55,12 @@ regenerate them are tracked.
 .scratch/
 .archive/
 .artifacts/
-slurm/*.slurm
-slurm/*.out
-slurm/*.err
-bash/*.sh
-bash/*.out
-bash/*.err
+**/slurm/*.slurm
+**/slurm/*.out
+**/slurm/*.err
+**/bash/*.sh
+**/bash/*.out
+**/bash/*.err
 __pycache__/
 *.py[cod]
 .pytest_cache/

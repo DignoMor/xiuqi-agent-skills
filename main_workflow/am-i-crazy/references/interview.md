@@ -41,5 +41,6 @@ report; ask the rest of the frontier now. The _decisions_ are the user's: put
 each to them and wait.
 
 The interview is done when the frontier is empty: every branch of the design
-tree visited, nothing left silently assumed. Do not move on to plan writing
-until the user confirms you have reached a shared understanding.
+tree visited, nothing left silently assumed. For a scope upgrade, proceed
+to plan writing without a baseline confirmation. The written review page
+is the approval gate. Otherwise wait for the user to confirm shared understanding.

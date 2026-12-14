@@ -4,18 +4,23 @@ description: Stress-test an analysis, write the agreed PLAN tree, and commit its
 disable-model-invocation: true
 metadata:
   xp-requires: "scope-modeling xiuqi-engineering-guide"
+  xp-requires-migration: "migrate-scope-git"
   xp-requires-alignment-readiness: "align-to-plan"
   xp-requires-plan-approval: "audit-scope"
   xp-optional-final-audit: "audit-scope"
 ---
 
 Load the Plan writing reference of installed `/xiuqi-engineering-guide` for the interview. If it is unavailable,
-name it and report that the interview is blocked. Run the interview as
+name it and report that the interview is blocked. For a requested migration or update to current scope conventions, first
+follow discovery and any necessary repository repairs in `/migrate-scope-git`.
+Use its inventory throughout the interview. Resolve routine Git choices
+automatically, including in an already flat tree. Reserve questions for
+unsettled requirements or risks of losing work. Run the interview as
 [interview](references/interview.md) describes. Because this session concerns an analysis scope,
 load `/scope-modeling`. Apply the plan formulation and
 scope-modeling disciplines throughout the interview: challenge the plan,
 sharpen boundaries and contracts, stress-test dependencies, and cross-reference
-scripts. Defer edits until the plan-writing stage.
+scripts. Defer content edits until the plan-writing stage.
 If `PLAN.md` exists in the scope or child scopes, use it to guide the session.
 Test each change the user proposes to existing plans against their Aims and
 contracts before grilling it: say whether it is applicable, conditionally

@@ -24,7 +24,8 @@ commit in step 8, and the specification stage without further approval.
    the "Pin the scope" section of `/scope-modeling`. Read
    `top_level_scope` from its PLAN.md frontmatter and state both the working
    subscope and the top-level scope; a missing frontmatter or nested `.git`
-   routes to `/migrate-scope-git` before planning. Then recursively build the
+   routes to `/migrate-scope-git` before planning. Reuse completed discovery
+   and resume here after repair. Then recursively build the
    active scope tree below the working subscope from the conversation, existing
    plans, and scope-bearing workspace directories. Exclude `.archive`,
    `.artifacts`, and `.scratch` sidecars. Treat a path as a subscope only when
@@ -188,11 +189,17 @@ commit in step 8, and the specification stage without further approval.
    `feat(spec): update analysis plan`, and push to origin. Report the PLAN
    diff summary with the commit; do not wait for approval of it. Keep
    `.scratch/handoffs/` ignored and out of commits. Preserve unrelated staged
-   and unstaged changes; include only this run's plans.
+   and unstaged changes. Include existing in-scope PLAN edits reviewed in
+   step 6 during an upgrade. Skip an empty commit.
    Done when: the changed plans match the approved Aims, data flow, and Glossaries
    and are committed, pushed, and clean.
 
-9. **Report and run the specification stage.** Report PLAN paths and commits,
+9. **Report and run the specification stage.** For an explicit scope upgrade,
+   first follow **Reconcile an explicit scope upgrade** in `/migrate-scope-git`
+   for the existing changes inventoried above. This is the exception to
+   step 7's hold on uncommitted specs. Repeat step 7 for newly committed
+   specs and preserve the hold for all unresolved ones.
+   Report PLAN paths and commits,
    blocking `OPEN:` items, and each script's next action. After the planning
    commit, continue directly through [interface decisions](interface-decisions.md) and [specification](specification.md)
    for eligible scripts in this conversation, reusing the evidence inventory.
@@ -218,7 +225,9 @@ commit in step 8, and the specification stage without further approval.
     owner and a clean, consistent, committed `Ready` or `Implemented` spec.
     Check producer and consumer agreement, ownership, dependency edges, and
     consequential open requirements. Uncommitted edits to affected implementations
-    or tests block their worker. A `Ready` spec may still need all its code and tests.
+    or tests block their worker. Pending template edits alone do not block
+    alignment. Name them in the handoff with any remaining review work.
+    A `Ready` spec may still need all its code and tests.
 
     Resolve planning gaps within the existing planning and approval rules, then
     recheck affected branches. Report ready leaves and blocked leaves, including
