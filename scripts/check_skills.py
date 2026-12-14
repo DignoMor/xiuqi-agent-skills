@@ -353,7 +353,7 @@ def check_installed_helpers(installed, workspace):
 
 def check_install(selection, expected):
     label = f"npx skills install ({', '.join(selection)})"
-    with tempfile.TemporaryDirectory(prefix="xp-skills-install-") as workspace:
+    with tempfile.TemporaryDirectory(prefix="xiuqi-agent-skills-install-") as workspace:
         try:
             result = subprocess.run(
                 ["npx", "--yes", "skills@latest", "add", str(ROOT), "--skill",

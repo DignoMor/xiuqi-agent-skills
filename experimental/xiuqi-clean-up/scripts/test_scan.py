@@ -46,10 +46,10 @@ class ScannerTests(unittest.TestCase):
         })
 
     def test_protected_trees_keep_job_records_but_route_old_runner(self):
-        self.write('.xp-agent-skills/doc/jobs.md', 'Job runner: **bash**')
+        self.write('.xiuqi-agent-skills/doc/jobs.md', 'Job runner: **bash**')
         self.write('leaf/gen_bash.sh')
         for tree in ('leaf/slurm', 'leaf/bash', '.artifacts', '.archive', 'deck/snapshots',
-                     '.xp-agent-skills/runs', '.venv', '.venvs', '.conda', '.scope-repositories'):
+                     '.xiuqi-agent-skills/runs', '.venv', '.venvs', '.conda', '.scope-repositories'):
             self.write(tree + '/__pycache__/entry')
         self.write('leaf/__pycache__/entry')
         findings = self.scan()
@@ -58,14 +58,14 @@ class ScannerTests(unittest.TestCase):
                          {('cache', 'delete', 'leaf/__pycache__')})
 
     def test_slides_rule_is_current_even_before_pointer_installation(self):
-        self.write('.xp-agent-skills/doc/slides.md', 'Preferred host: Google Slides')
-        self.write('.xp-agent-skills/doc/retired.md')
+        self.write('.xiuqi-agent-skills/doc/slides.md', 'Preferred host: Google Slides')
+        self.write('.xiuqi-agent-skills/doc/retired.md')
         self.assertEqual({p for _, action, p in self.scan() if action == 'ask'},
-                         {'.xp-agent-skills/doc/retired.md'})
+                         {'.xiuqi-agent-skills/doc/retired.md'})
 
     def test_tracked_content_excluded_from_delete_and_ask(self):
-        self.write('.xp-agent-skills/doc/jobs.md', 'Job runner: **slurm**')
-        self.write('.xp-agent-skills/bin/run-chain.sh')
+        self.write('.xiuqi-agent-skills/doc/jobs.md', 'Job runner: **slurm**')
+        self.write('.xiuqi-agent-skills/bin/run-chain.sh')
         self.write('scope/.scratch/handoffs/tool.md')
         self.write('scope/spec/tool.md', '## Status\nReady')
         self.write('deck/index.html')

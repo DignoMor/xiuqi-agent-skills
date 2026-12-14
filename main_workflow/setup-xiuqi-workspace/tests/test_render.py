@@ -126,7 +126,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn("| — | `python` | — |", rule)
 
     def test_repeatable_preview_leaves_installed_files_alone(self):
-        doc = self.root / ".xp-agent-skills/doc"
+        doc = self.root / ".xiuqi-agent-skills/doc"
         doc.mkdir(parents=True)
         tmp = self.render()["doc/tmp.md"]["content"]
         (doc / "tmp.md").write_text(tmp)

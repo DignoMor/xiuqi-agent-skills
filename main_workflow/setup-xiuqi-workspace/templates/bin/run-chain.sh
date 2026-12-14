@@ -2,7 +2,7 @@
 # run-chain.sh — run a chain of generated bash jobs in dependency order and
 # record every event in the workspace run ledger. Installed by
 # /setup-xiuqi-workspace for the bash job runner; see
-# .xp-agent-skills/doc/jobs.md for how to write a chain and read the ledger.
+# .xiuqi-agent-skills/doc/jobs.md for how to write a chain and read the ledger.
 #
 # usage: run-chain.sh [-j max_parallel] <runs/<batch>/chain.tsv>
 #

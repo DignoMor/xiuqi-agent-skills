@@ -27,7 +27,7 @@ ENV_DIRS = {'.venv', '.venvs', '.conda', 'node_modules', '.git', '.scope-reposit
 PROTECTED = {'.artifacts', '.archive', 'snapshots', 'slurm', 'bash'}
 KNOWN_ROOT_DOT = {
     '.git', '.gitignore', '.agents', '.claude', '.codex', '.cursor', '.artifacts', '.archive',
-    '.scratch', '.tmp', '.codex-tmp', '.venv', '.venvs', '.conda', '.xp-agent-skills',
+    '.scratch', '.tmp', '.codex-tmp', '.venv', '.venvs', '.conda', '.xiuqi-agent-skills',
     '.scope-repositories', '.pytest_cache', '.vscode', '.zed', '.aws', '.hippo.md',
 }
 RULE_DOCS = {'environment.md', 'data.md', 'jobs.md', 'slides.md', 'tmp.md'}
@@ -176,47 +176,47 @@ def spec_status(text):
 
 
 def scan_rules(ws, tracked):
-    doc = os.path.join(ws, '.xp-agent-skills', 'doc')
+    doc = os.path.join(ws, '.xiuqi-agent-skills', 'doc')
     if not os.path.isdir(doc):
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/', 'not installed')
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/', 'not installed')
         return None
     env = read(os.path.join(doc, 'environment.md'))
     if not env:
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/environment.md', 'missing')
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/environment.md', 'missing')
     elif re.search(r'^Environment manager:', env, re.M):
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/environment.md',
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/environment.md',
              'single-manager layout (retired by per-environment Manager cells)')
     elif not re.search(r'^## Managers', env, re.M):
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/environment.md',
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/environment.md',
              'tool and other-environments tables (retired by per-manager environment tables)')
     data = read(os.path.join(doc, 'data.md'))
     if not data:
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/data.md', 'missing')
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/data.md', 'missing')
     elif not re.search(r'^Data manager:', data, re.M):
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/data.md',
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/data.md',
              'no Data manager line (retired single-resolver rule)')
     jobs = read(os.path.join(doc, 'jobs.md'))
     runner = None
     if not jobs:
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/jobs.md', 'missing; workspace predates the job rule')
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/jobs.md', 'missing; workspace predates the job rule')
     else:
         match = re.search(r'^Job runner: \*\*(\w+)\*\*', jobs, re.M)
         runner = match.group(1) if match else None
     if not os.path.isfile(os.path.join(doc, 'tmp.md')):
-        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/tmp.md',
+        emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/tmp.md',
              'missing; workspace predates the temporary file rule')
     pointer = workspace_pointer(ws)
     for name in sorted(os.listdir(doc)):
         path = os.path.join(doc, name)
         if '{{' in read(path):
-            emit('rule-doc', 'route:setup-xiuqi-workspace', '.xp-agent-skills/doc/' + name, 'unrendered placeholder')
-        if name not in RULE_DOCS and '`.xp-agent-skills/doc/%s`' % name not in pointer:
+            emit('rule-doc', 'route:setup-xiuqi-workspace', '.xiuqi-agent-skills/doc/' + name, 'unrendered placeholder')
+        if name not in RULE_DOCS and '`.xiuqi-agent-skills/doc/%s`' % name not in pointer:
             action = 'ask' if tracked(path) is False else 'route:setup-xiuqi-workspace'
-            emit('rule-doc', action, '.xp-agent-skills/doc/' + name,
+            emit('rule-doc', action, '.xiuqi-agent-skills/doc/' + name,
                  'no current template produces this file (for example a retired environment.<manager>.md variant)')
-    chain = os.path.join(ws, '.xp-agent-skills', 'bin', 'run-chain.sh')
+    chain = os.path.join(ws, '.xiuqi-agent-skills', 'bin', 'run-chain.sh')
     if os.path.exists(chain) and runner and runner != 'bash':
-        emit('rule-doc', 'delete', '.xp-agent-skills/bin/run-chain.sh',
+        emit('rule-doc', 'delete', '.xiuqi-agent-skills/bin/run-chain.sh',
              'chain driver installed but the job runner is %s' % runner)
     return runner
 
@@ -231,10 +231,10 @@ def scan_agents(ws):
     pointer = workspace_pointer(ws)
     if not pointer:
         emit('agents-md', 'route:setup-xiuqi-workspace', 'AGENTS.md', 'no ## Workspace rules section')
-    elif 'Read every file under `.xp-agent-skills/doc/`' in pointer:
+    elif 'Read every file under `.xiuqi-agent-skills/doc/`' in pointer:
         emit('agents-md', 'route:setup-xiuqi-workspace', 'AGENTS.md',
              'workspace pointer loads the entire rule directory')
-    elif os.path.isfile(os.path.join(ws, '.xp-agent-skills', 'doc', 'jobs.md')) and 'jobs.md' not in pointer:
+    elif os.path.isfile(os.path.join(ws, '.xiuqi-agent-skills', 'doc', 'jobs.md')) and 'jobs.md' not in pointer:
         emit('agents-md', 'route:setup-xiuqi-workspace', 'AGENTS.md',
              'review whether the installed job rule should be active')
 
@@ -256,7 +256,7 @@ def walk(ws):
     """Yield (root, dirs, files) for active workspace directories, pruning environments and protected sidecars."""
     for root, dirs, files in os.walk(ws):
         dirs[:] = [d for d in dirs if d not in ENV_DIRS and d not in PROTECTED
-                   and not (root == ws and d in ('.xp-agent-skills', '.tmp', '.codex-tmp'))]
+                   and not (root == ws and d in ('.xiuqi-agent-skills', '.tmp', '.codex-tmp'))]
         yield root, dirs, files
 
 
@@ -393,7 +393,7 @@ def scan_gitignore(ws, root, runner):
 
 
 def scan_root(ws, stale_days, tracked, top_level):
-    for name in (os.path.join('.xp-agent-skills', 'tmp'), '.tmp', '.codex-tmp'):
+    for name in (os.path.join('.xiuqi-agent-skills', 'tmp'), '.tmp', '.codex-tmp'):
         folder = os.path.join(ws, name)
         if os.path.isdir(folder):
             for entry in sorted(os.listdir(folder)):

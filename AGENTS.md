@@ -1,4 +1,4 @@
-# xp-agent-skills
+# xiuqi-agent-skills
 
 ## Behavior
 

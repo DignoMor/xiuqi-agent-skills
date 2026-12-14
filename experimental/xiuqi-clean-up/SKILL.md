@@ -1,8 +1,8 @@
 ---
 name: xiuqi-clean-up
 description: >-
-  Sweep a pipeline workspace for artifacts retired by recent XP agent skill
-  changes and for stale scratch, caches, and temp files; delete what the user
+  Sweep a pipeline workspace for artifacts retired by recent changes to
+  xiuqi-agent-skills and for stale scratch, caches, and temp files; delete what the user
   approves and route the rest to the skill that owns it.
 disable-model-invocation: true
 ---
@@ -34,7 +34,7 @@ class  action  path  detail
 2. **Scan.** Run
    `python3 -I <this skill>/scripts/scan.py <workspace> --stale-days <N>` and
    save the output as a temporary file under the workspace temporary file
-   rule (`.xp-agent-skills/doc/tmp.md`); in a workspace without that rule,
+   rule (`.xiuqi-agent-skills/doc/tmp.md`); in a workspace without that rule,
    save it outside the workspace. Scratch trees can
    be large; allow a few minutes.
    Done when: the scan finished and its rows are saved.
@@ -80,7 +80,7 @@ class  action  path  detail
 The sweep keeps these whatever their age, because they are records or belong
 to the user: generated jobs and their logs (`slurm/`, `bash/`) for every
 runner, `.artifacts/`, `.archive/` (including analysis-run code sides),
-present-results `snapshots/`, `.xp-agent-skills/runs/` and `runs.tsv`,
+present-results `snapshots/`, `.xiuqi-agent-skills/runs/` and `runs.tsv`,
 `.scope-repositories/` (only `/migrate-scope-git` deletes a bare repository),
 `.hippo.md`, environment folders (`.venv`, `.venvs/`, `.conda`), and every
 Git-tracked file. The scanner never descends into the first three or into
@@ -88,7 +88,7 @@ environment folders.
 
 ## Retired artifacts
 
-Each class traces to an XP agent skills change. When a later change retires
+Each class traces to a change to xiuqi-agent-skills. When a later change retires
 something else, add a class to the scanner and a row here.
 
 | Class | Retired artifact | Retired by | Action |
@@ -98,8 +98,8 @@ something else, add a class to the scanner and a row here.
 | `rule-doc` | `data.md` without a `Data manager:` line | data managers (v0.5.0) | route `/setup-xiuqi-workspace` |
 | `rule-doc` | missing `jobs.md` | job rule (v0.6.0) | route `/setup-xiuqi-workspace` |
 | `rule-doc` | missing `tmp.md` | temporary file rule | route `/setup-xiuqi-workspace` |
-| `rule-doc` | other files in `.xp-agent-skills/doc/`, such as a copied `environment.<manager>.md` variant | composed environment rule (v0.5.0) | ask |
-| `rule-doc` | `.xp-agent-skills/bin/run-chain.sh` when the job runner is not `bash` | job rule (v0.6.0) | delete |
+| `rule-doc` | other files in `.xiuqi-agent-skills/doc/`, such as a copied `environment.<manager>.md` variant | composed environment rule (v0.5.0) | ask |
+| `rule-doc` | `.xiuqi-agent-skills/bin/run-chain.sh` when the job runner is not `bash` | job rule (v0.6.0) | delete |
 | `agents-md` | Missing or directory-wide workspace pointer, or a possible repeated rule in workspace harness instructions. Route file and line to setup for comparison with the active rule and review of any optional cleanup hunk. | workspace rules | route `/setup-xiuqi-workspace` |
 | `old-runner` | the generated-job folder of the runner the leaf no longer uses, once the current generator exists; kept as a record of what ran | job rule (v0.6.0) | route `/align-to-plan` |
 | `old-runner` | `gen_<old runner>.sh` | job rule (v0.6.0) | route `/align-to-plan` |
@@ -119,7 +119,7 @@ something else, add a class to the scanner and a row here.
 | `handoff` | `.scratch/handoffs/<script_name>.md` whose `spec/<script_name>.md` is committed `Ready` or `Implemented` | delete |
 | `handoff` | any other handoff untouched for the threshold | ask |
 | `cache` | `__pycache__/` and `.pytest_cache/` outside environment folders | delete |
-| `temp` | entries of the temporary folder `.xp-agent-skills/tmp/` and of the workspace `.tmp/` and `.codex-tmp/` that predate it, and `*.tmp` or `.*.tmp.*` files, untouched for the threshold | delete |
+| `temp` | entries of the temporary folder `.xiuqi-agent-skills/tmp/` and of the workspace `.tmp/` and `.codex-tmp/` that predate it, and `*.tmp` or `.*.tmp.*` files, untouched for the threshold | delete |
 | `unknown` | a workspace-root dot entry no current skill writes | ask |
 
 For stale scratch and temp trees, the scanner checks directory times first, then
