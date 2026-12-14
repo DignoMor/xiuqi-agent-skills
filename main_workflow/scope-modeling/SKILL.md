@@ -82,7 +82,7 @@ acting on a scope. Name the working subscope and the top-level scope
 separately. Run Git from the top-level directory and follow the commit types
 in [GIT_GUIDE.md](GIT_GUIDE.md). A PLAN.md without frontmatter, or a nested
 `.git` or `.gitmodules` below the top-level scope, is an un-migrated scope:
-report it and route to `/migrate-scope-git`.
+report it and route to `/improve-scope migrate`.
 
 ### Document the leaf tool environment
 
