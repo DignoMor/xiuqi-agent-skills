@@ -1,4 +1,5 @@
 """Exercise registration through the CLI in a real scope checkout."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess
@@ -108,3 +109,51 @@ class RegistrationTests(unittest.TestCase):
                 before = self.state()
                 self.register("url", url, "--relocate", error="Google Drive artifact URL")
                 self.assertEqual(self.state(), before)
+
+    def test_malformed_lock_or_target_entry_preserves_lock_index_and_head(self):
+        self.register("url", DECK)
+        for contents in (
+            '{"deck":',
+            '[]',
+            '{"deck": null}',
+            '{"deck": {}}',
+            '{"deck": {"path": "a.html", "url": "https://docs.google.com/document/d/id"}}',
+            '{"deck": {"url": 42}}',
+            '{"deck": {"path": "a.html", "materials_path": []}}',
+        ):
+            with self.subTest(contents=contents):
+                self.lock.write_text(contents)
+                before = self.state()
+                self.register("path", "b.html", "--relocate", error="artifact_lock.json")
+                self.assertEqual(self.state(), before)
+
+    def test_concurrent_registrations_commit_all_keys(self):
+        def register_key(key):
+            return subprocess.run(
+                [sys.executable, SCRIPT, self.root, key, "url", DECK.replace("ABC", key)],
+                capture_output=True, text=True, timeout=30,
+            )
+
+        keys = ["deck1", "deck2", "deck3", "deck4"]
+        with ThreadPoolExecutor(max_workers=len(keys)) as pool:
+            for result in pool.map(register_key, keys):
+                self.assertEqual(result.returncode, 0, result.stderr)
+        expected = {key: {"url": DECK.replace("ABC", key)} for key in keys}
+        self.assertEqual(json.loads(self.git("show", "HEAD:artifact_lock.json")), expected)
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+
+    def test_success_and_repeat_preserve_unrelated_staged_and_unstaged_edits(self):
+        unrelated = self.root / "unrelated"
+        unrelated.write_text("staged")
+        self.git("add", "unrelated")
+        unrelated.write_text("unstaged")
+
+        self.register("path", "a.html", "--materials-path", "data/plots")
+        self.assertEqual(self.git("ls-tree", "--name-only", "HEAD"), b"artifact_lock.json\n")
+        self.assertEqual(self.git("show", ":unrelated"), b"staged")
+        self.assertEqual(unrelated.read_text(), "unstaged")
+
+        before = self.state()
+        self.register("path", "a.html")
+        self.assertEqual(self.state(), before)
+        self.assertEqual(unrelated.read_text(), "unstaged")

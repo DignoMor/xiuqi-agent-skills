@@ -23,16 +23,16 @@ import sys
 import time
 
 ENV_DIRS = {'.venv', '.venvs', '.conda', 'node_modules', '.git', '.scope-repositories'}
-# Sidecars that hold records or user material: never descended into.
-PROTECTED = {'.artifacts', '.archive', 'snapshots'}
+# Directories that hold records or user material: never descended into.
+PROTECTED = {'.artifacts', '.archive', 'snapshots', 'slurm', 'bash'}
 KNOWN_ROOT_DOT = {
     '.git', '.gitignore', '.agents', '.claude', '.codex', '.cursor', '.artifacts', '.archive',
     '.scratch', '.tmp', '.codex-tmp', '.venv', '.venvs', '.conda', '.xp-agent-skills',
     '.scope-repositories', '.pytest_cache', '.vscode', '.zed', '.aws', '.hippo.md',
 }
-RULE_DOCS = {'environment.md', 'data.md', 'jobs.md', 'tmp.md'}
-PRESENT_FILES = {'plot.md', 'slide.md', 'render.sh', 'plot.py', 'index.html', 'README.md'}
-PRESENT_DIRS = {'figures', 'verification', 'snapshots'}
+RULE_DOCS = {'environment.md', 'data.md', 'jobs.md', 'slides.md', 'tmp.md'}
+PRESENT_FILES = {'plot.md', 'slide.md', 'render.sh', 'plot.py', 'index.html', 'serve.py', 'README.md'}
+PRESENT_DIRS = {'figures', 'verification', 'verification-slides', 'snapshots'}
 PRESENT_PATTERNS = (re.compile(r'^plot_[A-Za-z0-9_]+\.py$'),
                     re.compile(r'^plot_[A-Za-z0-9_]+\.provenance\.json$'))
 GITIGNORE_LINES = ['.scratch/', '.archive/', '.artifacts/', 'slurm/*.slurm', 'slurm/*.out',
@@ -70,12 +70,22 @@ class Tracked:
     def repo_of(self, path):
         current = os.path.dirname(os.path.abspath(path))
         while True:
-            if os.path.isdir(os.path.join(current, '.git')):
+            if os.path.exists(os.path.join(current, '.git')):
                 return current
             parent = os.path.dirname(current)
             if parent == current:
                 return None
             current = parent
+
+    def committed(self, path):
+        """An index entry alone does not establish the current spec is committed."""
+        if not self(path):
+            return False
+        repo = self.repo_of(path)
+        return subprocess.run(
+            ['git', '-C', repo, 'diff', '--quiet', 'HEAD', '--', os.path.relpath(path, repo)],
+            capture_output=True,
+        ).returncode == 0
 
     def __call__(self, path):
         repo = self.repo_of(path)
@@ -92,8 +102,8 @@ class Tracked:
                         paths.add(p)
                         p = os.path.dirname(p)
                 self.cache[repo] = paths
-            except (OSError, subprocess.CalledProcessError):
-                self.cache[repo] = set()
+            except (OSError, subprocess.CalledProcessError) as error:
+                sys.exit(f'Cannot verify tracked files in {repo}: {error}')
         return os.path.relpath(os.path.abspath(path), repo) in self.cache[repo]
 
 
@@ -319,7 +329,7 @@ def scan_handoffs(ws, scratch, handoffs, stale_days, tracked):
             continue
         spec = os.path.join(scope, 'spec', name)
         status = spec_status(read(spec)) if os.path.exists(spec) else None
-        if status in ('Ready', 'Implemented') and tracked(spec):
+        if status in ('Ready', 'Implemented') and tracked.committed(spec):
             emit('handoff', 'delete', os.path.relpath(path, ws),
                  'spec/%s is committed as %s; the specification stage of /am-i-crazy should have closed this handoff' % (name, status))
         elif age_days(path) >= stale_days:
@@ -421,9 +431,13 @@ def main():
     scan_agents(ws)
     top_level = scan_tree(ws, runner, args.stale_days, tracked)
     scan_root(ws, args.stale_days, tracked, top_level)
+    # Verify all removal candidates before publishing any. Keep routing and
+    # fix notices even for paths that contain tracked files.
+    findings = [row for row in rows if row[1] not in ('delete', 'ask')
+                or not tracked(os.path.join(ws, row[2]))]
     out = sys.stdout
     out.write('class\taction\tpath\tdetail\n')
-    for row in rows:
+    for row in findings:
         out.write('\t'.join(row) + '\n')
 
 

@@ -67,6 +67,8 @@ same commands from the repository root to reproduce them locally.
 python3 scripts/check_skills.py
 python3 -m unittest discover -s scripts -v
 python3 -m unittest discover -s slide_skills/xiuqi-slide-deck/scripts -v
+python3 -m unittest discover -s slide_skills/google-slide-deck/scripts -v
+python3 -m unittest discover -s experimental/xiuqi-clean-up/scripts -v
 python3 -m unittest discover -s main_workflow/present-results/scripts -v
 python3 -m unittest discover -s main_workflow/scope-modeling/scripts -v
 python3 -m unittest discover -s main_workflow/setup-xiuqi-workspace/tests -v
