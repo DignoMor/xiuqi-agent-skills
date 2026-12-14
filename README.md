@@ -48,7 +48,6 @@ and where to join it. The main flow is:
 | [Specs](docs/specs.md) | The PLAN and local script API contract as human–agent handoffs |
 | [Workflows](docs/workflows.md) | Every workflow entry point, the shared skills, and the tool skills |
 | [Development](docs/development.md) | Repository layout, skill metadata, and checks |
-| [Architecture decisions](docs/decisions/README.md) | Decision index, ADR template, and maintenance conventions |
 | [Version control](docs/version-control.md) | Branches and the release cut |
 
 ## Contributing
