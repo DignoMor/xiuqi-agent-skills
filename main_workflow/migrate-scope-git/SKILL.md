@@ -9,11 +9,29 @@ metadata:
 # Migrate Scope Git
 
 Read the scope model and Git guide in `/scope-modeling` and Plan writing
-in `/xiuqi-engineering-guide`. Use the guide's minimal design rule. During
-an explicit scope upgrade in `/am-i-crazy`, run discovery before the interview
-and reconciliation after PLAN approval, even for an already flat repository.
-A standalone Git migration stops after repository verification. It grants
-no approval for PLAN bodies, specifications or workflow changes.
+in `/xiuqi-engineering-guide`. Use the guide's minimal design rule.
+
+## Migration-only overrides
+
+While this skill is active, the following rules take precedence over the
+Git guide and the usual planning procedure for the requested migration.
+Keep all other requirements, including commit types and final audit.
+
+- Run discovery and reversible repairs immediately. Replace per-step
+  destructive confirmations with the single optional cleanup decision below.
+  A standalone Git migration ends after repository verification.
+- For a scope upgrade with `/am-i-crazy`, invoke both skills explicitly if
+  the tree is already flat. Carry these overrides through the planning
+  handoff. Discover once on entry and reuse the inventory when resuming
+  the interview. Skip separate baseline and shared-understanding prompts.
+  Ask about unresolved consequential choices. Include relevant existing
+  PLAN edits in the written plans and obtain the usual review-page approval
+  after writing and before committing. Skip an empty PLAN commit.
+- In plan-writing step 7, preserve pending specs and handoffs initially.
+  At the start of step 9, replace the blanket hold on uncommitted specs
+  with the reconciliation below. Repeat step 7 for newly committed specs.
+  Keep unresolved edits on hold. At readiness review, hand remaining
+  template changes to alignment unless they expose a requirement gap.
 
 ## Discover once
 
@@ -52,9 +70,9 @@ no approval for PLAN bodies, specifications or workflow changes.
 - Merge `top_level_scope` and `scope_role` into each active PLAN's frontmatter
   using the scope model. Use `top-level` for the root, `leaf` for runnable
   children and `intermediate` for grouping scopes. Preserve other fields
-  and body edits. Leave
-  `plan_contract` unchanged until plan writing migrates the body. Apply the
-  Git guide's ignore rules at every depth, remove redundant nested rules,
+  and body edits. Leave `plan_contract` unchanged until plan writing migrates
+  the body. Keep the Git guide's ignore list and add `**/`-prefixed copies
+  of its Slurm and Bash job patterns for nested leaves. Remove redundant nested rules
   and untrack generated files without removing working copies. Check that
   templates, lists and generators remain tracked.
 - Isolate structural changes from pending content (use a temporary index
@@ -82,8 +100,6 @@ each in-scope change. Only adopt existing edits demonstrably required by the
 upgrade or an approved decision. Preserve unrelated or uncertain hunks and
 their staging. Never sweep the worktree into a migration commit.
 
-- Include relevant existing PLAN edits in the written review and approved
-  PLAN commit. Never ask for a second baseline or diff approval.
 - For an existing spec edit, check the approved capability, callers, interface
   rules, acceptance criteria and status using the caller's specification
   procedure. If consistent and complete, commit and push it per script before the

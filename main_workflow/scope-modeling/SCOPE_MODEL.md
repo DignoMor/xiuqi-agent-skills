@@ -178,9 +178,7 @@ implementation or `.scratch/` state.
 `/am-i-crazy` may write `.scratch/handoffs/<script_name>.md` beside the
 owning PLAN when a required local spec is missing, committed `Draft`, or
 committed and contradictory to the PLAN. Its reconciliation rules preserve
-uncommitted spec work and existing handoffs unchanged until reconciliation.
-An explicit scope upgrade reconciles verified edits after PLAN approval in
-plan-writing step 9. The ignored note starts
+uncommitted spec work and existing handoffs unchanged. The ignored note starts
 a clean-context interface decisions session using `references/interface-decisions.md`
 in `/am-i-crazy` and points back to the PLAN contract and any existing spec.
 In that same skill, follow `references/specification.md` for cleanup after a

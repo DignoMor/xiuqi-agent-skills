@@ -84,5 +84,5 @@ terms of what the user can learn or do. Review is optional.
 - `/scope-modeling` defines scope roles, script and spec ownership,
   environments, abstract data paths and Git conventions.
 - `/migrate-scope-git` flattens nested scope repositories into one
-  repository per top-level scope and reconciles pending edits during a scope upgrade.
+  repository per top-level scope.
 - `/pipeline-finish` defines completion markers, deliverable checks and run verdicts.
