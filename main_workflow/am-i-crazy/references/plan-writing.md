@@ -24,7 +24,7 @@ commit in step 8, and the specification stage without further approval.
    the "Pin the scope" section of `/scope-modeling`. Read
    `top_level_scope` from its PLAN.md frontmatter and state both the working
    subscope and the top-level scope; a missing frontmatter or nested `.git`
-   routes to `/migrate-scope-git` before planning. Then recursively build the
+   routes to `/improve-scope migrate` before planning. Then recursively build the
    active scope tree below the working subscope from the conversation, existing
    plans, and scope-bearing workspace directories. Exclude `.archive`,
    `.artifacts`, and `.scratch` sidecars. Treat a path as a subscope only when

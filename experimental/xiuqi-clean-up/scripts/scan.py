@@ -297,15 +297,15 @@ def scan_tree(ws, runner, stale_days, tracked):
                 top_level.add(fields.get('top_level_scope', ''))
             contract = fields.get('plan_contract', '1')
             if contract in ('1', '2'):
-                emit('plan-contract-' + contract, 'route:am-i-crazy', rel(os.path.join(root, 'PLAN.md')),
-                     'earlier PLAN layout; migrated when the plan is next written')
+                emit('plan-contract-' + contract, 'route:improve-scope', rel(os.path.join(root, 'PLAN.md')),
+                     'earlier PLAN layout, use /improve-scope migrate')
             if '.git' in os.listdir(root) and fields.get('scope_role') not in (None, 'top-level'):
-                emit('nested-git', 'route:migrate-scope-git', rel(os.path.join(root, '.git')),
-                     'repository inside a %s scope' % fields.get('scope_role'))
+                emit('nested-git', 'route:improve-scope', rel(os.path.join(root, '.git')),
+                     'use /improve-scope migrate for repository inside a %s scope' % fields.get('scope_role'))
             if os.path.isdir(os.path.join(root, '.git')) and fields.get('scope_role') == 'top-level':
                 scan_gitignore(ws, root, runner)
         if '.gitmodules' in files:
-            emit('nested-git', 'route:migrate-scope-git', rel(os.path.join(root, '.gitmodules')), 'submodules are retired')
+            emit('nested-git', 'route:improve-scope', rel(os.path.join(root, '.gitmodules')), 'submodules are retired, use /improve-scope migrate')
 
         scan_leaf(ws, root, files, runner, tracked)
         scan_present(ws, root, dirs, files)
@@ -410,9 +410,9 @@ def scan_root(ws, stale_days, tracked, top_level):
             for name in sorted(d for d in dirs if d.endswith('.git')):
                 scope = os.path.relpath(os.path.join(root, name[:-4]), bare)
                 if scope not in top_level:
-                    emit('nested-git', 'route:migrate-scope-git',
+                    emit('nested-git', 'route:improve-scope',
                          os.path.relpath(os.path.join(root, name), ws),
-                         'no top-level PLAN names %s; likely a flattened subscope\'s bare repository' % scope)
+                         'use /improve-scope migrate to inspect storage, no top-level PLAN names %s; likely a flattened subscope\'s bare repository' % scope)
             dirs[:] = [d for d in dirs if not d.endswith('.git')]
 
 

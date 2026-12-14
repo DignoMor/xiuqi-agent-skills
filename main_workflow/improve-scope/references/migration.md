@@ -1,28 +1,21 @@
----
-name: migrate-scope-git
-description: Migrate a pipeline scope to one top-level repository and reconcile existing changes during a scope upgrade.
-disable-model-invocation: true
-metadata:
-  xp-requires: "scope-modeling xiuqi-engineering-guide"
----
-
-# Migrate Scope Git
+# Migrate a scope
 
 Read the scope model and Git guide in `/scope-modeling` and Plan writing
 in `/xiuqi-engineering-guide`. Use the guide's minimal design rule.
 
 ## Migration-only overrides
 
-While this skill is active, the following rules take precedence over the
+Only during migration, the following rules take precedence over the
 Git guide and the usual planning procedure for the requested migration.
 Keep all other requirements, including commit types and final audit.
 
 - Run discovery and reversible repairs immediately. Replace per-step
   destructive confirmations with the single optional cleanup decision below.
-  A standalone Git migration ends after repository verification.
-- For a scope upgrade with `/am-i-crazy`, invoke both skills explicitly if
-  the tree is already flat. Carry these overrides through the planning
-  handoff. Discover once on entry and reuse the inventory when resuming
+  For Git-only requests, stop after repository verification.
+- For a scope upgrade, run discovery and repairs even on flat trees.
+  Then continue directly with `/am-i-crazy` in this session. If planning
+  routed here, return to the existing planning session without restarting
+  discovery or invoking migration again. Carry these overrides through
   the interview. Skip separate baseline and shared-understanding prompts.
   Ask about unresolved consequential choices. Include relevant existing
   PLAN edits in the written plans and obtain the usual review-page approval
@@ -51,7 +44,7 @@ Keep all other requirements, including commit types and final audit.
    Never ask the user to choose a Git baseline, split hunks or group commits.
 3. If topology, origin, tracked files, ignore rules and scope fields conform, skip
    repository changes entirely. An older plan layout alone belongs to plan
-   writing. Return the inventory to the caller.
+   writing. Continue to plan modernization for a full upgrade.
 
 ## Repair only what is missing
 
@@ -89,8 +82,18 @@ Keep all other requirements, including commit types and final audit.
   loss, including category Git metadata or category PLAN removal. Omit uncertain
   targets. Optional cleanup never blocks planning.
 
-Report repairs, commits, retained storage and unresolved paths. Resume the
-calling workflow in the same session.
+Report repairs, commits, retained storage and unresolved paths.
+
+## Modernize plans
+
+For a full upgrade, pass the inventory to the planning workflow. Compare
+each active scope in the requested tree with the current engineering guide
+template and migration table. Include missing, malformed and legacy plans
+even when scientific aims are unchanged. Repair evidence-backed omissions,
+preserve decisions, dependencies and deliverables, and record unsupported
+requirements as `OPEN:`. Update the contract version only with the matching
+body. Use the normal written PLAN review and final audit. Never treat
+migration as permission to redesign data flow or remove stale outputs.
 
 ## Reconcile an explicit scope upgrade
 

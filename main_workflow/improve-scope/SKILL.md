@@ -1,17 +1,40 @@
 ---
 name: improve-scope
-description: Improve a project scope in two ways. Simplify its data flow by proposing subscope workflow and handoff contract changes with fewer dependency edges in an HTML deck, then writing an am-i-crazy handoff for the chosen option. Clean up outdated data and stale outputs by confirming a keep list and reviewing remaining items one at a time.
+description: Diagnose a pipeline scope, migrate legacy Git and outdated plans, propose simpler data flow, or review stale outputs for cleanup.
 metadata:
+  xp-requires-diagnosis: "scope-modeling xiuqi-engineering-guide"
+  xp-requires-migration: "scope-modeling xiuqi-engineering-guide am-i-crazy"
   xp-requires-data-flow: "scope-modeling xiuqi-engineering-guide"
 ---
 
 # Improve Scope
 
-Resolve the requested scope directory from the path or conversation. Ask which scope to review if the target is ambiguous.
+Use the named scope or one already settled in conversation. Ask only if the
+target is ambiguous. Accept mode names or clear requests in ordinary language.
 
-This skill has two reviews. Run the one the request names. If the request names neither, ask which the user wants: data flow, cleanup, or both.
+## Diagnose by default
 
-- **Data flow** — follow the [data flow review](references/dataflow.md). It proposes changes and hands the chosen one to `/am-i-crazy`; it changes nothing in the scope beyond its own option files.
-- **Cleanup** — follow the [cleanup review](references/cleanup.md). It deletes only items the user chose to remove.
+For `/improve-scope <scope>` without a requested action, inspect the scope
+read-only. Compare active plans, scope boundaries and repository layout with
+`/scope-modeling` and the plan template in `/xiuqi-engineering-guide`.
+Check for missing fields, legacy layouts, nested repositories, redundant
+handoffs and potentially stale outputs. Report evidence, uncertainties and
+the applicable commands in order. Stop here, even if another guide routes
+a finding to migration. Do not write reports, change Git or delete anything.
 
-For both, finish the data flow review first, then start cleanup. The deliverables and edge list confirmed in the first inform the keep list in the second.
+## Run requested modes
+
+Run only requested modes, in this order when combined. Preserve the earlier
+meaning of “both reviews” as simplify and cleanup.
+
+1. `/improve-scope migrate <scope>` — [Migrate](references/migration.md)
+   legacy repositories and plans. Apply its overrides only during migration.
+2. `/improve-scope simplify <scope>` — [Review data flow](references/dataflow.md)
+   and hand the chosen proposal to `/am-i-crazy`. Leave the scope and Git
+   untouched apart from the review's own option files.
+3. `/improve-scope cleanup <scope>` — [Review stale items](references/cleanup.md).
+   Reuse confirmed deliverables and dependencies from simplification. Delete
+   only items the user explicitly selects.
+
+If a review encounters a migration prerequisite, report it and recommend
+the migration command. Do not expand a review into an unrequested migration.

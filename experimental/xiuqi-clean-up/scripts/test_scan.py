@@ -35,6 +35,13 @@ class ScannerTests(unittest.TestCase):
         return {(row['class'], row['action'], row['path'])
                 for row in csv.DictReader(output.splitlines(), delimiter='\t')}
 
+    def test_legacy_plans_and_submodules_route_to_scope_migration(self):
+        self.write('scope/PLAN.md', '# Legacy plan')
+        self.write('scope/.gitmodules')
+        findings = self.scan()
+        self.assertIn(('plan-contract-1', 'route:improve-scope', 'scope/PLAN.md'), findings)
+        self.assertIn(('nested-git', 'route:improve-scope', 'scope/.gitmodules'), findings)
+
     def test_presentation_layout_and_stray_material(self):
         for name in ('index.html', 'slide.md', 'serve.py', 'verification-slides/latest.json',
                      'plot_a.py', 'plot_a.provenance.json', 'notes.txt', 'slides.md'):
