@@ -42,6 +42,26 @@ def google_resource(value):
     return None
 
 
+def read_lock(lock, key):
+    """Validate the entry being revised without rechecking unrelated artifacts."""
+    if not lock.exists():
+        return {}
+    try:
+        entries = json.loads(lock.read_text())
+    except ValueError as exc:
+        raise ValueError(f"Invalid {lock.name}: {exc}") from exc
+    if not isinstance(entries, dict):
+        raise ValueError(f"Invalid {lock.name}: expected a JSON object")
+    if key in entries:
+        entry = entries[key]
+        if not isinstance(entry, dict) or ("path" in entry) == ("url" in entry):
+            raise ValueError(f"Invalid {lock.name}: {key!r} needs exactly one path or URL")
+        for field in ("path", "url", "materials_path"):
+            if field in entry and not (isinstance(entry[field], str) and entry[field].strip()):
+                raise ValueError(f"Invalid {lock.name}: {key!r} needs a non-empty {field}")
+    return entries
+
+
 def record(root, key, kind, value, materials_path=None, *, relocate=False):
     root = root.resolve()
     checkout = git(root, "rev-parse", "--show-toplevel")
@@ -72,7 +92,7 @@ def record(root, key, kind, value, materials_path=None, *, relocate=False):
     directory = os.open(root, os.O_RDONLY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
-        entries = json.loads(lock.read_text()) if lock.exists() else {}
+        entries = read_lock(lock, key)
         existing = entries.get(key, {})
         if key in entries and not relocate and existing.get(kind) != value:
             if (kind == "url" and resource[0] == "presentation"
