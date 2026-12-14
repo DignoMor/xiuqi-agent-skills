@@ -96,8 +96,7 @@ the repository README.
 ### Installation smoke test
 
 CI runs `python3 scripts/check_skills.py --check-install` in a separate job
-on every release PR to `main`. For PRs to `dev`, it runs when a skill group,
-plugin packaging, the checker or the PR workflow changes. This command
+on every PR targeting `dev` or `main`, including documentation-only changes. It
 requires Node.js, `npx` and access to the npm registry. The regular checks
 above remain independent of the installer.
 
