@@ -9,6 +9,7 @@ strategies, and deliberate scope boundaries.
 
 | Number | Title | Date | Status |
 | --- | --- | --- | --- |
+| 0001 | [Adopt behavioral testing for skill development](0001-behavioral-testing.md) | 2026-12-14 | Accepted |
 
 ## Record a decision
 
