@@ -17,7 +17,7 @@ Read the [XP pipeline tools documentation](https://dignomor.github.io/xp-pipelin
 
 ## Environment
 
-Follow the workspace environment rule (`.xp-agent-skills/doc/environment.md`, installed by
+Follow the workspace environment rule (`.xiuqi-agent-skills/doc/environment.md`, installed by
 `/setup-xiuqi-workspace`). This skill's tools run in the `xp-pipeline-tools`
 environment.
 
@@ -32,14 +32,14 @@ use that flag and how other managers are activated instead.
 
 For pipeline jobs, use a template `.sh` with `#headerN#` placeholders,
 per-job values in `lists/`, and the job generator that the workspace job rule
-(`.xp-agent-skills/doc/jobs.md`, installed by `/setup-xiuqi-workspace`)
+(`.xiuqi-agent-skills/doc/jobs.md`, installed by `/setup-xiuqi-workspace`)
 names, which invokes the matching `buddingScripts` subcommand to write the
 generated-job folder. The job rule also owns submission, dependency edges,
 and job records.
 
 ## Resolve data paths
 
-Follow the workspace data rule (`.xp-agent-skills/doc/data.md`, installed by
+Follow the workspace data rule (`.xiuqi-agent-skills/doc/data.md`, installed by
 `/setup-xiuqi-workspace`) for how abstract data paths resolve on this machine
 and which operations change the data setup. When that rule names
 `YuLabDataAllocator` as the resolver, it is installed in this skill's

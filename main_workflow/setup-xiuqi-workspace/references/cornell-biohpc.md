@@ -9,7 +9,7 @@ Apply the usual setup procedure with these adjustments. The generic
 templates and non-BioHPC setup remain unchanged.
 These adjustments replace the corresponding generic instructions for this
 branch, including manager validation on refresh. Install the same
-`environment.md`, `data.md`, and `jobs.md` under `.xp-agent-skills/doc/`;
+`environment.md`, `data.md`, and `jobs.md` under `.xiuqi-agent-skills/doc/`;
 do not install this reference or create a separate BioHPC rules directory.
 
 ## Execution context first

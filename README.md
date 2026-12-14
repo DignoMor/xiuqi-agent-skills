@@ -1,4 +1,4 @@
-# XP Agent Skills
+# xiuqi-agent-skills
 
 Skills for planning, implementing, integrating, and auditing analyses,
 plus guidance for the XP analysis tools.
@@ -15,15 +15,20 @@ installs every skill twice.
   If a workflow reports a missing skill, install it explicitly and resume at
   the affected stage.
 - Codex: `codex plugin marketplace add DignoMor/xiuqi-agent-skills`, then
-  `codex plugin add xp-agent-skills@xp-agent-skills`.
+  `codex plugin add xiuqi-agent-skills@xiuqi-agent-skills`.
 - Claude Code: `claude plugin marketplace add DignoMor/xiuqi-agent-skills`, then
-  `claude plugin install xp-agent-skills@xp-agent-skills`.
+  `claude plugin install xiuqi-agent-skills@xiuqi-agent-skills`.
 
 **Experimental skills are not ready for public use.** A full install includes
 the skills in `experimental/`. These skills are still in development or depend
 on private tools.
 
 ### 2. Set up the workspace
+
+If upgrading an existing workspace, wait for active jobs to finish, then
+rename the previous hidden skills directory to `.xiuqi-agent-skills/` to keep
+your settings and run history. If both directories exist, reconcile their
+contents before continuing. Update any custom scripts that use the old path.
 
 Run `/setup-xiuqi-workspace` once in each workspace. It installs the shared
 rule documents (environment, data, jobs, temporary files) that the other

@@ -2,9 +2,9 @@
 name: setup-xiuqi-workspace
 description: >-
   Install or refresh the workspace rule documents under
-  `<workspace>/.xp-agent-skills/doc/` from this skill's templates and write the
+  `<workspace>/.xiuqi-agent-skills/doc/` from this skill's templates and write the
   AGENTS.md section that directs agents to read them. Use when setting up a new
-  workspace for the XP agent skills, or when a rule document (for example the
+  workspace for xiuqi-agent-skills, or when a rule document (for example the
   workspace environment rule) changed and the workspace copy must be updated.
 disable-model-invocation: true
 metadata:
@@ -16,7 +16,7 @@ metadata:
 # Setup Xiuqi workspace
 
 Install or refresh shared rules from [templates](templates/doc/) under
-`.xp-agent-skills/doc/` and point the workspace's `AGENTS.md` at them.
+`.xiuqi-agent-skills/doc/` and point the workspace's `AGENTS.md` at them.
 
 ## Procedure
 
@@ -71,7 +71,7 @@ Include the data manager and any required root in the proposal.
   is missing, report that and ask whether to use it anyway. Create it
   only with confirmation.
 
-When `.xp-agent-skills/doc/data.md` is already installed, read its
+When `.xiuqi-agent-skills/doc/data.md` is already installed, read its
 `Data manager:` line (and `Data root:` line for `path`) and propose those
 values as the default. An installed copy without a `Data manager:` line
 is the older YuLabDataAllocator rule.
@@ -84,7 +84,7 @@ Otherwise include the runner choice with the other settings.
 - `slurm` — submit to a Slurm cluster.
 - `bash` — run detached on this machine, with no scheduler.
 
-When `.xp-agent-skills/doc/jobs.md` is already installed, read its
+When `.xiuqi-agent-skills/doc/jobs.md` is already installed, read its
 `Job runner:` line and propose that value as the default. If no runner
 is recorded, propose `slurm`. When switching
 runners, explain that each leaf keeps its old generator and generated-job
@@ -120,15 +120,15 @@ the final candidates with installed copies.
 
 | Template | Installed path | Referred to as |
 | --- | --- | --- |
-| `templates/doc/environment.md` + `templates/doc/environment/<manager>.md` | `.xp-agent-skills/doc/environment.md` | the **workspace environment rule** |
-| `templates/doc/data.<manager>.md` | `.xp-agent-skills/doc/data.md` | the **workspace data rule** |
-| `templates/doc/jobs.<runner>.md` | `.xp-agent-skills/doc/jobs.md` | the **workspace job rule** |
-| `templates/doc/slides.md` | `.xp-agent-skills/doc/slides.md` | the **workspace slide host** |
-| `templates/doc/tmp.md` | `.xp-agent-skills/doc/tmp.md` | the **workspace temporary file rule** |
+| `templates/doc/environment.md` + `templates/doc/environment/<manager>.md` | `.xiuqi-agent-skills/doc/environment.md` | the **workspace environment rule** |
+| `templates/doc/data.<manager>.md` | `.xiuqi-agent-skills/doc/data.md` | the **workspace data rule** |
+| `templates/doc/jobs.<runner>.md` | `.xiuqi-agent-skills/doc/jobs.md` | the **workspace job rule** |
+| `templates/doc/slides.md` | `.xiuqi-agent-skills/doc/slides.md` | the **workspace slide host** |
+| `templates/doc/tmp.md` | `.xiuqi-agent-skills/doc/tmp.md` | the **workspace temporary file rule** |
 
 Compare other standalone templates under their own names. Never install
 fragments separately. For Bash only, also compare the
-[chain driver](templates/bin/run-chain.sh) with `.xp-agent-skills/bin/run-chain.sh`.
+[chain driver](templates/bin/run-chain.sh) with `.xiuqi-agent-skills/bin/run-chain.sh`.
 
 Report new, unchanged and differing files. Present all diffs in one review.
 Request approval for new files and instruction edits together. Identify each
@@ -138,14 +138,14 @@ Skip unchanged writes. Carry local edits into the template or workspace-local ro
 as needed. Show and explicitly confirm every change of data manager, job
 runner, default manager or individual environment manager.
 
-Report files in `.xp-agent-skills/doc/` or `.xp-agent-skills/bin/` that no
+Report files in `.xiuqi-agent-skills/doc/` or `.xiuqi-agent-skills/bin/` that no
 chosen template produces. For retained custom rules, preserve prior explicit
 pointer choices and group undecided inclusions in the review.
 
 Include the proposed [workspace instructions](#update-workspace-instructions)
 in the same diff package. Check files that harnesses load as instructions
 (for example `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules/`) outside
-`.xp-agent-skills/doc/` for passages that repeat the proposed rules.
+`.xiuqi-agent-skills/doc/` for passages that repeat the proposed rules.
 For each match, show an optional cleanup hunk alongside the path to
 the rule document that covers it. Preserve local exceptions, narrower
 scopes, and instructions the document does not cover, including in an
@@ -156,11 +156,11 @@ user declines.
 
 ### Install approved files
 
-Create `.xp-agent-skills/doc/` and write only approved outputs to the
+Create `.xiuqi-agent-skills/doc/` and write only approved outputs to the
 paths above. For Bash, install the driver at
-`.xp-agent-skills/bin/run-chain.sh` and make it executable. Preserve
-job records in `.xp-agent-skills/runs/` and `.xp-agent-skills/runs.tsv`.
-Create the temporary folder `.xp-agent-skills/tmp/` and, when it is
+`.xiuqi-agent-skills/bin/run-chain.sh` and make it executable. Preserve
+job records in `.xiuqi-agent-skills/runs/` and `.xiuqi-agent-skills/runs.tsv`.
+Create the temporary folder `.xiuqi-agent-skills/tmp/` and, when it is
 missing, its `.gitignore` holding the single line `*`. Leave whatever
 the folder already holds alone.
 
@@ -177,7 +177,7 @@ Report each dependency of the installed rules as present or missing.
   of the YuLabDataAllocator setup guide in `/xp-pipeline-tools`, in the
   `xp-pipeline-tools` environment.
 - For Slurm, check `sbatch --version`, `squeue` and `sacct`. For Bash, check
-  `setsid`, `flock` and an executable `.xp-agent-skills/bin/run-chain.sh`.
+  `setsid`, `flock` and an executable `.xiuqi-agent-skills/bin/run-chain.sh`.
 - Check the temporary folder and its `.gitignore`.
 
 Keep checks read-only. Do not create, install or pull anything. Tool
@@ -200,8 +200,8 @@ or, if absent, right after the title.
 ## Workspace rules
 
 - At session start, read and apply the workspace rules in
-  `.xp-agent-skills/doc/environment.md`, `.xp-agent-skills/doc/data.md`,
-  `.xp-agent-skills/doc/jobs.md`, `.xp-agent-skills/doc/tmp.md`, and `.xp-agent-skills/doc/slides.md`.
+  `.xiuqi-agent-skills/doc/environment.md`, `.xiuqi-agent-skills/doc/data.md`,
+  `.xiuqi-agent-skills/doc/jobs.md`, `.xiuqi-agent-skills/doc/tmp.md`, and `.xiuqi-agent-skills/doc/slides.md`.
 - Use `/ask-xiuqi` to choose the appropriate pipeline workflow.
 ```
 
@@ -228,4 +228,4 @@ slide author and record the actual outcome.
 
 Report installed files, setup checks and harness instruction changes grouped
 by workspace. Do not commit. The workspace owner decides whether to version
-`.xp-agent-skills/` and `AGENTS.md`.
+`.xiuqi-agent-skills/` and `AGENTS.md`.

@@ -5,7 +5,7 @@ workspace. Agent instructions and skills refer to it as the **workspace
 temporary file rule** and speak only of **temporary files** and the
 **temporary folder**; this file says what each one is here.
 
-Temporary folder: `.xp-agent-skills/tmp/` at the workspace root.
+Temporary folder: `.xiuqi-agent-skills/tmp/` at the workspace root.
 
 ## Temporary files
 
@@ -27,11 +27,11 @@ folder.
 ## Layout
 
 - Give each task one subfolder,
-  `.xp-agent-skills/tmp/<YYYYMMDD-HHMMSS>-<skill or purpose>/`, and keep all
+  `.xiuqi-agent-skills/tmp/<YYYYMMDD-HHMMSS>-<skill or purpose>/`, and keep all
   of that task's temporary files inside it. Parallel sessions and workers
   then never share a path.
 - Create it with `mkdir -p`. When the temporary folder itself is missing,
-  also write `.xp-agent-skills/tmp/.gitignore` holding the single line `*`,
+  also write `.xiuqi-agent-skills/tmp/.gitignore` holding the single line `*`,
   so that nothing below it enters a commit.
 - For a tool that picks its own temporary paths, set `TMPDIR` to the
   absolute path of the task subfolder for that command.
@@ -46,7 +46,7 @@ folder.
   the subfolder is deleted.
 - Everything under the temporary folder except its `.gitignore` may be
   deleted whenever no session is using it:
-  `rm -rf .xp-agent-skills/tmp/*`.
+  `rm -rf .xiuqi-agent-skills/tmp/*`.
 
 ## Not temporary files
 

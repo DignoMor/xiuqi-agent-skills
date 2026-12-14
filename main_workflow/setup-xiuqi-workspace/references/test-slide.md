@@ -23,14 +23,14 @@ the rendered slide at presentation size, correct visible layout issues
 during authoring and return the locator and verification results.
 
 - **local slide deck** — invoke `xiuqi-slide-deck` with the destination
-  `.xp-agent-skills/slide-tests/local/` under this workspace. Return the
+  `.xiuqi-agent-skills/slide-tests/local/` under this workspace. Return the
   editable deck path and the companion deck validator's results.
 - **Google Slides** — invoke `google-slide-deck` with the connected
   account. Give the worker the workspace record
-  `.xp-agent-skills/slide-tests/google.md` so it can save the URL as
+  `.xiuqi-agent-skills/slide-tests/google.md` so it can save the URL as
   soon as the presentation exists. Have it reopen that URL and verify
   the editable title after authoring.
 
 Record the worker's actual outcome under
-`.xp-agent-skills/slide-tests/` for the chosen host and report any
+`.xiuqi-agent-skills/slide-tests/` for the chosen host and report any
 connector, delegation or rendering checks that could not run.

@@ -167,7 +167,7 @@ def main():
         if not args.workspace.is_dir():
             raise ValueError("expected an existing workspace directory")
         files = candidates(json.load(sys.stdin))
-        base = args.workspace / ".xp-agent-skills"
+        base = args.workspace / ".xiuqi-agent-skills"
         preview = {p: compare(base, p, value) for p, value in files.items()}
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as error:
         parser.error(str(error))

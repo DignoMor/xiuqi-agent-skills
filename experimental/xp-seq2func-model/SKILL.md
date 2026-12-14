@@ -17,7 +17,7 @@ Read the [XP Seq2Func model documentation](https://haiyuan-yu-lab.github.io/xp-s
 
 ## Environment
 
-Follow the workspace environment rule (`.xp-agent-skills/doc/environment.md`, installed by
+Follow the workspace environment rule (`.xiuqi-agent-skills/doc/environment.md`, installed by
 `/setup-xiuqi-workspace`). This skill's tools run in the `xp-seq2func-model`
 environment.
 

@@ -18,7 +18,7 @@ Read the [public agent index](https://dignomor.github.io/xp-genomic-tools-docs/l
 
 ## Environment
 
-Follow the workspace environment rule (`.xp-agent-skills/doc/environment.md`, installed by
+Follow the workspace environment rule (`.xiuqi-agent-skills/doc/environment.md`, installed by
 `/setup-xiuqi-workspace`). This skill's tools run in the `xp-genomic-tools`
 environment.
 
