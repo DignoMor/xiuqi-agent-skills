@@ -56,12 +56,15 @@ Docker and the image on the compute nodes.
    IDs and every other required active producer. Verify outputs for producers
    reused from completed runs.
 3. Record each original and replacement ID and the submitted dependency edges
-   as each submission succeeds. Check outstanding edges with
+   in the session as each submission succeeds. Check outstanding edges with
    `scontrol show job <id>`. Slurm removes satisfied edges, so use producer
    records to verify those that have already cleared. If recovery is
    interrupted, reconcile recorded IDs and scheduler state before resuming.
 
 ## Job records
+
+Use Slurm for current job status. Create a separate persistent job ledger
+only if the user requests one.
 
 - `squeue -u "$USER"` lists active jobs, with the scheduler's reason for
   pending ones. Ordinary queue delay is not a failure.
