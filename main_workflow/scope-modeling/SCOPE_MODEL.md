@@ -189,7 +189,7 @@ reconciliation, including preservation of uncommitted work.
 
 The top-level scope holds the only Git repository; subscopes are plain
 directories inside it. [GIT_GUIDE.md](GIT_GUIDE.md) owns how to find the
-repository from PLAN frontmatter, the bare origin location, the commit types
+repository from PLAN frontmatter, how to set or switch the shared origin, the commit types
 with their subjects and approval gates, and the migration route for scopes that
 still carry nested repositories.
 

@@ -48,8 +48,10 @@ Keep all other requirements, including commit types and final audit.
 
 ## Repair only what is missing
 
-- Verify the top-level repository and its canonical bare origin before edits.
-  Restore a missing origin pointing to the verified existing bare repository.
+- Verify the top-level repository and its configured origin per the Git guide
+  before edits. Preserve custom local and server destinations. If origin is
+  missing, restore the verified existing workspace default unless a different
+  destination is specified.
   Preserve conflicting remotes or divergent histories and report the specific
   conflict. Never force a push.
 - For nested scopes, retain recoverable copies of Git metadata, index and
