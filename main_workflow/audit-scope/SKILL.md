@@ -62,18 +62,31 @@ explicit plan-only request, omit the job audit.
 
 ## Dependency graph
 
-Render documented dependencies as a directed graph. Make every node and edge
-keyboard-operable and label edge direction. Draw each edge's handoff number
-on it with the template's `edge-number` style. Node details show the scope or
+Adapt the [inline SVG example](assets/graph-example.html) for `AUDIT_GRAPH`.
+Draw each scope or external source once in a connected left-to-right flowchart.
+Branch from shared producers and join at consumers. Route long connections
+above or below the main chain, with distinct entry points and an arrowhead
+at each consumer. Give each chart a unique marker ID. Keep separate numbered
+paths for different artifacts even when the endpoints match.
+
+Make each node and edge a keyboard-accessible link. Label each edge with its
+direction and artifact for screen readers. Center its `edge-number` badge on
+a clear straight segment away from crossings and arrowheads.
+Node details show the scope or
 external source, its role, inputs and outputs, and the supporting PLAN.
 Edge details show the producer, consumer, artifact, and handoff contract,
 including any recorded readiness condition or unresolved decision. Preserve
-the data-flow table as a readable fallback.
+the data-flow table in `AUDIT_FLOW` as a readable fallback alongside the
+detail templates.
 
 The template includes a native dialog. Give each graph link a
 `data-flow-title` and an `href` pointing to the ID of its detail `<template>`.
 Use the template's `flow-graph`, `flow-node`, and `flow-edge` styles.
 Keep the graph and details usable offline with inline code and no libraries.
+Set `--flow-width` to keep labels readable as the chart scrolls horizontally.
+Inspect the rendered report at desktop and narrow widths. Check both ends
+of the chart for clipping, keep paths clear of nodes and unrelated badges,
+and widen nodes or wrap long labels to prevent overlaps.
 Check that each node and edge opens its own details, that Escape closes the
 dialog, and that keyboard focus returns to the selected graph item.
 

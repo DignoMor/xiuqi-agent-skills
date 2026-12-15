@@ -103,19 +103,30 @@ intermediate scope pass through files it does not use.
      row, with edge count, crowded scopes remaining, scopes touched, rework,
      and main risk. State which option you recommend and why.
 
-   Draw each graph as inline SVG, left to right in dependency order, using the
-   template's `flow-node`, `edge-line`, and `edge-label` classes. Add `raw` or
-   `summary` to a node for its role, `crowded` or `changed` to mark it, and
-   `removed` or `added` to an edge line. Repeat every marking in text with the
-   `tag` classes, because color alone is not a label. Escape source text for
-   HTML and write server-side paths as plain text. Keep the deck offline: inline
-   code only, no libraries.
+   Adapt the [inline SVG example](../assets/graph-example.html) for
+   `CURRENT_GRAPH` and each option's Before and After panels. Draw each scope
+   or external source once per chart in dependency order from left to right.
+   Branch from shared producers and join at consumers. Route shared inputs
+   above or below the main chain. End each `edge-line` with an arrowhead at
+   the consumer, using a unique marker ID per chart. Place short `edge-label`
+   text beside clear segments, away from connectors and nodes.
 
-   Reopen the file and check that every placeholder is replaced, that each
-   option's edge counts match its graphs, and that the navigation reaches every
-   slide. Give the user the absolute path, and ask them to pick one option or
-   none. Wait for the answer. If the user asks for a refinement or a different
-   option, update the deck and ask again.
+   Stack the two full-width charts. Lay out the union of their nodes first,
+   then reuse the same viewBox, `--flow-width` and positions in both charts.
+   Leave gaps for absent nodes. Mark affected `flow-node` elements as `changed`
+   in both views where present. Use `external`, `raw`, `summary` and `crowded`
+   where applicable. Mark edges `removed` in Before and `added` in After.
+   Repeat markings in text with the `tag` classes. Escape source text for
+   HTML and write server-side paths as plain text. Keep all code inline
+   and offline.
+
+   Inspect every rendered chart at desktop and narrow widths. Scroll to both
+   ends and check for clipped labels, overlaps and paths through nodes or text.
+   Widen nodes, wrap labels or increase `--flow-width` as needed. Check that
+   every placeholder is replaced, each option's edge counts match its graphs,
+   and the navigation reaches every slide. Give the user the absolute path,
+   and ask them to pick one option or none. Wait for the answer. If the user
+   asks for a refinement or a different option, update the deck and ask again.
 
 5. **Close out the choice.**
 
