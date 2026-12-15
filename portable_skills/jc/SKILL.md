@@ -5,8 +5,13 @@ description: Prepare journal-club decks from research papers, explain main and s
 
 # Journal club
 
-Use pasted excerpts, attached papers or accessible links. If no paper is
-readable for a paper-specific request, ask for the relevant text or pages.
+Use pasted excerpts, attachments or accessible links. If essential evidence
+is missing, try to download the relevant paper or supplement yourself.
+If you cannot retrieve it, explain what you need and ask the user to upload
+that PDF. Include the direct PDF download link when available. Otherwise,
+link to the article or supplement page if you can find it. If no link is
+available, say so. Ask for a title or link if you cannot identify the source.
+
 With text alone, explain supported findings and mark any panel details that
 require visual inspection. Leave labeled spaces for missing images in a deck.
 
@@ -34,9 +39,8 @@ check whether the authors reused an architecture or transferred trained
 weights. Claim independent test data only when the methods establish it.
 
 Verify figure numbers and panel letters against the source. If a supplement
-or panel is missing, say which conclusion remains uncertain. Request the
-missing material when it blocks the requested work. Carry corrections into
-both slides and notes.
+or panel is missing, say which conclusion remains uncertain. Carry corrections
+into both slides and notes.
 
 ## Build the talk
 
