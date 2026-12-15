@@ -17,10 +17,43 @@ scope has not been migrated. Stop, report the path, and route to
 
 ## Origin
 
-The durable origin of a top-level repository is the local bare repository
+All subscopes share the top-level repository's `origin`. Honor the configured
+destination and push the current branch to it after each commit. If a push
+fails, report it and keep the local commit. Never silently fall back to
+another destination.
+
+For a new scope, default to the local bare repository at
 `.scope-repositories/<top_level_scope>.git` under the pipeline workspace root.
-Push after each commit. A bare repository is not a backup; back up
-`.scope-repositories/` independently.
+When asked to set or switch origin, use the supplied destination. If unclear,
+offer the workspace default, another local bare repository, or an existing
+Git server repository (SSH or HTTPS). Ask only for the missing path or URL.
+Back up local bare repositories independently.
+
+1. Resolve the top-level scope first. Inspect `git remote -v` and the current
+   branch. For an existing origin, check both `git remote get-url --all origin`
+   and `git remote get-url --push --all origin`. If there are multiple URLs
+   or a separate `remote.origin.pushurl`, resolve the intended fetch and push
+   destinations with the user before changing them. Keep credentials out of
+   URLs and reports.
+2. For local storage, use an absolute path outside scope working trees.
+   Verify existing targets with
+   `git -C "$target" rev-parse --is-bare-repository` (must return `true`).
+   Create a missing default or requested new local repository with
+   `git init --bare "$target"`. Never reinitialize an existing destination.
+   For either kind of target, check `git ls-remote "$target"` before editing
+   configuration. An empty result with exit status zero is valid.
+   On failure, leave the current configuration intact.
+3. Use `git remote add origin "$target"` if absent or
+   `git remote set-url origin "$target"` to switch. Skip an unchanged URL.
+   Preserve other remotes and the previous repository. Verify both effective
+   URLs and report the top-level scope and destination.
+4. A configuration-only request ends here. Do not publish existing history
+   just to test access. For an authorized first push, set `branch` to the
+   current branch name. If it exists on the destination, run
+   `git fetch origin "refs/heads/$branch"` and
+   `git merge-base --is-ancestor FETCH_HEAD HEAD`. Stop and report any
+   failure. Never force a push. Run `git push -u origin "$branch"` and
+   verify the remote branch tip matches HEAD.
 
 ## Commit types
 
@@ -51,7 +84,7 @@ Review each proposed commit. Isolate the accepted edits in shared files and
 preserve unrelated edits and their staging state. If you cannot safely separate
 edits or a required gate is unmet, report what remains and why.
 
-Report the commit hashes and any push failure. Follow the local origin rule
+Report the commit hashes and any push failure. Follow the origin rule
 above. Acceptance alone does not authorize other pushes, pull requests, or merges.
 
 ## Ignore rules
