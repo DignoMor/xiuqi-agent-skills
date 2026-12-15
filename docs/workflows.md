@@ -12,7 +12,7 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Diagnose a scope | `/improve-scope <scope>` | Read-only findings and recommended modes |
 | Upgrade a legacy scope | `/improve-scope migrate <scope>` | Repair Git, modernize plans with `/am-i-crazy` and reconcile pending edits |
 | Simplify a scope's data flow and handoff contracts | `/improve-scope simplify <scope>` | HTML option deck, then a handoff for `/am-i-crazy` on the chosen option |
-| Clean up outdated data and stale outputs | `/improve-scope cleanup <scope>` | Keep or remove decisions for each candidate |
+| Clean up outdated data and stale outputs | `/improve-scope cleanup <scope>` | Keep list and batch decisions for related items |
 | Implement or repair one committed local script API contract | `/align-to-plan <spec-path>` | Reviewed implementation and updated spec committed together |
 | Implement ready local script API contracts, integrate, and submit work | `/align-to-plan <scope>` | Delegated implementation and integration commits, submitted job IDs, a ten-minute job check, and detached audit handoff |
 | Check a run whenever ready | `/summarize-job <scope>` | Current job states and required-deliverable verdicts |
