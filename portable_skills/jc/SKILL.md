@@ -70,6 +70,10 @@ Write speaker notes the presenter can deliver verbatim. Explain the science
 in complete sentences. Keep citations, stage directions and technical
 reminders separate. Add pauses or discussion questions when requested.
 
+Include personal opinions in new or revised notes only when the user
+explicitly supplies them, including during rehearsal. Ground scientific
+interpretations in the evidence and attribute the authors' views to them.
+
 - Begin each results slide with what the experiment needs to establish and
   why the preceding evidence leaves that question open.
 - For each displayed panel, explain how the experiment was designed, which
@@ -94,7 +98,9 @@ with a scientific explanation.
 If the presenter asks you to wait, collect the takes until they ask for edits.
 Use the latest complete take for each passage. Remove false starts and
 transcription errors, preserving the presenter's order, emphasis, intentional
-cuts and personal observations. Check numerical slips against the paper.
+cuts and explicitly stated opinions. Preserve the speaker's degree of
+certainty. Never infer a stance from tone, emphasis or a question.
+Check numerical slips against the paper.
 Keep proposed extensions distinct from published findings and preserve open
 questions as questions.
 
@@ -118,6 +124,8 @@ Review the talk in order and fix any gaps before delivery.
 
 - Can the presenter read the notes aloud without improvising explanations?
   Can a listener explain why each experiment follows and what it establishes?
+- Can you trace every personal judgment to something the user explicitly
+  said or wrote? Remove any you cannot trace.
 - Does each visual cue match the actual slide crop, including panel position,
   labels and colors? Inspect rendered slides for legibility and clipping.
 - Do the Methods and captions support the stated design, controls, units
