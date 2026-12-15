@@ -143,8 +143,12 @@ Job generation also requires `/xp-pipeline-tools`.
    Report exact data setup changes, jobs, and dependency edges as a progress update
    and proceed automatically under the invocation authorization. Complete required
    data setup changes before submission.
-   Submit in dependency order as the job rule describes, capture job IDs, and
-   give every job a dependency edge to each required submitted producer. Map
+   As each submission succeeds, record its job ID and dependency edges in
+   the session for the handoff. Use the workspace job records for current
+   status. Create a separate persistent job ledger only if the user asks for one.
+
+   Submit in dependency order as the job rule describes. Give every job a
+   dependency edge to each required submitted producer. Map
    job-level edges from the PLAN; where only scope-level edges exist,
    depend on all required producer jobs. A reused completed producer needs valid
    outputs; an active producer needs its verified job ID. Check external inputs
@@ -181,9 +185,10 @@ Job generation also requires `/xp-pipeline-tools`.
 
    Reconcile dependent jobs with replacement producer job IDs. Update pending
    dependencies or replace affected pending jobs so none remain tied to failed
-   attempts; avoid duplicate active jobs and preserve unaffected work. Record
-   original and replacement job IDs and dependency edges. Stop automatic retries
-   when the same failure recurs without new evidence or a viable contract-preserving repair.
+   attempts; avoid duplicate active jobs and preserve unaffected work. Keep both
+   original and replacement job IDs and dependency edges in the session.
+   Stop automatic retries when the same failure recurs without new evidence
+   or a viable contract-preserving repair.
 
    If diagnosis requires further PLAN or local script API contract work, discuss the
    failure, evidence, and required decision with the user before proceeding on
