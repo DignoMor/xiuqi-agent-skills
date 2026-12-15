@@ -28,6 +28,7 @@
       background: #fff;
     }
 
+    #deck-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .deck-bar strong { margin-inline-end: auto; }
     .deck-bar button, .deck-bar a {
       padding: 0.35rem 0.7rem;
@@ -64,9 +65,11 @@
 
     .columns {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
       gap: 1rem;
     }
+
+    .flow-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1rem; }
 
     .panel {
       padding: 0.9rem 1.1rem;
@@ -113,21 +116,23 @@
     th { background: #edf4ee; }
 
     .flow-graph { overflow-x: auto; }
-    .flow-graph svg { display: block; width: 100%; min-width: 30rem; }
+    .flow-graph svg { display: block; width: 100%; min-width: var(--flow-width, 62rem); }
     .flow-graph .flow-node rect { fill: #f7faf8; stroke: #9bb2a7; stroke-width: 1.2; }
     .flow-graph .flow-node.raw rect { fill: #e6eef8; stroke: #55749b; }
     .flow-graph .flow-node.summary rect { fill: #efe9f7; stroke: #77619b; }
-    .flow-graph .flow-node.changed rect { stroke: #a56a00; stroke-width: 2.6; }
+    .flow-graph .flow-node.changed rect { fill: #fff0d0; stroke: #a56a00; stroke-width: 2.6; }
     .flow-graph .flow-node.crowded rect { stroke: #a43a22; stroke-width: 2.6; stroke-dasharray: 2 3; }
+    .flow-graph .flow-node.external rect { fill: #eff1f3; stroke: #87989f; }
     .flow-graph .node-title { fill: #203d34; font-size: 14px; font-weight: 720; }
     .flow-graph .node-role { fill: #435950; font-size: 11px; }
     .flow-graph .edge-line { fill: none; stroke: #557368; stroke-width: 2; }
     .flow-graph .edge-line.removed { stroke: #a43a22; stroke-dasharray: 6 5; }
     .flow-graph .edge-line.added { stroke: #0d7a43; stroke-width: 3; }
-    .flow-graph .edge-label { fill: #24483c; font-size: 11px; text-anchor: middle; }
+    .flow-graph .edge-label { fill: #24483c; font-size: 14px; font-weight: 600; text-anchor: middle; }
 
     @media print {
       .deck-bar { display: none; }
+      .flow-graph svg { min-width: 0; }
       .slide { display: block; min-height: auto; break-after: page; }
     }
   </style>
@@ -149,6 +154,7 @@
 
     <section class="slide" id="current" data-nav="Current" aria-labelledby="current-title">
       <h1 id="current-title">Current data flow</h1>
+      <div class="flow-graph" tabindex="0"><!-- CURRENT_GRAPH --></div>
       <!-- DECK_CURRENT -->
     </section>
 
@@ -157,14 +163,14 @@
       <h1 id="option-OPTION_NUMBER-title">Option OPTION_NUMBER: OPTION_TITLE</h1>
       <p class="lede">OPTION_SUMMARY</p>
       <ul class="counts"><!-- OPTION_COUNTS --></ul>
-      <div class="columns">
+      <div class="flow-pair">
         <div class="panel">
           <h2>Before</h2>
-          <div class="flow-graph"><!-- OPTION_BEFORE_GRAPH --></div>
+          <div class="flow-graph" tabindex="0"><!-- OPTION_BEFORE_GRAPH --></div>
         </div>
         <div class="panel">
           <h2>After</h2>
-          <div class="flow-graph"><!-- OPTION_AFTER_GRAPH --></div>
+          <div class="flow-graph" tabindex="0"><!-- OPTION_AFTER_GRAPH --></div>
         </div>
       </div>
       <div class="columns">
@@ -216,6 +222,7 @@
     document.getElementById('deck-prev').addEventListener('click', () => move(-1));
     document.getElementById('deck-next').addEventListener('click', () => move(1));
     document.addEventListener('keydown', (event) => {
+      if (event.target.closest('.flow-graph')) return;
       if (event.key === 'ArrowRight' || event.key === 'PageDown') move(1);
       if (event.key === 'ArrowLeft' || event.key === 'PageUp') move(-1);
     });

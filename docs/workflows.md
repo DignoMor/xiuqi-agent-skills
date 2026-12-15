@@ -12,7 +12,7 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Diagnose a scope | `/improve-scope <scope>` | Read-only findings and recommended modes |
 | Upgrade a legacy scope | `/improve-scope migrate <scope>` | Repair Git, modernize plans with `/am-i-crazy` and reconcile pending edits |
 | Simplify a scope's data flow and handoff contracts | `/improve-scope simplify <scope>` | HTML option deck, then a handoff for `/am-i-crazy` on the chosen option |
-| Clean up outdated data and stale outputs | `/improve-scope cleanup <scope>` | Keep or remove decisions for each candidate |
+| Clean up outdated data and stale outputs | `/improve-scope cleanup <scope>` | Keep list and batch decisions for related items |
 | Implement or repair one committed local script API contract | `/align-to-plan <spec-path>` | Reviewed implementation and updated spec committed together |
 | Implement ready local script API contracts, integrate, and submit work | `/align-to-plan <scope>` | Delegated implementation and integration commits, submitted job IDs, a ten-minute job check, and detached audit handoff |
 | Check a run whenever ready | `/summarize-job <scope>` | Current job states and required-deliverable verdicts |
@@ -22,6 +22,15 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Review the results of a finished run | `/present-results <results-folder>` | Workspace-selected slide host with reproducible figures |
 
 Planning continues in one conversation through interface decisions and specification commits. Alignment delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. Resume run monitoring with `/summarize-job`. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
+
+## Portable skills
+
+These skills work independently of workspace setup.
+
+| Skill | Use |
+| --- | --- |
+| `/jc` | Create one journal-club deck per paper, explain figures or edit rehearsal notes |
+| `/scientific-meeting-notes` | Turn discussion records into decisions, actions, open questions and scientific rationale |
 
 ## Slide artifact locations
 

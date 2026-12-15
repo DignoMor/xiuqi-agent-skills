@@ -5,7 +5,7 @@ description: >-
   finish status and outputs, report green or inconsistencies.
 disable-model-invocation: true
 metadata:
-  xp-requires: "scope-modeling pipeline-finish"
+  xiuqi-requires: "scope-modeling pipeline-finish"
 ---
 
 # Summarize Job

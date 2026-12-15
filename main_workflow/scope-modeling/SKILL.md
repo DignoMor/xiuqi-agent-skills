@@ -4,11 +4,12 @@ description: >-
   Apply analysis scope semantics to job folders, recursive scopes,
   leaves, local script API contracts, sidecars, runtime environments, top-level Git
   repositories, artifact registration, and scope dependencies. Use when an analysis plan or pipeline
-  discussion involves those concepts.
+  discussion involves those concepts, or to set or switch a scope's Git origin
+  to a local bare repository or a remote Git URL.
 metadata:
-  xp-requires-analysis-runs: "xiuqi-engineering-guide"
-  xp-requires-local-programs: "xiuqi-engineering-guide"
-  xp-requires-run-verdicts: "pipeline-finish"
+  xiuqi-requires-analysis-runs: "xiuqi-engineering-guide"
+  xiuqi-requires-local-programs: "xiuqi-engineering-guide"
+  xiuqi-requires-run-verdicts: "pipeline-finish"
 ---
 
 # Scope Modeling
@@ -24,8 +25,9 @@ Read [SCOPE_MODEL.md](SCOPE_MODEL.md) when defining or evaluating scope
 structure, directory ownership, specs, handoffs, or run
 evidence. It is the authoritative reference for scope structure and ownership.
 For artifact lookup and registration, use the [artifact lock contract](SCOPE_MODEL.md#artifact-lock) and its helper.
-Read [GIT_GUIDE.md](GIT_GUIDE.md) before any commit or when locating a scope's
-repository. Apply the relevant review disciplines below.
+Read [GIT_GUIDE.md](GIT_GUIDE.md) before any commit, when locating a scope's
+repository, or when setting or switching its [origin](GIT_GUIDE.md#origin).
+Apply the relevant review disciplines below.
 
 ## Scope disciplines
 
@@ -83,6 +85,14 @@ separately. Run Git from the top-level directory and follow the commit types
 in [GIT_GUIDE.md](GIT_GUIDE.md). A PLAN.md without frontmatter, or a nested
 `.git` or `.gitmodules` below the top-level scope, is an un-migrated scope:
 report it and route to `/improve-scope migrate`.
+
+### Commit accepted work
+
+When the user accepts the results of your work on a scope, check Git status
+and commit any remaining Git-managed changes that belong to that work without
+waiting for a separate request. Follow the Git guide's commit types and gates.
+Leave unrelated changes untouched, even in files you edited. Report the commit
+hashes or explain what prevented completion.
 
 ### Document the leaf tool environment
 

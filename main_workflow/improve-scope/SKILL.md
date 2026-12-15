@@ -2,15 +2,24 @@
 name: improve-scope
 description: Diagnose a pipeline scope, migrate legacy Git and outdated plans, propose simpler data flow, or review stale outputs for cleanup.
 metadata:
-  xp-requires-diagnosis: "scope-modeling xiuqi-engineering-guide"
-  xp-requires-migration: "scope-modeling xiuqi-engineering-guide am-i-crazy"
-  xp-requires-data-flow: "scope-modeling xiuqi-engineering-guide"
+  xiuqi-requires-diagnosis: "scope-modeling xiuqi-engineering-guide"
+  xiuqi-requires-migration: "scope-modeling xiuqi-engineering-guide am-i-crazy"
+  xiuqi-requires-data-flow: "scope-modeling xiuqi-engineering-guide"
 ---
 
 # Improve Scope
 
 Use the named scope or one already settled in conversation. Ask only if the
 target is ambiguous. Accept mode names or clear requests in ordinary language.
+
+## Review handoffs during diagnosis and simplification
+
+Use only active PLANs and specifications to compare producer outputs with
+consumer input requirements. Flag any disagreement among these documents.
+When they agree, treat the handoff as consistent even if
+the workflow still reads an old input. Leave implementation gaps and
+verification of alignment results to `/align-to-plan`. Never list pending
+alignment work as a prerequisite for alignment.
 
 ## Diagnose by default
 
@@ -32,9 +41,9 @@ meaning of “both reviews” as simplify and cleanup.
 2. `/improve-scope simplify <scope>` — [Review data flow](references/dataflow.md)
    and hand the chosen proposal to `/am-i-crazy`. Leave the scope and Git
    untouched apart from the review's own option files.
-3. `/improve-scope cleanup <scope>` — [Review stale items](references/cleanup.md).
+3. `/improve-scope cleanup <scope>` — [Review stale items in batches](references/cleanup.md).
    Reuse confirmed deliverables and dependencies from simplification. Delete
-   only items the user explicitly selects.
+   only entries the user explicitly approves for removal by batch or exception.
 
 If a review encounters a migration prerequisite, report it and recommend
 the migration command. Do not expand a review into an unrequested migration.
