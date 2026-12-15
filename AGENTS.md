@@ -4,6 +4,12 @@
 
 - When referring to a file, always write its full absolute path as plain text. Never hyperlink it.
 
+## Portable skills
+
+When adding or changing a skill under `portable_skills/`, follow the
+Portable skill requirements in `docs/development.md` and run its portability
+review. Keep the skill usable on its own in ChatGPT Work and CLI agents.
+
 ## Version control
 
 Follow `docs/version-control.md`. In short:

@@ -5,6 +5,11 @@ description: Prepare journal-club decks from research papers, explain main and s
 
 # Journal club
 
+Use pasted excerpts, attached papers or accessible links. If no paper is
+readable for a paper-specific request, ask for the relevant text or pages.
+With text alone, explain supported findings and mark any panel details that
+require visual inspection. Leave labeled spaces for missing images in a deck.
+
 ## Choose the deliverable
 
 - When the user invokes JC with papers and gives no narrower request, create
@@ -71,6 +76,6 @@ text and slide placement. Render slides where possible and inspect figure
 identity, legibility and clipping. Return a working link or file for each
 deck and identify any checks you could not perform.
 
-If the host cannot create a deck, provide a slide-by-slide draft with panel
+If deck creation or export fails, provide a slide-by-slide draft with panel
 references and speaker notes, clearly identifying the export still needed.
 If an edit fails, preserve the pending text and report what remains unsaved.

@@ -7,8 +7,9 @@ description: Turn research meeting transcripts, rough notes or discussion record
 
 Write for a collaborator who needs to act on the meeting and may later need
 to reconstruct why a decision was made. Follow any requested format or scope.
-If the user provides only an agenda, ask for the discussion record before
-attributing outcomes.
+Use pasted notes, attachments or accessible records. If the record is
+unreadable or only an agenda is available, ask for the discussion text
+before attributing outcomes.
 
 ## Reconstruct the discussion
 
@@ -63,5 +64,6 @@ the record. Keep editorial suggestions separate from meeting outcomes.
 
 Return the notes inline unless a document is requested. When creating a
 document, verify the saved content and table readability where possible,
-then return the file or link. If export is unavailable, provide the complete
-formatted notes inline and identify the missing export.
+then return the file or link and disclose any checks you could not run.
+If export is unavailable or fails, label the complete inline notes as a
+draft and identify the missing export.

@@ -1,5 +1,5 @@
 # Portable skills
 
-Use this category for skills designed to work in ChatGPT Work and CLI agents
-without a preconfigured repository or local workspace. Describe required
-capabilities in the skill and explain what to do if a host lacks them.
+Each skill here should work on its own in ChatGPT Work and CLI agents.
+Follow the [portable skill requirements and review checklist](../docs/development.md#portable-skill-requirements)
+when adding or changing a skill.
