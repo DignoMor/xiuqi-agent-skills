@@ -38,7 +38,8 @@ They apply across harnesses and leave installation and invocation unchanged.
 metadata:
   xp-requires: "scope-modeling xiuqi-engineering-guide"
   xp-requires-alignment-readiness: "align-to-plan"
-  xp-optional: "audit-scope"
+  xp-requires-plan-approval: "audit-scope"
+  xp-optional-final-audit: "audit-scope"
 ```
 
 - Use `xp-requires` for skills needed throughout the workflow and

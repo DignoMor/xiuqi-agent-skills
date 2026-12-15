@@ -45,7 +45,7 @@ Python default for every shipped environment except PyGV.
 
 ## Review the preview
 
-Keys are paths relative to the workspace's `.xp-agent-skills/`. Each has
+Keys are paths relative to the workspace's `.xiuqi-agent-skills/`. Each has
 `content` and a `status` of `new`, `unchanged` or `changed`. Changed files
 also have a unified `diff`. Resolve errors before proceeding.
 

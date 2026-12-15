@@ -43,7 +43,7 @@ from this directory. Inspect related source folders only as needed for claims
 and data provenance.
 
 For slides-only and combined generation, honor the explicit destination
-or workspace slide preference in `.xp-agent-skills/doc/slides.md`. If neither
+or workspace slide preference in `.xiuqi-agent-skills/doc/slides.md`. If neither
 exists, keep the existing deck's host or ask. Check the registered locator
 for scoped decks. Read the selected guide before assembly and pass it to
 the worker. Assembly requires the corresponding companion skill.

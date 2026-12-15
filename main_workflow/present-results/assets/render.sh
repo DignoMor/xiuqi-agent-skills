@@ -9,7 +9,7 @@ folder="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 validator={{PRESENT_RESULTS_VALIDATOR}}
 
 # Edit: resolve each abstract data path at run time, exactly as the workspace
-# data rule (.xp-agent-skills/doc/data.md) says, and check that it exists.
+# data rule (.xiuqi-agent-skills/doc/data.md) says, and check that it exists.
 # If that rule resolves through a tool, first check that the tool is on PATH
 # and name the environment to activate (per the workspace environment rule).
 # Keep each resolved path in one variable, for example

@@ -1,12 +1,12 @@
 {
-  "name": "xp-agent-skills",
+  "name": "xiuqi-agent-skills",
   "owner": {
     "name": "Xiuqi Pan"
   },
   "description": "Installable skills for Xiuqi's workflow and the XP analysis tools.",
   "plugins": [
     {
-      "name": "xp-agent-skills",
+      "name": "xiuqi-agent-skills",
       "source": "./",
       "description": "Skills for planning, implementing, integrating, and auditing analyses, plus guidance for the XP analysis tools.",
       "category": "bioinformatics",

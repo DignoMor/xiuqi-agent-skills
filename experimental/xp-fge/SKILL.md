@@ -33,7 +33,7 @@ then the page for the requested stage before writing configurations or commands:
 
 ## Environment
 
-Follow the workspace environment rule (`.xp-agent-skills/doc/environment.md`, installed by
+Follow the workspace environment rule (`.xiuqi-agent-skills/doc/environment.md`, installed by
 `/setup-xiuqi-workspace`). This skill's tools run in the `xp-fge`
 environment.
 

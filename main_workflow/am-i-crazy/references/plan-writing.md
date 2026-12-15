@@ -24,7 +24,7 @@ commit in step 8, and the specification stage without further approval.
    the "Pin the scope" section of `/scope-modeling`. Read
    `top_level_scope` from its PLAN.md frontmatter and state both the working
    subscope and the top-level scope; a missing frontmatter or nested `.git`
-   routes to `/migrate-scope-git` before planning. Then recursively build the
+   routes to `/improve-scope migrate` before planning. Then recursively build the
    active scope tree below the working subscope from the conversation, existing
    plans, and scope-bearing workspace directories. Exclude `.archive`,
    `.artifacts`, and `.scratch` sidecars. Treat a path as a subscope only when
@@ -106,8 +106,8 @@ commit in step 8, and the specification stage without further approval.
    discovered scope has one self-contained `PLAN.md`.
 
 6. **Get approval on the review page.** This is the one human approval gate
-   and the last human revision point. Run `/audit-scope` on the working scope
-   as a plan-only request and save the page to
+   and the last human revision point. Follow **Audit delegation** in `/am-i-crazy`
+   in plan-only mode. Set the output path to
    `<top-level scope>/.artifacts/<working scope name>_audit_<YYYYMMDD>.html`.
    Keep this path for the final audit. The page carries, for every
    plan under the working scope:
@@ -117,17 +117,18 @@ commit in step 8, and the specification stage without further approval.
      data flow; and
    - its Glossary, either its numbered term list or an explicit `None`.
 
+   If the audit is incomplete, report the gaps, leave PLAN edits uncommitted,
+   and stop before requesting approval. Otherwise, present the review yourself.
    In chat, give the page's absolute path, name the plans that changed and
    the handoff numbers they touch, and present the same three items directly
    for any changed plan outside the working scope. Refer to handoffs by their
-   page numbers from here on, as the user will. If `/audit-scope` is
-   unavailable, name it as missing and present the three items in chat with
-   the handoffs numbered in dependency order.
+   page numbers from here on, as the user will.
 
    Ask once and wait for approval; `/xiuqi-engineering-guide` does not ask on its
    own. A handoff from an earlier session is a proposal; it does not stand in
    for this approval. Fold requested changes back
-   through steps 4 and 5, rebuild the page, and present again until approved.
+   through steps 4 and 5, repeat step 6 with a new subagent, and present
+   the revised page until approved.
    That approval confirms mutual understanding of the Aims, the data flow,
    and the Glossary. If the user stops without approving, leave the PLAN
    edits uncommitted and report their paths.

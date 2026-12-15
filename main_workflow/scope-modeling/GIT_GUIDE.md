@@ -13,7 +13,7 @@ directory; subscope paths appear as relative paths in the diff.
 
 A nested `.git` entry or a `.gitmodules` file below a top-level scope means the
 scope has not been migrated. Stop, report the path, and route to
-`/migrate-scope-git`. Do not create repositories, submodules, or gitlinks.
+`/improve-scope migrate`. Do not create repositories, submodules, or gitlinks.
 
 ## Origin
 
@@ -33,7 +33,7 @@ preserves unrelated staged and unstaged changes.
 | Local script API contract | `spec/*.md`, plus a minor PLAN correction as defined by the specification procedure | `feat(spec): specify <script_name>` or `feat(spec): update <script_name>` | None | `references/specification.md` in `/am-i-crazy` |
 | Implementation | `script/`, `test/`, and the spec's `Implemented` status and Change Log entry | one-line imperative | None | `references/implementation.md` in `/align-to-plan` |
 | Alignment | template `.sh`, `lists/`, job generator, standalone Bash, data setup records | one-line imperative | None | `/align-to-plan` |
-| Migration | flattened subscope files, frontmatter, removed `.gitmodules` | `Migrate <top_level_scope> to a single repository` | Confirm each destructive step | `/migrate-scope-git` |
+| Migration | flattened subscope files, frontmatter, removed `.gitmodules` | `Migrate <top_level_scope> to a single repository` | Confirm each destructive step | `/improve-scope migrate` |
 
 The PLAN gate is the only human approval in the commit flow, and it comes
 before the plans are written: `/am-i-crazy` then commits and reports the

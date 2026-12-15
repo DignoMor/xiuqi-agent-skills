@@ -28,11 +28,11 @@ describes, before any tool runs.
 ## Submission
 
 A submission is one **chain**: a batch of generated jobs run by
-`.xp-agent-skills/bin/run-chain.sh` in dependency order. Run every command
+`.xiuqi-agent-skills/bin/run-chain.sh` in dependency order. Run every command
 below from the workspace root.
 
 1. Pick a batch name `YYYYMMDD-HHMMSS` and write
-   `.xp-agent-skills/runs/<batch>/chain.tsv`, one tab-separated row per job:
+   `.xiuqi-agent-skills/runs/<batch>/chain.tsv`, one tab-separated row per job:
 
    ```text
    <id>	<scope>	<absolute path of the leaf's bash/ folder>	<job>.sh	<deps>
@@ -43,9 +43,9 @@ below from the workspace root.
 2. Launch the chain detached:
 
    ```bash
-   setsid nohup .xp-agent-skills/bin/run-chain.sh -j <max parallel> \
-     .xp-agent-skills/runs/<batch>/chain.tsv \
-     > .xp-agent-skills/runs/<batch>/driver.log 2>&1 < /dev/null &
+   setsid nohup .xiuqi-agent-skills/bin/run-chain.sh -j <max parallel> \
+     .xiuqi-agent-skills/runs/<batch>/chain.tsv \
+     > .xiuqi-agent-skills/runs/<batch>/driver.log 2>&1 < /dev/null &
    ```
 
    `-j` defaults to 1. Raise it only as far as this machine's cores and memory
@@ -85,7 +85,7 @@ below from the workspace root.
 
 ## Job records
 
-The **run ledger** `.xp-agent-skills/runs.tsv` is the job record. The chain
+The **run ledger** `.xiuqi-agent-skills/runs.tsv` is the job record. The chain
 driver appends to it; never edit it by hand. Columns:
 
 ```text

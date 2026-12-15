@@ -32,7 +32,7 @@ Select documentation for the requested work:
 
 ## Environment
 
-Follow the workspace environment rule (`.xp-agent-skills/doc/environment.md`, installed by
+Follow the workspace environment rule (`.xiuqi-agent-skills/doc/environment.md`, installed by
 `/setup-xiuqi-workspace`). This skill's tools run in the `PyGV`
 environment. Read [SETUP.md](SETUP.md) only when installation or rebuilding is requested or required.
 

@@ -10,7 +10,7 @@ dependencies. Import the package as `pygv`.
 
 For that pinned version, create the `PyGV` environment with Python 3.10 using
 the manager the workspace environment rule
-(`.xp-agent-skills/doc/environment.md`) lists for `PyGV`, then install the commit archive inside
+(`.xiuqi-agent-skills/doc/environment.md`) lists for `PyGV`, then install the commit archive inside
 it so source and version metadata match. For a `uv` environment:
 
 ```bash

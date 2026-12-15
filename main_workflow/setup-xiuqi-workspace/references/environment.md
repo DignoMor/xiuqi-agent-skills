@@ -10,7 +10,7 @@ available or missing. For a missing `uv` or `conda`, offer to install it
 now, showing the command and the install location. On yes, install it
 for the current user without root, then rerun its check; on no, it
 stays missing. Download installers into a task subfolder of
-`<workspace>/.xp-agent-skills/tmp/`, as the workspace temporary file
+`<workspace>/.xiuqi-agent-skills/tmp/`, as the workspace temporary file
 rule template describes, and delete it afterwards. Follow the
 installer's current documentation; at the time of writing:
 - `uv`: `curl -LsSf https://astral.sh/uv/install.sh | sh`, which
