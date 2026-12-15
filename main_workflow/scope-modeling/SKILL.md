@@ -84,6 +84,14 @@ in [GIT_GUIDE.md](GIT_GUIDE.md). A PLAN.md without frontmatter, or a nested
 `.git` or `.gitmodules` below the top-level scope, is an un-migrated scope:
 report it and route to `/improve-scope migrate`.
 
+### Commit accepted work
+
+When the user accepts the results of your work on a scope, check Git status
+and commit any remaining Git-managed changes that belong to that work without
+waiting for a separate request. Follow the Git guide's commit types and gates.
+Leave unrelated changes untouched, even in files you edited. Report the commit
+hashes or explain what prevented completion.
+
 ### Document the leaf tool environment
 
 When a leaf's runtime is discussed or its PLAN.md is touched, ensure the plan
