@@ -28,6 +28,8 @@
     "./main_workflow/leaf-plan-alignment",
     "./main_workflow/morning-brief",
     "./main_workflow/pipeline-finish",
+    "./portable_skills/jc",
+    "./portable_skills/scientific-meeting-notes",
     "./slide_skills/xiuqi-slide-deck",
     "./slide_skills/google-slide-deck",
     "./main_workflow/present-results",

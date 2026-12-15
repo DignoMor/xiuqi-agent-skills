@@ -1,0 +1,7 @@
+interface:
+  display_name: "JC"
+  short_description: "Turn papers into visual journal-club slide decks"
+  default_prompt: "Use $jc to create a separate journal-club deck for each paper with original panels and speaker notes."
+policy:
+  products: ["chatgpt", "codex", "api", "atlas"]
+  allow_implicit_invocation: true

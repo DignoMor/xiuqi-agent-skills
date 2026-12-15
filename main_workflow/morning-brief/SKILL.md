@@ -2,7 +2,7 @@
 name: morning-brief
 description: Review pipeline jobs that ended yesterday and today, identify their pipeline scopes, delegate summarize-job audits per scope, and return a combined morning brief.
 metadata:
-  xp-requires: "scope-modeling summarize-job pipeline-finish"
+  xiuqi-requires: "scope-modeling summarize-job pipeline-finish"
 ---
 
 # Morning Brief

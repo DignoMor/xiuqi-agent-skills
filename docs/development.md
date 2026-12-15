@@ -10,6 +10,7 @@ Branching and releases are in [version-control.md](version-control.md).
 | `external_tools/` | Guidance for the XP analysis tools |
 | `main_workflow/` | Xiuqi's workflow for planning, implementing, and auditing analyses |
 | `slide_skills/` | Local HTML and native Google Slides authoring |
+| `portable_skills/` | Skills designed for ChatGPT Work and CLI agents without a preconfigured workspace |
 | `experimental/` | Work-in-progress skills and skills that depend on private tools, installed like the others (see [experimental/README.md](../experimental/README.md)) |
 
 Installed skill names must be unique across all groups.
@@ -19,6 +20,63 @@ Every skill has `SKILL.md` and `agents/openai.yaml`. A skill that sets
 `.claude-plugin/plugin.json` lists every skill in the repository, so a plain
 `npx skills add` installs all of them; add or remove entries there when skills
 change.
+
+## Portable skill requirements
+
+A skill belongs in `portable_skills/` if a user can start a fresh conversation
+in ChatGPT Work or a CLI agent, supply the source material and get a useful
+result with only that skill installed. The directory identifies the category.
+These rules apply to the skill's instructions and bundled resources.
+
+1. **Start from the current request.** Describe the task in plain language.
+   Make the same request work regardless of the host's invocation syntax.
+   Keep essential instructions in the skill itself. A host may omit UI
+   prompts, repository instructions, saved preferences and prior conversations.
+2. **Make inputs explicit.** Accept relevant inputs as pasted content,
+   attachments or accessible resources. If an input is missing or unreadable,
+   identify the gap and request only what is needed. Avoid requiring a local
+   path when the user has already supplied usable content.
+3. **Keep the skill self-contained.** Bundle required templates, examples and
+   references within the skill and resolve them relative to the skill root.
+   Do not require another installed skill, a repository checkout, workspace
+   setup, private configuration or a particular working directory. Declare
+   optional skill integrations using the dependency conventions below.
+4. **Specify capabilities by task.** Say which operations need extra
+   capabilities, such as reading figure panels or writing a presentation.
+   Shell commands, scripts, named connectors and host-specific tools may
+   implement those operations. Keep a useful path available without them.
+   If the task fundamentally requires a specific runtime or private service,
+   choose another category.
+5. **Define the fallback and its limits.** For each capability that may be
+   unavailable, describe what the user still receives and what remains
+   incomplete. Preserve the requested format when supported. If evidence is
+   missing, limit conclusions to what can be verified. If export fails, label
+   the inline draft and identify the unsaved work.
+6. **Verify delivery.** Return results through a channel the user can access.
+   Check saved content when the host permits it. Distinguish a successful
+   save from a verified rendering and report checks that could not be run.
+   Keep private source material and session-specific defaults out of the
+   distributed skill.
+
+### Portability review
+
+For each new or changed portable skill, check these cases with a small,
+non-sensitive example. Record which checks were run and which were reviewed
+from the instructions. Installation checks alone establish only discovery
+and packaging.
+
+| Case | Expected behavior |
+| --- | --- |
+| Install the skill alone outside the repository | All required resources resolve without sibling skills or workspace setup. |
+| Start fresh with a plain-language request and pasted input | The skill produces the core result without a shell, connector or prior conversation. |
+| Omit a necessary input or make it unreadable | The skill identifies the missing evidence and avoids invented details. |
+| Request an artifact with export unavailable | The user receives a clearly labeled fallback and knows what remains unsaved. |
+| Use a host with the required artifact tools | The skill delivers the requested artifact and reports what it verified. |
+
+For example, a journal-club request with readable text but no panel images
+can yield a draft that marks missing panels. Meeting notes from an undated
+transcript should preserve relative deadlines even when document export
+is unavailable.
 
 ## Skill metadata
 
@@ -30,22 +88,23 @@ Codex and must not contradict it.
 
 ### Skill dependencies
 
+Use the `xiuqi-*` prefix for repository-specific metadata keys.
 Declare direct dependencies in the consuming skill's frontmatter. These
 repository conventions use the [Agent Skills metadata field](https://agentskills.io/specification#metadata-field).
 They apply across harnesses and leave installation and invocation unchanged.
 
 ```yaml
 metadata:
-  xp-requires: "scope-modeling xiuqi-engineering-guide"
-  xp-requires-alignment-readiness: "align-to-plan"
-  xp-requires-plan-approval: "audit-scope"
-  xp-optional-final-audit: "audit-scope"
+  xiuqi-requires: "scope-modeling xiuqi-engineering-guide"
+  xiuqi-requires-alignment-readiness: "align-to-plan"
+  xiuqi-requires-plan-approval: "audit-scope"
+  xiuqi-optional-final-audit: "audit-scope"
 ```
 
-- Use `xp-requires` for skills needed throughout the workflow and
-  `xp-requires-<stage>` for a specific mode or stage. A stage can require
+- Use `xiuqi-requires` for skills needed throughout the workflow and
+  `xiuqi-requires-<stage>` for a specific mode or stage. A stage can require
   another skill's instructions without invoking it.
-- Use `xp-optional` or `xp-optional-<stage>` when the workflow defines a
+- Use `xiuqi-optional` or `xiuqi-optional-<stage>` when the workflow defines a
   fallback that still produces its deliverable.
 - Count skills the workflow loads, invokes or consults directly. Omit
   routing suggestions, later user invocations, tools listed in templates

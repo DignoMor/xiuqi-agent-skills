@@ -2,9 +2,9 @@
 name: improve-scope
 description: Diagnose a pipeline scope, migrate legacy Git and outdated plans, propose simpler data flow, or review stale outputs for cleanup.
 metadata:
-  xp-requires-diagnosis: "scope-modeling xiuqi-engineering-guide"
-  xp-requires-migration: "scope-modeling xiuqi-engineering-guide am-i-crazy"
-  xp-requires-data-flow: "scope-modeling xiuqi-engineering-guide"
+  xiuqi-requires-diagnosis: "scope-modeling xiuqi-engineering-guide"
+  xiuqi-requires-migration: "scope-modeling xiuqi-engineering-guide am-i-crazy"
+  xiuqi-requires-data-flow: "scope-modeling xiuqi-engineering-guide"
 ---
 
 # Improve Scope
