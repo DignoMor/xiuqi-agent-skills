@@ -35,12 +35,24 @@ preserves unrelated staged and unstaged changes.
 | Alignment | template `.sh`, `lists/`, job generator, standalone Bash, data setup records | one-line imperative | None | `/align-to-plan` |
 | Migration | flattened subscope files, frontmatter, removed `.gitmodules` | `Migrate <top_level_scope> to a single repository` | Confirm each destructive step | `/improve-scope migrate` |
 
-The PLAN gate is the only human approval in the commit flow, and it comes
-before the plans are written: `/am-i-crazy` then commits and reports the
-PLAN diff without waiting. `/align-to-plan`
-produces implementation and alignment commits in one invocation without
-further approval. Serialize commit phases of parallel workers, since they share
-the repository.
+After PLAN approval, `/am-i-crazy` commits and reports the PLAN diff without
+waiting for diff approval. `/align-to-plan` produces implementation and
+alignment commits in one invocation without further approval. Serialize commit
+phases of parallel workers, since they share the repository.
+
+## When the user accepts results
+
+Check status and inspect both staged and unstaged changes in the top-level
+repository. Commit any remaining Git-managed changes from the accepted work
+without a separate request. Keep existing commit schedules and approval gates.
+If the work is already committed, report the existing hashes.
+
+Review each proposed commit. Isolate the accepted edits in shared files and
+preserve unrelated edits and their staging state. If you cannot safely separate
+edits or a required gate is unmet, report what remains and why.
+
+Report the commit hashes and any push failure. Follow the local origin rule
+above. Acceptance alone does not authorize other pushes, pull requests, or merges.
 
 ## Ignore rules
 
