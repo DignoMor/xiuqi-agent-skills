@@ -23,6 +23,15 @@ lists them all in one place. For the two version-controlled handoff documents, s
 
 Planning continues in one conversation through interface decisions and specification commits. Alignment delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. Resume run monitoring with `/summarize-job`. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
 
+## Portable skills
+
+These skills work independently of workspace setup.
+
+| Skill | Use |
+| --- | --- |
+| `/jc` | Create one journal-club deck per paper, explain figures or edit rehearsal notes |
+| `/scientific-meeting-notes` | Turn discussion records into decisions, actions, open questions and scientific rationale |
+
 ## Slide artifact locations
 
 The [scope-modeling artifact lock contract](../main_workflow/scope-modeling/SCOPE_MODEL.md#artifact-lock)
