@@ -12,6 +12,15 @@ metadata:
 Use the named scope or one already settled in conversation. Ask only if the
 target is ambiguous. Accept mode names or clear requests in ordinary language.
 
+## Review handoffs during diagnosis and simplification
+
+Use only active PLANs and specifications to compare producer outputs with
+consumer input requirements. Flag any disagreement among these documents.
+When they agree, treat the handoff as consistent even if
+the workflow still reads an old input. Leave implementation gaps and
+verification of alignment results to `/align-to-plan`. Never list pending
+alignment work as a prerequisite for alignment.
+
 ## Diagnose by default
 
 For `/improve-scope <scope>` without a requested action, inspect the scope
