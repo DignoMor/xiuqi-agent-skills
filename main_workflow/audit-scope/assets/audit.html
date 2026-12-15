@@ -147,7 +147,7 @@
       border-radius: 0.55rem;
     }
 
-    .flow-graph svg { display: block; width: 100%; min-width: 54rem; }
+    .flow-graph svg { display: block; width: 100%; min-width: var(--flow-width, 62rem); }
     .flow-graph a { cursor: pointer; }
     .flow-graph a:focus-visible { filter: drop-shadow(0 0 3px #547f6d); }
     .flow-graph .edge-target { fill: none; stroke: transparent; stroke-width: 17; }
@@ -164,6 +164,7 @@
     .flow-graph .flow-node rect { fill: #f7faf8; stroke: #9bb2a7; stroke-width: 1.2; }
     .flow-graph .flow-node.step rect { fill: #e3f2eb; stroke: #547f6d; stroke-width: 1.4; }
     .flow-graph text { pointer-events: none; }
+    .flow-graph .flow-node.external rect { fill: #eff1f3; stroke: #87989f; }
     .flow-graph .node-title { fill: #203d34; font-size: 15px; font-weight: 720; }
     .flow-graph .node-role { fill: #435950; font-size: 12px; }
     .flow-graph .flow-edge:focus-visible .edge-line,
@@ -214,6 +215,7 @@
         </section>
         <section id="flow" aria-labelledby="flow-title">
           <h2 id="flow-title">Data flow</h2>
+          <div class="flow-graph"><!-- AUDIT_GRAPH --></div>
           <!-- AUDIT_FLOW -->
         </section>
         <section id="glossary" aria-labelledby="glossary-title">
