@@ -32,9 +32,9 @@ meaning of “both reviews” as simplify and cleanup.
 2. `/improve-scope simplify <scope>` — [Review data flow](references/dataflow.md)
    and hand the chosen proposal to `/am-i-crazy`. Leave the scope and Git
    untouched apart from the review's own option files.
-3. `/improve-scope cleanup <scope>` — [Review stale items](references/cleanup.md).
+3. `/improve-scope cleanup <scope>` — [Review stale items in batches](references/cleanup.md).
    Reuse confirmed deliverables and dependencies from simplification. Delete
-   only items the user explicitly selects.
+   only entries the user explicitly approves for removal by batch or exception.
 
 If a review encounters a migration prerequisite, report it and recommend
 the migration command. Do not expand a review into an unrequested migration.
