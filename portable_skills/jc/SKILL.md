@@ -20,6 +20,11 @@ require visual inspection. Leave labeled spaces for missing images in a deck.
 - When the user invokes JC with papers and gives no narrower request, create
   **one complete slide deck per paper**. A combined talk or a selected subset
   takes precedence when requested. Pause for review only if asked.
+- For new decks, honor the user's requested format. Otherwise, prefer a
+  downloadable PowerPoint (.pptx) when you can reopen it and edit individual
+  slides and their speaker notes without changing other slides. If that
+  is not possible, prefer another format you can edit slide by slide,
+  such as a ChatGPT Space presentation, when available.
 - For a reading question, answer it first. For a section summary, follow the
   paper's organization. Neither request implies a new deck.
 - For rehearsal edits, locate the current slides by title and content before
