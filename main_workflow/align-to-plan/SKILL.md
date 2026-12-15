@@ -6,11 +6,11 @@ description: >-
   and automatically repair and resubmit within the agreed contracts.
 disable-model-invocation: true
 metadata:
-  xp-requires: "scope-modeling"
-  xp-requires-implementation: "xiuqi-engineering-guide"
-  xp-requires-leaf-alignment: "leaf-plan-alignment xp-pipeline-tools"
-  xp-requires-jobs: "xp-pipeline-tools pipeline-finish"
-  xp-requires-contract-gap: "am-i-crazy"
+  xiuqi-requires: "scope-modeling"
+  xiuqi-requires-implementation: "xiuqi-engineering-guide"
+  xiuqi-requires-leaf-alignment: "leaf-plan-alignment xp-pipeline-tools"
+  xiuqi-requires-jobs: "xp-pipeline-tools pipeline-finish"
+  xiuqi-requires-contract-gap: "am-i-crazy"
 ---
 
 # Align to Plan

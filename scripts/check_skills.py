@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GROUPS = ("main_workflow", "external_tools", "experimental", "slide_skills")
+GROUPS = ("main_workflow", "external_tools", "experimental", "slide_skills", "portable_skills")
 PLUGIN_JSON = ".claude-plugin/plugin.json"
 
 # `/<name>` tokens in backticks that are allowed although no skill in this
@@ -231,16 +231,16 @@ def check_dependencies(skill_md, names):
             continue
         if not line[0].isspace():
             in_metadata = line.rstrip() == "metadata:"
-        if not re.match(r"^\s*xp-(?:requires|optional)[^\s:]*\s*:", line):
+        if not re.match(r"^\s*(?:xiuqi|xp)-(?:requires|optional)[^\s:]*\s*:", line):
             continue
         where = f"{rel(skill_md)}:{number}"
         field = re.fullmatch(
-            r'  (xp-(?:requires|optional)(?:-[a-z0-9]+)*): "([a-z0-9-]+(?: [a-z0-9-]+)*)"',
+            r'  (xiuqi-(?:requires|optional)(?:-[a-z0-9]+)*): "([a-z0-9-]+(?: [a-z0-9-]+)*)"',
             line.rstrip(),
         )
         if not in_metadata or not field:
             report(where, 'invalid dependency field, expected metadata entry like '
-                          '  xp-requires: "skill-name"')
+                          '  xiuqi-requires: "skill-name"')
             continue
         key, value = field.groups()
         if key in keys:

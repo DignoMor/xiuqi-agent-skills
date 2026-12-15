@@ -10,6 +10,7 @@ Branching and releases are in [version-control.md](version-control.md).
 | `external_tools/` | Guidance for the XP analysis tools |
 | `main_workflow/` | Xiuqi's workflow for planning, implementing, and auditing analyses |
 | `slide_skills/` | Local HTML and native Google Slides authoring |
+| `portable_skills/` | Skills designed for ChatGPT Work and CLI agents without a preconfigured workspace |
 | `experimental/` | Work-in-progress skills and skills that depend on private tools, installed like the others (see [experimental/README.md](../experimental/README.md)) |
 
 Installed skill names must be unique across all groups.
@@ -30,22 +31,23 @@ Codex and must not contradict it.
 
 ### Skill dependencies
 
+Use the `xiuqi-*` prefix for repository-specific metadata keys.
 Declare direct dependencies in the consuming skill's frontmatter. These
 repository conventions use the [Agent Skills metadata field](https://agentskills.io/specification#metadata-field).
 They apply across harnesses and leave installation and invocation unchanged.
 
 ```yaml
 metadata:
-  xp-requires: "scope-modeling xiuqi-engineering-guide"
-  xp-requires-alignment-readiness: "align-to-plan"
-  xp-requires-plan-approval: "audit-scope"
-  xp-optional-final-audit: "audit-scope"
+  xiuqi-requires: "scope-modeling xiuqi-engineering-guide"
+  xiuqi-requires-alignment-readiness: "align-to-plan"
+  xiuqi-requires-plan-approval: "audit-scope"
+  xiuqi-optional-final-audit: "audit-scope"
 ```
 
-- Use `xp-requires` for skills needed throughout the workflow and
-  `xp-requires-<stage>` for a specific mode or stage. A stage can require
+- Use `xiuqi-requires` for skills needed throughout the workflow and
+  `xiuqi-requires-<stage>` for a specific mode or stage. A stage can require
   another skill's instructions without invoking it.
-- Use `xp-optional` or `xp-optional-<stage>` when the workflow defines a
+- Use `xiuqi-optional` or `xiuqi-optional-<stage>` when the workflow defines a
   fallback that still produces its deliverable.
 - Count skills the workflow loads, invokes or consults directly. Omit
   routing suggestions, later user invocations, tools listed in templates

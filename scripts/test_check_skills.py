@@ -41,6 +41,12 @@ class CheckerTests(unittest.TestCase):
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
         return subprocess.run([sys.executable, self.checker], capture_output=True, text=True)
 
+    def test_portable_skill_can_be_a_dependency(self):
+        self.add_skill("portable_skills/reader")
+        self.write_manifest(self.paths + ["portable_skills/reader"])
+        result = self.check('metadata:\n  xiuqi-requires: "reader"\n')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_duplicate_installed_name_across_groups(self):
         self.add_skill("experimental/consumer")
         self.write_manifest(self.paths + ["experimental/consumer"])
@@ -61,25 +67,26 @@ class CheckerTests(unittest.TestCase):
             self.assertIn(f"{name}:2: `/missing` is not a skill", result.stdout)
 
     def test_dependency_must_be_an_installed_skill_name(self):
-        result = self.check('metadata:\n  xp-requires-html: "first absent"\n')
+        result = self.check('metadata:\n  xiuqi-requires-html: "first absent"\n')
         self.assertEqual(result.returncode, 1)
         self.assertIn("unknown dependency `absent`", result.stdout)
 
     def test_dependency_lists_have_no_self_or_repeated_names(self):
-        result = self.check('metadata:\n  xp-optional: "consumer first first"\n')
+        result = self.check('metadata:\n  xiuqi-optional: "consumer first first"\n')
         self.assertEqual(result.returncode, 1)
         self.assertIn("self-dependency", result.stdout)
         self.assertIn("duplicate dependency `first`", result.stdout)
 
     def test_dependency_fields_require_flat_metadata_and_quoted_lists(self):
         for declaration in [
-            'xp-requires: "first"\n',
-            'metadata:\n  xp-requires: ""\n',
-            'metadata:\n  xp-requires: first\n',
-            'metadata:\n  xp-requires: [first]\n',
-            'metadata:\n  xp-requires:\n    html: first\n',
-            'metadata:\n  xp-requires-: "first"\n',
-            'metadata:\n  xp-requires: "first"\n  xp-requires: "second"\n',
+            'metadata:\n  xp-requires: "first"\n',
+            'xiuqi-requires: "first"\n',
+            'metadata:\n  xiuqi-requires: ""\n',
+            'metadata:\n  xiuqi-requires: first\n',
+            'metadata:\n  xiuqi-requires: [first]\n',
+            'metadata:\n  xiuqi-requires:\n    html: first\n',
+            'metadata:\n  xiuqi-requires-: "first"\n',
+            'metadata:\n  xiuqi-requires: "first"\n  xiuqi-requires: "second"\n',
         ]:
             with self.subTest(declaration=declaration):
                 result = self.check(declaration)
@@ -88,9 +95,9 @@ class CheckerTests(unittest.TestCase):
 
     def test_valid_metadata_ignores_unrelated_fields_and_prose(self):
         result = self.check(
-            'compatibility: >-\n  xp-requires is a metadata key.\n'
-            'metadata:\n  author: Example\n  xp-requires: "first"\n'
-            '  xp-requires-slide-test: "second"\n  xp-optional-audit: "second"\n'
+            'compatibility: >-\n  xiuqi-requires is a metadata key.\n'
+            'metadata:\n  author: Example\n  xiuqi-requires: "first"\n'
+            '  xiuqi-requires-slide-test: "second"\n  xiuqi-optional-audit: "second"\n'
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 

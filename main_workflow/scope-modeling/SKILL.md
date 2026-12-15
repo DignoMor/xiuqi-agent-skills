@@ -7,9 +7,9 @@ description: >-
   discussion involves those concepts, or to set or switch a scope's Git origin
   to a local bare repository or a remote Git URL.
 metadata:
-  xp-requires-analysis-runs: "xiuqi-engineering-guide"
-  xp-requires-local-programs: "xiuqi-engineering-guide"
-  xp-requires-run-verdicts: "pipeline-finish"
+  xiuqi-requires-analysis-runs: "xiuqi-engineering-guide"
+  xiuqi-requires-local-programs: "xiuqi-engineering-guide"
+  xiuqi-requires-run-verdicts: "pipeline-finish"
 ---
 
 # Scope Modeling
