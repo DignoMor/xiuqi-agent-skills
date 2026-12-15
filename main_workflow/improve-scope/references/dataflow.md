@@ -47,9 +47,9 @@ intermediate scope pass through files it does not use.
    sidecars, and every other PLAN under the top-level scope that hands data to
    or receives data from that tree. Build one edge list: producer, consumer,
    artifacts, handoff contract, and readiness condition. Record each scope's
-   purpose, ordered actions, and role as raw data, summary, or neither. Use
-   workflow sources only to test what the PLANs state. Keep contradictions and
-   `OPEN:` handoffs as findings to carry forward; do not repair them.
+   purpose, ordered actions, and role as raw data, summary, or neither. Apply
+   the handoff review in `/improve-scope`. Carry forward contradictions and
+   `OPEN:` handoffs as findings without repairing them.
    Done when: every scope and every edge in the tree has one evidence-backed
    entry.
 
