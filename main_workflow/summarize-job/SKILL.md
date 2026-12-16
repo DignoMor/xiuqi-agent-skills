@@ -13,8 +13,9 @@ metadata:
 Read-only audit of a pipeline **scope**. Load
 `/scope-modeling` for scope ownership and artifact
 contracts, and `/pipeline-finish` for completion
-evidence and run verdicts. This is also the resume point for detached alignment
-runs; the user need not confirm that jobs finished.
+evidence and run verdicts. Monitor detached runs without waiting for user
+confirmation that jobs finished. Direct the user to `/align-to-plan <scope>`
+to resume execution.
 
 ## Steps
 
@@ -52,7 +53,11 @@ runs; the user need not confirm that jobs finished.
    Done when: every script has a verdict — green, green with warning, queued,
    running, failed, or a concrete inconsistency/uncertainty — with none skipped.
 
-5. **Report.** Present the substep tree and per-leaf / per-script status.
+5. **Report.** Compare the audited work with required PLAN outcomes. List
+   unsubmitted work, pending reviews and outcomes without a matching script
+   or verified result under warnings. Report the scope as incomplete while
+   any requirement remains outstanding, even if every script is green.
+   Present the substep tree and per-leaf / per-script status.
    Done when: the report follows the template below and covers the full tree
    from step 2 with every audit verdict from step 4.
 

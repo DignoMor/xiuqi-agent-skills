@@ -70,6 +70,14 @@ Job generation also requires `/xp-pipeline-tools`.
    Build the dependency graph and resolve cycles, missing ownership, and parent
    topology inconsistencies before dispatching affected work. Hold the whole scope if the graph cannot establish which leaves are independent.
 
+   List each required outcome from the requested PLAN tree, including parent
+   handoffs, reviews and independent checks. For each, track its prerequisites,
+   required evidence and current state in the session. Keep distinct outcomes
+   separate even when they share a leaf or job. Distinguish work that must
+   preserve existing results from work that requires a fresh run. On resume,
+   rebuild this list from current contracts, records and outputs. Revisit
+   pending decisions immediately using step 5.
+
 2. **Coordinate implementation and verify readiness.** For each `Ready`
    contract, run the [implementation procedure](references/implementation.md).
    Implement producers before consumers that depend on their code. Parallelize
@@ -125,9 +133,18 @@ Job generation also requires `/xp-pipeline-tools`.
    recurs without new evidence or a viable repair, report the attempted fixes
    and blocker. Hold dependent units until the repair passes.
 
-5. **Generate and submit jobs for ready branches.** Use `/xp-pipeline-tools` and
-   follow the workspace job rule for the job generator, submission,
-   dependency edges, and job records. Run each eligible leaf's job generator
+5. **Generate and submit jobs for ready branches.** Before advancing past
+   each decision or review, check the PLAN for its owner and required evidence.
+   Reuse approval only while it applies to the current inputs.
+   Apply an agreed rule within its stated limits. When a user decision is due,
+   gather the required evidence as soon as it exists, present a concrete
+   recommendation with any shortfalls and ask for that decision. If evidence
+   is missing, identify its producer. Hold only affected work and its consumers.
+   Keep later reviews separate. Resolve required revisions and verify approval
+   of the current results before releasing dependent work.
+
+   Use `/xp-pipeline-tools` and follow the workspace job rule for generation,
+   submission, dependency edges, and job records. Run each eligible leaf's job generator
    on every alignment pass, including unchanged leaves, and inspect expanded
    jobs and log paths. Route generation
    or expanded-job validation errors through the same leaf repair loop,
@@ -138,7 +155,9 @@ Job generation also requires `/xp-pipeline-tools`.
    `/pipeline-finish` to determine the fresh-run set
    independently of structural alignment. Reuse green results only when still
    valid; include consumers invalidated by planned upstream reruns. Account for
-   queued/running attempts before creating duplicate submissions.
+   queued/running attempts before creating duplicate submissions. Map jobs
+   back to the outcome list. For any uncovered requirement, perform authorized
+   work or identify the blocker, even on structurally aligned leaves.
 
    Report exact data setup changes, jobs, and dependency edges as a progress update
    and proceed automatically under the invocation authorization. Complete required
@@ -195,8 +214,21 @@ Job generation also requires `/xp-pipeline-tools`.
    that branch. Report unavailable external prerequisites as blockers for the affected branches.
    Continue checking independent jobs while affected branches are blocked.
 
-   Hand off scope-grouped changes, job IDs and states, dependency edges, log
-   locations, repairs, blockers, and `/summarize-job <scope>`. Running jobs satisfy
-   this initial check; report them as running and end without waiting for full
-   completion. Include pending or unknown states and disclose any local review passes
-   by contract and axis, with the reason for each fallback.
+7. **Reconcile every planned outcome before handing off.** Match each item
+   from step 1 to verified results or a specific outstanding state, including
+   work never submitted. For reused results, explain why they remain valid.
+   Revisit step 5 as soon as decision evidence arrives. Repeat steps 5–6
+   for newly eligible work. Preserve verified independent results on retry.
+   Continue independent checks while decisions are pending.
+
+   Report the scope **complete** only when current evidence verifies
+   every required outcome and review. Otherwise lead with **incomplete**. The ten-minute
+   check permits handoff while jobs run. For each outstanding item, give its
+   state, missing evidence or decision, next action, trigger and who resumes.
+   Unless active follow-up is arranged, tell the user when to invoke
+   `/align-to-plan <scope>` to resume execution. Offer `/summarize-job <scope>`
+   for read-only monitoring.
+
+   Group changes, job IDs and states, dependency edges, log locations, repairs
+   and blockers by scope. Disclose local review passes by contract and axis,
+   with the reason for each fallback.

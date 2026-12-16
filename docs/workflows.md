@@ -21,7 +21,7 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Create or revise native Google Slides | `/google-slide-deck` | Editable Google Slides presentation |
 | Review the results of a finished run | `/present-results <results-folder>` | Workspace-selected slide host with reproducible figures |
 
-Planning continues in one conversation through interface decisions and specification commits. Alignment delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. Resume run monitoring with `/summarize-job`. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
+Planning continues in one conversation through interface decisions and specification commits. Alignment delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. The ten-minute check can end with an incomplete scope. Use `/summarize-job <scope>` to monitor runs and `/align-to-plan <scope>` to resume execution when evidence or approvals arrive. Completion requires verification of every planned outcome and review. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
 
 ## Portable skills
 

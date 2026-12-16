@@ -64,6 +64,13 @@ to resolve concrete output and dependency paths; when contracts are missing,
 report that gap and identify any outputs inferred from scripts. Optional
 products do not affect the verdict.
 
+Verify that each required product belongs to the selected run and intended
+inputs. Check contract changes even when dimensions match. Use evidence such
+as a run manifest, recorded input identities or content checks linking a
+report to its source. When a fresh result is required, an old product at the
+expected path cannot satisfy it. Report uncertain provenance as inconclusive
+under either marker or fallback checks.
+
 A successful marker plus passing deliverable and dependency checks is **green**.
 Dependencies must exist and must not have changed after the recorded finish.
 Outputs may have been written well before completion: do not require their

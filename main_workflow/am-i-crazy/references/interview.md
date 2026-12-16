@@ -40,6 +40,15 @@ prerequisite, so only the questions downstream of it wait for the sub-agent to
 report; ask the rest of the frontier now. The _decisions_ are the user's: put
 each to them and wait.
 
-The interview is done when the frontier is empty: every branch of the design
-tree visited, nothing left silently assumed. Do not move on to plan writing
-until the user confirms you have reached a shared understanding.
+Trace each requested outcome to the decisions needed to deliver it. When a
+decision depends on future results, ask now for a rule that determines the
+action from those results, including what to do if evidence or capacity falls
+short. Test the rule on a shortage. If the user needs the actual results to
+decide, obtain them within existing authorization and settle the choice with
+the user. If unavailable, identify the prerequisite work and keep the affected
+outcome blocked. Record any required human review separately, with its reviewer,
+evidence and the work that must wait.
+
+The interview is done when every branch of the design tree has a decision,
+an agreed rule or an explicit blocker. Move on to plan writing only when
+the user confirms you have reached a shared understanding.
