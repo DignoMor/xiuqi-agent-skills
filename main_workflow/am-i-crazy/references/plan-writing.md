@@ -93,7 +93,8 @@ commit in step 8, and the specification stage without further approval.
    Write `None` under **Open questions** when the last question closes.
    Implementation behavior alone cannot establish human approval. For each
    affected question still open, retain its owner and any step that must wait.
-   Leave them uncommitted until step 8.
+   Put agreed decision rules and required reviews in the owning workflow.
+   PLAN approval leaves those reviews pending. Leave edits uncommitted until step 8.
    Write only plans whose content changes; preserve unchanged files. Give every
    plan the frontmatter naming the top-level scope, its role, and
    `plan_contract: 3`. When a plan to be written still uses the earlier layout,
@@ -222,9 +223,12 @@ commit in step 8, and the specification stage without further approval.
 
     Resolve planning gaps within the existing planning and approval rules, then
     recheck affected branches. Report ready leaves and blocked leaves, including
-    downstream consumers. For each blocker give the path, reason, and next
-    action. If the graph cannot establish independence, hold the requested
-    scope. When any branch is ready, give the actual `/align-to-plan <scope>`
+    downstream consumers. Check decisions inherited from parent PLANs even
+    when all scripts are ready. An unresolved required choice blocks readiness
+    for that outcome and the full scope. For each blocker or future review,
+    give the PLAN path, affected work, reason, evidence needed, owner and next action.
+    If the graph cannot establish independence, hold the requested scope.
+    When any branch is ready, give the actual `/align-to-plan <scope>`
     invocation and identify which branches it can start. Alignment verifies
     runtime prerequisites and acceptance evidence on entry. End with the
     handoff; the user invokes alignment separately.
