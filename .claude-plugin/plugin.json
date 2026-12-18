@@ -1,6 +1,6 @@
 {
   "name": "xiuqi-agent-skills",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "Skills for planning, implementing, integrating, and auditing analyses, plus guidance for the XP analysis tools.",
   "author": {
     "name": "Xiuqi Pan"
