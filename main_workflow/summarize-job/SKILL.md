@@ -2,7 +2,7 @@
 name: summarize-job
 description: >-
   Audit a pipeline scope: build the recursive job tree, check leaf scripts for
-  finish status and outputs, report green or inconsistencies.
+  finish status and outputs, summarize overall and per-scope status.
 disable-model-invocation: true
 metadata:
   xiuqi-requires: "scope-modeling pipeline-finish"
@@ -14,8 +14,9 @@ Read-only audit of a pipeline **scope**. Load
 `/scope-modeling` for scope ownership and artifact
 contracts, and `/pipeline-finish` for completion
 evidence and run verdicts. Monitor detached runs without waiting for user
-confirmation that jobs finished. Direct the user to `/align-to-plan <scope>`
-to resume execution.
+confirmation that jobs finished. Keep the tree, verdicts and all evidence
+required by `/pipeline-finish` in the audit record. Apply the reporting
+rules below to what the user sees.
 
 ## Steps
 
@@ -42,40 +43,50 @@ to resume execution.
 
 4. **Audit each script.** For every script from step 3, check the selected run's
    current state and apply `/pipeline-finish` to its completion evidence,
-   required PLAN/spec deliverables, and dependencies. Report queued or running
-   jobs without waiting. Include QC plots and human-facing reports when required
+   required PLAN/spec deliverables, and dependencies. Record active states without
+   waiting. Include QC plots and human-facing reports when required
    by the PLAN; optional products do not affect green. Reuse a caller-supplied
    timestamped job record snapshot under `/pipeline-finish`. When none is
    supplied, collect job records in a batch for the selected runs and
    record the query, collection time, and coverage. Supplement the snapshot only
    for missing records, ambiguous attempts, or active states needing refresh;
-   include the evidence timestamps and any coverage gaps in the report.
+   include the evidence timestamps and any coverage gaps in the record.
    Done when: every script has a verdict — green, green with warning, queued,
    running, failed, or a concrete inconsistency/uncertainty — with none skipped.
 
-5. **Report.** Compare the audited work with required PLAN outcomes. List
-   unsubmitted work, pending reviews and outcomes without a matching script
-   or verified result under warnings. Report the scope as incomplete while
-   any requirement remains outstanding, even if every script is green.
-   Present the substep tree and per-leaf / per-script status.
-   Done when: the report follows the template below and covers the full tree
-   from step 2 with every audit verdict from step 4.
+5. **Check scope completeness.** Account for every required PLAN outcome,
+   including unsubmitted work, pending reviews and requirements without
+   a matching script or verified result. A scope with outstanding work is
+   incomplete even when every script is green.
 
-## Report template
+## Report
 
-```markdown
-# Job summary: <root scope>
+Show only the overall status followed by one status per audited scope,
+including the root. Identify scopes by unique scope paths. Group scripts
+under their owning scope.
 
-## Tree
-<root>/
-├── <step-or-job>/          [sidecar: .scratch/ …]   # optional note
-│   └── <leaf>/
-│       ├── <generated job>  ✅
-│       └── <generated job>  <inconsistency one-liner>
-└── …
-
-## Warnings and inconsistencies
-- <leaf>/<script>: <marker absent with passing sanity checks | running | failed | output missing/empty | stale dependency | …>
+```text
+Overall       🔴 Red
+study         🔴 Red
+study/import  🟢 Green
+study/fit     🔴 Red
+study/review  🟡 Yellow
 ```
 
-Use ✅ for green and ✅ ⚠️ for green with warning, always stating the warning.
+Take the worst status across each scope's own checks and child scopes,
+then across all scopes for the overall status. Apply these rules in order.
+
+- 🔴 Red for a failed or cancelled selected attempt, contradictory evidence or a
+  confirmed violation such as stale dependencies or missing required
+  outputs after completion.
+- 🟡 Yellow for queued, running or unsubmitted work, pending reviews,
+  warnings (including green with warning), or insufficient evidence.
+  An empty script list alone cannot establish success.
+- 🟢 Green when all required checks and outcomes are verified without warnings.
+
+When the user or calling workflow asks for detail, include the requested
+part of the record. A full report includes the tree, individual jobs,
+run labels, job IDs, verdicts and reasons, outstanding work, warnings,
+observation times, coverage gaps and supporting evidence. Include relevant
+timestamps and caveats with each detailed verdict. For resumption guidance,
+direct the user to `/align-to-plan <scope>`.
