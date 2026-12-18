@@ -49,16 +49,16 @@ attribute conflicting claims to their sources.
 
 ## Job status
 
-Reuse any applicable audit results supplied by the caller. For missing
-evidence, load `/summarize-job` by name and follow steps 1–4
-with the requested run selection and any caller-supplied job record snapshot.
-Render the job tree, job state, and per-script audit verdict on the same page.
-Include run labels, job IDs, observation times, warnings, and coverage gaps
-where available.
-Show queued and running jobs immediately. If some or all status evidence is
-unavailable, including when `/summarize-job` is missing, give the reason and
-still produce the page. If the audit found no job scripts, say so. For an
-explicit plan-only request, omit the job audit.
+For an explicit plan-only request, omit the job audit. Otherwise load
+`/summarize-job` and follow its full audit and Report rules for the selected
+runs. Reuse applicable caller results and job record snapshots, completing
+any missing checks. Render only the overall status and one labeled color
+per scope by default. Include details on the page only when requested.
+
+Still produce the page if `/summarize-job` is unavailable. Use verified
+caller statuses where available, mark uncovered scopes yellow and take the
+worst status overall (red, then yellow, then green). Explain unavailable
+checks in requested details.
 
 ## Dependency graph
 
