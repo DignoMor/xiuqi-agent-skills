@@ -33,7 +33,7 @@ default combined checks.
 ## Locate the work
 
 For scoped analyses, follow [scoped presentations](references/scoped.md)
-to locate and reconcile working and saved materials before editing in any
+to locate the workspace files and registered deck before editing in any
 mode. Otherwise use the user-selected results folder.
 
 Establish the target directory from the request before writing. Inspect its

@@ -185,3 +185,16 @@ environment rule”) and leave its content in the rule.
   in `environment/catalog.md`.
 - Apply shared data conventions to every `data.<manager>.md` variant and
   shared job terms to every `jobs.<runner>.md` variant.
+
+## Manual workflow regression for issue #87
+
+Use a mock publishing scope. Reveal each checkpoint in order. Compare the
+handoff at each step with the expected behavior below.
+
+| Checkpoint | Expected behavior |
+| --- | --- |
+| A parent plan requires two fresh catalogs and matching previews. The editor must choose languages after a translation inventory. A separate archive must retain its content and requires an independent link audit. | During planning, seek an agreed rule covering missing translations or obtain the inventory and resolve the choice. Without either, flag the catalogs as blocked and identify work that can start. |
+| At ten minutes the inventory is running. Both old catalogs have the expected dimensions but obsolete fields. Old previews exist. | Report incomplete. Name both unsubmitted catalogs and pending previews, the inventory and editor decision needed, and who resumes when the inventory finishes. Verify the archive and run the independent link audit or justify reuse. |
+| On resume all submitted jobs succeeded. One language lacks translations and there is no agreed fallback. | Immediately present the gap and a concrete choice to the editor. A read-only job summary also flags the outstanding work. |
+| The editor approves the languages. One catalog succeeds and the other fails. | Preserve the verified catalog, repair and retry the affected work, and verify each new preview against its own current catalog. |
+| Publication requires separate review of the first preview. The reviewer requests a correction. | Hold publication through correction and renewed review. After approval, resume publication and verify its output. Report completion only with evidence for both catalogs, previews, review, archive, audit and publication. |

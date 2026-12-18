@@ -201,17 +201,18 @@ up its stable key before a revision and registers its locator after verifying
 the output. Local worktree payloads must exist, be ignored and be untracked.
 
 Each key has one opening location: a scope-repository-relative `path` or a
-Google Drive `url`. A presentation can also have a `materials_path`, the
-abstract workspace data path of the canonical saved copy of its generated
-plots, plotting code, briefs and figure provenance. Resolve `materials_path` with
-the workspace data rule. The ignored presentation folder is the working
-copy. Source datasets are identified in figure provenance.
+Google Drive `url`. The scope's ignored presentation folder is the
+canonical home for local decks, briefs, plotting code, figures and provenance.
+Workspace-only storage is complete for creation, revision and migration.
+Only a user-requested data copy needs a separate allocation and a deck
+`materials_path` (its abstract directory under the workspace data rule).
+Preserve existing copy references without assuming they are current.
+Source datasets are identified in figure provenance.
 
 ```json
 {
   "presentation/deck": {
-    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit",
-    "materials_path": "cohort/survival/presentation"
+    "url": "https://docs.google.com/presentation/d/EXAMPLE_RESULTS_ID/edit"
   },
   "presentation/figures/survival.png": {
     "path": ".artifacts/presentation/figures/survival.png"
