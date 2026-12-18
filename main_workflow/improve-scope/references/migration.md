@@ -3,6 +3,10 @@
 Read the scope model and Git guide in `/scope-modeling` and Plan writing
 in `/xiuqi-engineering-guide`. Use the guide's minimal design rule.
 
+Apply the `/scope-modeling` artifact lock contract to presentations.
+Keep existing local paths and Slides links. Workspace-only presentations
+need no data allocation, copy or `materials_path` backfill.
+
 ## Migration-only overrides
 
 Only during migration, the following rules take precedence over the
