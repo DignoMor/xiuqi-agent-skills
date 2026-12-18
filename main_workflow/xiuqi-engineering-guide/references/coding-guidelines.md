@@ -7,6 +7,8 @@ review. Add, change, or retire a guideline here.
 - **Reusable interface.** Implement reusable computation with explicit paths
   and parameters, keeping run-specific values in the Bash caller, following
   [Python and Bash responsibilities](local-script-boundaries.md#python-and-bash-responsibilities).
+- **Explicit input files.** Have the Bash caller pass the path to each input
+  file. Avoid accepting a directory and inferring filenames inside the script.
 - **Resumable long jobs.** A long iterative job writes its results in small
   batches as it goes, so an interrupted run resumes from the completed batches
   instead of restarting and its progress is visible from the outputs or log
