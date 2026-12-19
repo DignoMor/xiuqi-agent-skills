@@ -31,7 +31,17 @@ After readback remove any untouched starter slide in the newly created file.
 On retry, look up the intended page ID before submitting creation requests.
 Use the saved deck's design for revisions.
 
-Read an existing presentation before editing. Match the requested changes to
+Read the current slides in presentation order before editing. Record page
+IDs and visible titles in a working outline. Prefer a populated TITLE or
+CENTERED_TITLE placeholder, then the template's `<pageId>_title` box, then
+a unique prominent heading confirmed by layout and rendered appearance.
+For ambiguous or untitled slides, track the page ID and position, preserve
+the slide and clarify only if the requested edit depends on the title.
+Keep saved drafts separate and resolve conflicting pending changes before
+applying them. Settle expected changes in the working outline before writing.
+Save an outline only for requested delivery or review.
+
+Match the requested changes to
 slide and element IDs, preserve unrelated edits and speaker notes, and use the
 read revision ID as a write precondition when available. On conflict or an
 interrupted batch, reread and apply only outstanding changes. Use native text
@@ -54,6 +64,6 @@ or duplicating a slide. Check every page for a single visible mark clear of
 content and page numbers.
 
 Read back the presentation by ID and compare slide order, text and figure
-elements against the outline. Inspect rendered slides for fit and legibility
+elements against the pre-write working outline. Inspect rendered slides for fit and legibility
 when available. Return the verified presentation URL and report any incomplete
 writes, missing figures or unavailable visual checks.

@@ -52,3 +52,7 @@ Otherwise omit the option to preserve any existing metadata.
 Reuse existing locators and preserve
 unrelated registrations. For brief-only and plots-only changes, register
 only the verified items and leave the deck entry unchanged.
+
+Register an outline only when explicitly saved and verified as a deliverable.
+Exclude temporary outlines from registration and data copies. Preserve prior
+outline registrations when revising only the deck.

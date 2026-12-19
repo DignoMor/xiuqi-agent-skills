@@ -1107,6 +1107,10 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
     if (outlineLoaded) { outlineText.focus(); return renderPreview(); }
     try {
       const res = await fetch('slide.md', { cache: 'no-store' });
+      if (res.status === 404) {
+        outlineStatus.textContent = 'No saved outline. Edit slide text directly or request an outline.';
+        return;
+      }
       if (!res.ok) throw new Error(res.status);
       outlineText.value = await res.text(); outlineText.disabled = false; outlineLoaded = true;
       outlineStatus.textContent = ''; outlineText.focus(); setVim(vimPref); renderPreview();

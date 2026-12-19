@@ -8,7 +8,7 @@ import argparse
 import sys
 
 
-TOP_LEVEL_FILES = {'plot.md', 'slide.md', 'render.sh', 'plot.py', 'index.html', 'serve.py', 'README.md'}
+TOP_LEVEL_FILES = {'plot.md', 'slide.md', 'slides.md', 'render.sh', 'plot.py', 'index.html', 'serve.py', 'README.md'}
 TOP_LEVEL_DIRECTORIES = {'figures', 'verification', 'verification-slides', 'snapshots'}  # snapshots/ is user-managed and never inspected
 PLOT_SCRIPT = re.compile(r'^plot_[A-Za-z0-9_]+\.py$')
 PROVENANCE = re.compile(r'^plot_[A-Za-z0-9_]+\.provenance\.json$')
@@ -103,7 +103,7 @@ def plot_errors(folder, *, require_scripts=False):
 
 
 def layout(folder, outline, google=False, *, slides_only=False):
-    required = ['slide.md', 'README.md']
+    required = ['README.md']
     if not google:
         required.extend(['index.html', 'serve.py'])
     if not slides_only:
@@ -140,12 +140,16 @@ if __name__ == '__main__':
         parser = argparse.ArgumentParser()
         parser.add_argument('--google', action='store_true')
         parser.add_argument('outline', type=Path)
+        parser.add_argument('--results-dir', type=Path, help='Local results folder (defaults to outline directory)')
         parser.add_argument('--slides-only', action='store_true')
         args = parser.parse_args()
         outline = args.outline
         if outline.name != 'slide.md' or not outline.is_file():
             parser.error('Supply an existing slide.md outline')
-        errors = layout(outline.parent, outline.read_text(), google=True, slides_only=args.slides_only)
+        folder = args.results_dir or outline.parent
+        if not folder.is_dir():
+            parser.error(f'Missing results folder: {folder}')
+        errors = layout(folder, outline.read_text(), google=True, slides_only=args.slides_only)
         if errors:
             raise SystemExit('\n'.join(errors))
         raise SystemExit(0)

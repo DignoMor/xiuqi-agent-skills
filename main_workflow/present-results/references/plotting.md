@@ -56,3 +56,9 @@ the environment or installation moves.
 
 For combined Google rendering, replace `--browser` with `--google` in the
 default validation arguments. Keep the plots-only branch intact.
+
+Use `bash render.sh --plots-only` for repeatable figure regeneration.
+For combined validation after assembly, use
+`bash render.sh --outline <working-slide.md-path>` before any plot arguments.
+Refresh older renderers that implicitly select a neighboring outline when
+updating the plot pipeline. Recheck embedded figures after rerunning plots.

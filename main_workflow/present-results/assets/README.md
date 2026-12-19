@@ -11,7 +11,7 @@ of the latest regeneration. State what changed since the previous version.]
 
 ## Reproduce
 
-[For plots only, put `--plots-only` immediately after the renderer path.
+[For repeatable figure generation, use the command below.
 For slides only, describe how to rebuild using supplied figures. Omit
 inapplicable commands and opening instructions.]
 
@@ -19,11 +19,11 @@ If the workspace data rule resolves paths through a tool, activate that
 tool's environment first. Then run:
 
 ```bash
-bash [full path]/render.sh
+bash [full path]/render.sh --plots-only
 ```
 
 `render.sh` resolves input paths at run time, runs `plot.py`, and runs the
-bundled validator. Per-plot provenance records sit beside their scripts.
+bundled plot checks. Rebuild slides separately to refresh embedded figures. Per-plot provenance records sit beside their scripts.
 
 ## Open
 

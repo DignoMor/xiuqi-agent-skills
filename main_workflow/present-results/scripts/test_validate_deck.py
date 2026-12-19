@@ -118,6 +118,31 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
         return result.stdout + result.stderr
 
+    def test_working_outline_is_independent_of_results_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'results'
+            folder.mkdir()
+            self.make_folder(folder)
+            saved = folder / 'slide.md'
+            working = Path(tmp) / 'slide.md'
+            saved.rename(working)
+            args = [working, '--results-dir', folder]
+            self.validate(*args)
+            self.assertFalse(saved.exists())
+            self.assertTrue((folder / 'verification/latest.json').exists())
+            self.assertFalse((working.parent / 'verification').exists())
+            saved.write_text('# Pending change')
+            self.validate(*args, '--google')
+            self.validate(*args, '--slides-only')
+            self.assertEqual(saved.read_text(), '# Pending change')
+            working.write_text('# Presentation title\n### Content slide title\n## Section title\n')
+            self.assertIn('order differ', self.validate(*args, success=False))
+            working.write_text(OUTLINE + 'Figure: missing.png')
+            for host in ([], ['--google']):
+                self.assertIn('missing.png', self.validate(*args, *host, success=False))
+            self.validate(*args, '--slides-only', '--output', folder / 'verification/run',
+                          success=False)
+
     def test_plots_only_requires_generated_outputs_without_deck(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

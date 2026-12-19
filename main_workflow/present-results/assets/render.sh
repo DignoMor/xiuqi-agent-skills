@@ -23,10 +23,15 @@ if ! "${python[@]}" -c 'import sys; open(sys.argv[1], "rb").close()' "$validator
 fi
 
 # Use --plots-only as the first argument to regenerate figures without a deck.
-validation=("$folder/slide.md" --browser)
 if [[ ${1:-} == --plots-only ]]; then
     validation=(--plots-only "$folder")
     shift
+elif [[ ${1:-} == --outline && -f ${2:-} ]]; then
+    validation=("$2" --results-dir "$folder" --browser)
+    shift 2
+else
+    echo "Choose --plots-only or --outline <path to working slide.md> before plot arguments." >&2
+    exit 2
 fi
 
 # Edit: pass resolved inputs explicitly, for example
