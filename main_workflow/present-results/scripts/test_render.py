@@ -34,10 +34,12 @@ class RenderTests(unittest.TestCase):
                 validator = self.root / location / 'present-results/scripts/validate_deck.py'
                 validator.parent.mkdir(parents=True)
                 validator.write_text('import sys; print("validate", *sys.argv[1:])')
-                result = self.render(validator)
+                outline = self.root / 'slide.md'
+                outline.touch()
+                result = self.render(validator, '--outline', outline)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(result.stdout.splitlines(), [
-                    'plot one input', f'validate {self.deck / "slide.md"} --browser'
+                    'plot one input', f'validate {outline} --results-dir {self.deck} --browser'
                 ])
 
     def test_plots_only_consumes_mode_before_forwarding_inputs(self):
@@ -48,6 +50,15 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(result.stdout.splitlines(), [
             'plot one input', f'validate --plots-only {self.deck}'
         ])
+
+    def test_no_implicit_use_of_stale_outline(self):
+        (self.deck / 'slide.md').touch()
+        validator = self.root / 'validator.py'
+        validator.touch()
+        result = self.render(validator)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('--outline', result.stderr)
+        self.assertEqual(result.stdout, '')
 
     def test_missing_validator_stops_before_plotting(self):
         result = self.render(self.root / 'missing.py')

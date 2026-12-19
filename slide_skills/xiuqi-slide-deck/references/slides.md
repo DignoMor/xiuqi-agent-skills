@@ -2,8 +2,7 @@
 
 ## Establish scope and context
 
-Before drafting content, establish the output directory containing `slide.md`
-and `index.html`, the deck's audience, and its purpose from the request and
+Before drafting content, establish the output directory for `index.html`, the deck's audience, and its purpose from the request and
 available context.
 
 Use supplied reports, data, and relevant project documentation to support
@@ -17,10 +16,12 @@ requires a corresponding user request.
 
 ## Collect the outline and evidence
 
-Read the user-selected `slide.md`, or the one in the requested output directory.
-If several files are plausible, ask which to use. If absent, draft one from the
-settled conversation; ask for the topic, audience, or source material only when
-those missing details prevent useful content creation.
+For revisions, read `main > section.slide` in document order from the
+current HTML. Read direct `h1` headings for title and section slides and
+`h2` for content. Preserve manual edits. Use saved drafts for compatible
+instructions and resolve conflicting pending edits before applying them.
+For a new deck, use the supplied outline or draft one from the source material.
+Settle the working outline before assembly for independent verification.
 
 An optional opening `---` metadata block holds deck-wide `audience`, `purpose`,
 `presenter`, and `date` fields. Keep slide-specific instructions beneath their
@@ -76,15 +77,14 @@ invent measurements or use illustrative graphics as experimental results.
 
 Resolve supplied images from the outline and source material. For a results
 deck, resolve each figure by its manifest filename under `figures/` beside the
-outline. Report missing or changed figure needs to the coordinator.
+deck. Report missing or changed figure needs to the coordinator.
 Inspect generated figures before embedding them, and check readability again
 inside the deck at both verification viewports and all footer visibility states.
 Cite the underlying evidence near each claim.
 
 ## Build with the fixed template
 
-Set the output path to `index.html` in the directory containing the selected
-`slide.md`. For a new deck, copy `assets/index.html` to that exact output path
+Set the output path to `index.html` in the selected output directory. For a new deck, copy `assets/index.html` to that exact output path
 and edit the copy; also copy `assets/serve.py` beside it unmodified. For an existing deck, preserve its local template edits and
 write the revised deck to that same output path. Read
 [references/verification.md](verification.md) for the versioned update
@@ -120,7 +120,7 @@ the browser loads at runtime; outline edits require updating the HTML.
 
 ## Verify and deliver
 
-Verify that the completed deck exists at the selected outline directory's
+Verify that the completed deck exists at the output directory's
 `index.html` and link to that file in the handoff.
 
 Read [references/verification.md](verification.md) and run the bundled
@@ -159,7 +159,7 @@ fits. Report which checks were run and which prior results were reused. Report
 any browser checks that could not be performed, and do not describe an unrendered
 deck as visually verified.
 
-Record the handoff in `README.md`, return links to the outline and deck, state
+Record the handoff in `README.md`, return the deck and any requested outline, state
 any missing evidence, and explain:
 
 - Open `index.html` directly in a browser to view or edit; Save then downloads a copy.
@@ -169,7 +169,7 @@ any missing evidence, and explain:
 - `index.html` is also a slide editor: click slide text to edit and use the toolbar
   and slide rail to add, duplicate, reorder, or delete slides. Save (Ctrl/Cmd+S)
   writes immediately; edits also autosave when served by `serve.py`.
-  Edit slide.md opens a full-screen workspace: the outline editor on the left (Vim
+  When a saved outline exists, Edit slide.md opens a full-screen workspace: the outline editor on the left (Vim
   keys optional via the Vim button: modes, motions, d/c/y operators, p, u, `/`, `:w`,
   `:q`) and slide.md rendered as Markdown on the right, split by a draggable divider.
   It autosaves `slide.md` through `serve.py`. The outline instructs the author;
@@ -179,8 +179,8 @@ any missing evidence, and explain:
   fills; images and SVG as PNG). Speaker notes are not exported.
 - ▶ Present runs the deck full screen; Esc exits.
 - Use arrow keys, Space, Home/End, or the Previous/Next buttons to navigate.
-- Edit the HTML content and CSS variables directly; use `slide.md` to control
-  the outline on subsequent revisions.
+- Edit the HTML content and CSS variables directly; use a saved outline to propose
+  changes for subsequent revisions.
 - To keep a record of a presented deck, print it to PDF from the browser and
   save it as `snapshots/YYYY-MM-DD_<label>.pdf`. The skill never modifies
   `snapshots/`.
