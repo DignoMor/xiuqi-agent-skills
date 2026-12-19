@@ -41,7 +41,7 @@ and where to join it. The main flow is:
 
 1. `/am-i-crazy` stress-tests the analysis, writes the PLANs, and commits
    local script API contracts.
-2. `/align-to-plan <scope>` implements the local script API contracts, integrates the
+2. `/align-to-plan <top-level-scope>` implements the local script API contracts, integrates the
    scope, and submits the jobs.
 3. `/present-results <results-folder>` builds a slide deck from the finished
    results.

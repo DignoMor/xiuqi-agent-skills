@@ -141,7 +141,7 @@ invocation policy, relative Markdown links and slash references. It exits
 non-zero and prints one line per problem.
 
 The checker recognizes backticked skill names such as `/scope-modeling`
-and invocations with arguments such as `/align-to-plan <scope>`. It scans
+and invocations with arguments such as `/align-to-plan <top-level-scope>`. It scans
 skill entry points, the repository README, top-level Markdown in `docs/`
 and tracked Markdown inside each skill, including references and templates.
 Stage new supporting documents before checking them locally.
