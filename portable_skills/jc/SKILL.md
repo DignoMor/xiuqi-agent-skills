@@ -56,62 +56,17 @@ Verify figure numbers and panel letters against the source. If a supplement
 or panel is missing, say which conclusion remains uncertain. Carry corrections
 into both slides and notes.
 
-## Build the talk
+## Draft or revise the presentation
 
-Open with the biological question, why it matters, what was unknown and
-what the paper contributes. Introduce the approach in that context.
-Cover every main figure by default, adding supplementary evidence as
-needed or requested. Close with conclusions and limitations. Give each
-slide a single purpose and default to a declarative title stating its
-point. Follow the user's design preferences.
+For a new deck or an inline deck draft, follow both guides in order.
+For revisions, read the guide for each part being changed and apply it
+only within the requested scope.
 
-Match each step in the argument to the panel the audience will see as
-they hear it. Moving from one example to a pattern across groups needs
-the cross-group evidence on screen. Give it a separate slide if necessary.
-Move the explanation with its panel or narrow the claim to what is shown.
-Clearly identify any supporting result mentioned only as background.
-
-Prefer original panels with legible labels and a paper, figure and panel
-citation. Preserve shared axes, legends and scale bars when cropping. Split
-crowded figures across slides. Use diagrams for workflows and comparisons,
-labeling any redraw explicitly. Never invent a missing panel.
-
-## Write the spoken talk
-
-Write speaker notes the presenter can deliver verbatim. Explain the science
-in complete sentences. Keep citations, stage directions and technical
-reminders separate. Add pauses or discussion questions when requested.
-
-Include personal opinions in new or revised notes only when the user
-explicitly supplies them, including during rehearsal. Ground scientific
-interpretations in the evidence and attribute the authors' views to them.
-
-- Begin each results slide with what the experiment needs to establish and
-  why the preceding evidence leaves that question open.
-- For each displayed panel, explain how the experiment was designed, which
-  groups and controls to compare and how to read the relevant axes, units
-  and visual keys. Explain shared features once. Before comparing panels,
-  spell out any change in what colors encode, what is measured, which
-  observations qualify or which groups are compared.
-- Walk through one concrete point or bar for each new calculation. For a
-  percentage, name the eligible denominator and the subset counted in the
-  numerator. Read out the value and its comparator using each group's own
-  denominator where applicable. For resampling, talk through one iteration
-  as reconstructed above, then explain what the repeats tell us.
-- Describe the visible result before interpreting it. State what the
-  comparison supports and what remains uncertain. Let the finding stand
-  or connect it to the next experiment in a statement. Use a spoken
-  transition question only when the next slide directly addresses it
-  with the same measure and comparison.
-
-In this fictional example, the second panel changes the denominator.
-
-> We started with 25 seeds in each group. On the left, blue marks the
-> seeds that sprouted, 20 in sunlight and 10 in shade. On the right,
-> we're following only those sprouts, and blue now means the plant
-> flowered. In sunlight, 15 of the 20 sprouts flowered, or 75 percent.
-> In shade, 5 of the 10 flowered, or 50 percent. So even among plants
-> that sprouted, a larger share flowered in sunlight.
+1. Before planning or revising slides, read the [slide guide](references/slides.md).
+   Choose the evidence for each slide and check that it will be legible.
+2. Before writing or revising notes, including rehearsal edits, read the
+   [speaker-note guide](references/speaker-notes.md). Write against the
+   actual slides or the planned panels in an inline draft.
 
 ## Edit a rehearsal
 
