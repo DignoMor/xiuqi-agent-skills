@@ -1,7 +1,7 @@
 # Implementation
 
-The coordinator runs this procedure for each contract, including standalone
-repairs. Assign only the worker task in step 2 to the implementer. The
+The coordinator runs this procedure for each implementation or repair
+during alignment. Assign only the worker task in step 2 to the implementer. The
 coordinator owns review scheduling, completion metadata and the commit.
 
 ## Steps
@@ -69,7 +69,6 @@ implementation and review.
    and results, review results, relevant source revisions and worktree state,
    runtime environment and dependency versions. Include the review method and
    any fallback reason for each axis.
-   For standalone use, report `/align-to-plan <scope>` as the next step.
    Alignment owns integration and the alignment commit.
 
 Done when: the specified behavior passes acceptance checks, review is complete,
@@ -80,8 +79,8 @@ committed together, with the task's paths clean.
 
 The coordinator uses the committed PLAN and local script API contract to
 decide whether the requested behavior is already defined. Hold affected
-work until required gaps or blockers are resolved. In scope mode, continue
-independent eligible branches.
+work until required gaps or blockers are resolved. Continue independent
+eligible branches.
 
 | Evidence | Action |
 | --- | --- |

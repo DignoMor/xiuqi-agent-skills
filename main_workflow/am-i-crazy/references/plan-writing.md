@@ -153,7 +153,7 @@ commit in step 8, and the specification stage without further approval.
      [interface decisions](interface-decisions.md) for consequential gaps, then continue to [specification](specification.md).
      The handoff supports interruption; it does not require a session break.
    - Committed, clean `Ready` spec consistent with the PLAN — remove a stale
-     grill handoff and route implementation through `/align-to-plan <scope>`
+     grill handoff and route implementation through `/align-to-plan <top-level-scope>`
      according to the final branch readiness check.
    - Committed, clean `Implemented` spec consistent with the PLAN — remove a
      stale grill handoff; no development session is needed.
@@ -201,7 +201,7 @@ commit in step 8, and the specification stage without further approval.
    contracts before dependent consumers and reuse decisions shared by scripts.
    Unresolved PLAN requirements block only the scripts that depend on them;
    preserve the uncommitted-spec boundary from step 7. A clean `Ready` spec
-   goes to `/align-to-plan <scope>` for delegated implementation when its branch is ready; an `Implemented` spec needs only alignment readiness verification.
+   goes to `/align-to-plan <top-level-scope>` for delegated implementation when its branch is ready; an `Implemented` spec needs only alignment readiness verification.
    If the user requested plans only, or work is interrupted or intentionally
    split into sessions, return the exact resume actions and scratch handoff paths.
    Done when: plans are committed and consistent, and eligible specification
@@ -228,7 +228,8 @@ commit in step 8, and the specification stage without further approval.
     for that outcome and the full scope. For each blocker or future review,
     give the PLAN path, affected work, reason, evidence needed, owner and next action.
     If the graph cannot establish independence, hold the requested scope.
-    When any branch is ready, give the actual `/align-to-plan <scope>`
-    invocation and identify which branches it can start. Alignment verifies
-    runtime prerequisites and acceptance evidence on entry. End with the
+    When any branch is ready, give the actual `/align-to-plan <top-level-scope>`
+    invocation using the PLAN’s `top_level_scope`. Explain that alignment
+    checks the entire project and identify the branches known to be ready.
+    Alignment verifies runtime prerequisites and acceptance evidence on entry. End with the
     handoff; the user invokes alignment separately.

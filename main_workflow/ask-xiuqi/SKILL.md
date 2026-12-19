@@ -37,8 +37,7 @@ rule. Edit job-generation sources only, never generated jobs.
 
 | Requested target | Route |
 | --- | --- |
-| Implement or repair one committed local script API contract | `/align-to-plan <spec-path>`. Keep the contract fixed. Workflow edits, data setup and job operations are outside this mode. |
-| Align a scope with committed `Ready` or `Implemented` local script API contracts | `/align-to-plan <scope>` implements ready work, integrates the scope, submits jobs and checks them after ten minutes. |
+| Align a top-level scope with committed `Ready` or `Implemented` local script API contracts | `/align-to-plan <top-level-scope>` implements ready work, integrates the scope, submits jobs and checks them after ten minutes. |
 
 Resolve the target from context. If it remains unclear whether the user
 wants one implementation or the scope run, ask which target they mean.
@@ -69,7 +68,8 @@ Explain where the work stands. At these handoffs offer both options in
 terms of what the user can learn or do. Review is optional.
 
 - **After planning**, once the PLAN and committed local script API contracts
-  are ready, suggest `/align-to-plan <scope>` to implement and run the work.
+  are ready, use the PLAN’s `top_level_scope` to suggest
+  `/align-to-plan <top-level-scope>` for the entire active tree.
   Offer `/audit-scope` to check aims and handoffs while the plan can still
   be revised before execution.
 - **After alignment**, offer `/audit-scope` to compare the run with the plan

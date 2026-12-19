@@ -1,6 +1,6 @@
 interface:
   display_name: "Align to Plan"
-  short_description: "Implement one contract or align and submit a scope's jobs"
-  default_prompt: "Use Skill '$align-to-plan' for the specified contract or scope. Follow the authorization for that target."
+  short_description: "Align a top-level scope and submit its jobs"
+  default_prompt: "Use Skill '$align-to-plan' to align the specified top-level scope and its active tree."
 policy:
   allow_implicit_invocation: false
