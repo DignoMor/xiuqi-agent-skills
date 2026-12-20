@@ -86,10 +86,10 @@ intermediate scope pass through files it does not use.
    flow already meets the goals, say so, show the evidence, and finish without
    writing a deck.
 
-4. **Present the option deck.** Apply the HTML artifact guidance in
-   `/xiuqi-engineering-guide`. Copy the saved [deck template](../assets/deck.html)
-   to `options.html` and fill it. Keep its layout, navigation, styles, and
-   script.
+4. **Present the option deck.** Copy the [deck template](../assets/deck.html)
+   to `options.html`. Fill `ARTIFACT_STYLES` and `THEME_SWITCH` following
+   the HTML guidance in `/xiuqi-engineering-guide`. Preserve slide navigation
+   and verify that changing themes keeps the current slide.
 
    - **Deliverables** — the confirmed list from step 2.
    - **Current** — the dependency graph, the edge count, and each crowded

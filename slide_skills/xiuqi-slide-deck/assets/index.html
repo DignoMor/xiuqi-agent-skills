@@ -5,34 +5,7 @@
 <meta name="present-results-template-version" content="10">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presentation title</title>
-<style id="artifact-theme">
-  :root {
-    color-scheme: light;
-    --paper: #f7f7f2; --surface: #ffffff; --ink: #172f32; --muted: #506469;
-    --line: #ccd8d5; --accent: #006b63; --wash: #dcefea; --focus: #6043bf;
-    --amber: #91430b; --warning: #fff0d0; --red: #922e29; --danger: #f9e3e0;
-    --blue: #305f90; --raw: #e6eef8; --purple: #674893; --summary: #efe9f7;
-  }
-  :root:has(.artifact-theme input[value="dark"]:checked) {
-    color-scheme: dark;
-    --paper: #101a1e; --surface: #19292e; --ink: #eff6f5; --muted: #b0c5c8;
-    --line: #385057; --accent: #70dfc7; --wash: #1c413f; --focus: #cfb9ff;
-    --amber: #ffb876; --warning: #49301c; --red: #ffa6a0; --danger: #48262b;
-    --blue: #a3cdff; --raw: #20364d; --purple: #d7bcff; --summary: #382d4a;
-  }
-  .artifact-theme {
-    display: inline-flex; gap: 3px; padding: 4px; background: var(--surface);
-    border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
-    font: 600 14px/1.4 system-ui, sans-serif;
-  }
-  .artifact-theme label { position: relative; cursor: pointer; }
-  .artifact-theme input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .artifact-theme span { display: block; padding: 7px 12px; border-radius: 6px; }
-  .artifact-theme label:hover span { background: var(--wash); }
-  .artifact-theme input:checked + span { background: var(--ink); color: var(--paper); }
-  .artifact-theme input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
-  @media print { .artifact-theme { display: none; } }
-</style>
+<!-- ARTIFACT_STYLES -->
 <style id="deck-style">
 
 :root {
@@ -216,10 +189,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
   <input id="deck-title" aria-label="Deck title" placeholder="Deck title">
   <span class="spacer"></span>
   <span id="status" role="status"></span>
-  <div class="artifact-theme" role="radiogroup" aria-label="Theme">
-    <label><input type="radio" name="artifact-theme" value="light" autocomplete="off" checked><span>Light</span></label>
-    <label><input type="radio" name="artifact-theme" value="dark" autocomplete="off"><span>Dark</span></label>
-  </div>
+  <!-- THEME_SWITCH -->
   <button type="button" id="outline-toggle" aria-pressed="false">Edit slide.md</button>
   <button type="button" id="export">Export PPTX</button>
   <button type="button" id="save" class="primary">Save</button>

@@ -120,11 +120,10 @@ A subset install still contains only explicitly selected skills.
 
 ## Shared HTML theme
 
-Edit the two palette rules in the engineering guide's offline example together.
-Copy the `artifact-theme` style and radio group into the audit, option deck
-and HTML slide templates so each works offline. The repository tests compare
-both blocks with the example. Follow the guide's HTML verification steps
-after changing either block.
+The engineering guide's offline example owns the default palette and switch.
+Keep `<!-- ARTIFACT_STYLES -->` in the head and `<!-- THEME_SWITCH -->` in the
+header of source templates. Agents fill these slots in each delivery. Preview
+the assembled output offline, including any requested style overrides.
 
 ## Checks
 
