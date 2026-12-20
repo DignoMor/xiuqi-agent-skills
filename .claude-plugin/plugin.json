@@ -1,6 +1,6 @@
 {
   "name": "xiuqi-agent-skills",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "description": "Skills for planning, implementing, integrating, and auditing analyses, plus guidance for the XP analysis tools.",
   "author": {
     "name": "Xiuqi Pan"
@@ -35,7 +35,6 @@
     "./main_workflow/present-results",
     "./main_workflow/scope-modeling",
     "./main_workflow/setup-xiuqi-workspace",
-    "./main_workflow/summarize-job",
     "./main_workflow/xiuqi-engineering-guide"
   ]
 }

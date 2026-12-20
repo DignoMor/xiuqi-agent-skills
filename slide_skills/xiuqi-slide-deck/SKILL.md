@@ -1,6 +1,8 @@
 ---
 name: xiuqi-slide-deck
 description: Draft or revise a slide outline or build an editable, offline HTML presentation from supplied material and existing visuals.
+metadata:
+  xiuqi-optional-html: "xiuqi-engineering-guide"
 ---
 
 # Xiuqi Slide Deck
@@ -14,8 +16,9 @@ save an outline only for requested delivery or review. Otherwise keep the
 working `slide.md` in a temporary directory through verification, then remove
 the temporary copy. Use the coordinator's working outline when supplied.
 
-For a rendered deck, edit the [HTML template](assets/index.html) or the existing
-deck in place and include the [local editor server](assets/serve.py). Embed
+For a rendered deck, use the HTML guidance in `/xiuqi-engineering-guide` when
+available. Edit the [HTML template](assets/index.html) or the existing deck
+in place and include the [local editor server](assets/serve.py). Embed
 supplied figures and cite their sources. When a claim needs a missing or
 revised figure, describe the comparison needed to the requester or results
 coordinator. Preserve user-saved PDF snapshots across revisions.

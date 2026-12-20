@@ -97,10 +97,14 @@ one `section.slide` per outline entry, using `title`, `section`, or `content`
 classes. Set the document title and write the gathered content into ordinary HTML.
 Escape literal text and attribute values appropriately.
 
-Read the template's authoring comments before editing. Its CSS, example markup,
-and JavaScript own the design and behavior: palette, typography, canvas, content
-regions, font fitting, navigation, and footer toggles. Reuse those structures;
-change the design when requested by the user. Body content can use prose, lists,
+Fill `ARTIFACT_STYLES` and `THEME_SWITCH` in the output copy before preview.
+If the shared guide is unavailable, supply paired inline palettes for the
+template's CSS variables and a keyboard-accessible Light / Dark switch in
+the editor header. Start in Light on every open. Verify that switching
+preserves edits and slide selection, and saving in Dark still reopens in Light.
+
+Read the template's authoring comments. Preserve its canvas, content regions,
+font fitting, navigation and footer toggles. Body content can use prose, lists,
 tables, inline SVG, or images.
 
 When updating an older deck, migrate content slides to the documented structure

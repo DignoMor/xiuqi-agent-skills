@@ -118,6 +118,13 @@ names and rejects self-dependencies, repeated keys and duplicate names
 within a field. Reviewers check that declarations match the workflow.
 A subset install still contains only explicitly selected skills.
 
+## Shared HTML theme
+
+The engineering guide's offline example owns the default palette and switch.
+Keep `<!-- ARTIFACT_STYLES -->` in the head and `<!-- THEME_SWITCH -->` in the
+header of source templates. Agents fill these slots in each delivery. Preview
+the assembled output offline, including any requested style overrides.
+
 ## Checks
 
 Pull requests targeting `dev` or `main` run the following checks on Linux. Run the

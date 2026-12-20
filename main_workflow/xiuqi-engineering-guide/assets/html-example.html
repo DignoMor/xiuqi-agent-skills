@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transit reliability · Offline example</title>
+  <style id="artifact-theme">
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f2; --surface: #ffffff; --ink: #172f32; --muted: #506469;
+      --line: #ccd8d5; --accent: #006b63; --wash: #dcefea; --focus: #6043bf;
+      --amber: #91430b; --warning: #fff0d0; --red: #922e29; --danger: #f9e3e0;
+      --blue: #305f90; --raw: #e6eef8; --purple: #674893; --summary: #efe9f7;
+    }
+    :root:has(.artifact-theme input[value="dark"]:checked) {
+      color-scheme: dark;
+      --paper: #101a1e; --surface: #19292e; --ink: #eff6f5; --muted: #b0c5c8;
+      --line: #385057; --accent: #70dfc7; --wash: #1c413f; --focus: #cfb9ff;
+      --amber: #ffb876; --warning: #49301c; --red: #ffa6a0; --danger: #48262b;
+      --blue: #a3cdff; --raw: #20364d; --purple: #d7bcff; --summary: #382d4a;
+    }
+    .artifact-theme {
+      display: inline-flex; gap: 3px; padding: 4px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+      font: 600 14px/1.4 system-ui, sans-serif;
+    }
+    .artifact-theme label { position: relative; cursor: pointer; }
+    .artifact-theme input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .artifact-theme span { display: block; padding: 7px 12px; border-radius: 6px; }
+    .artifact-theme label:hover span { background: var(--wash); }
+    .artifact-theme input:checked + span { background: var(--ink); color: var(--paper); }
+    .artifact-theme input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+    @media print { .artifact-theme { display: none; } }
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, sans-serif;
+      padding-bottom: 40px;
+    }
+    .wrap {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    .flex,
+    header,
+    nav,
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    .spread {
+      justify-content: space-between;
+    }
+    header {
+      padding: 20px 0;
+    }
+    small,
+    li:before {
+      font: bold 12px/1.4 ui-monospace, monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    button,
+    select {
+      color: inherit;
+      background: none;
+      border: 0;
+      font: 600 14px system-ui;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    select {
+      background: var(--surface);
+      border: 1px solid var(--muted);
+      padding: 7px;
+    }
+    button:hover {
+      background: var(--wash);
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    svg {
+      display: block;
+    }
+    .banner {
+      position: relative;
+      isolation: isolate;
+      background: var(--wash);
+      padding: 38px 4%;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #map {
+      position: absolute;
+      inset: 0 0 0 auto;
+      height: 100%;
+      width: 42%;
+      z-index: -1;
+      color: var(--accent);
+    }
+    h1,
+    h2,
+    h3,
+    p,
+    figure,
+    ol {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font: normal clamp(38px, 5.4vw, 70px) / 1.1 Georgia, serif;
+      letter-spacing: -0.045em;
+    }
+    h1 {
+      margin: 10px 0 14px;
+    }
+    h2 {
+      font-size: 34px;
+      letter-spacing: -0.03em;
+    }
+    h3 {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    p,
+    figcaption,
+    .muted {
+      color: var(--muted);
+    }
+    .banner p {
+      color: var(--ink);
+    }
+    nav {
+      gap: 26px;
+      border-bottom: 1px solid var(--line);
+      margin: 10px 0 32px;
+    }
+    nav button {
+      border-radius: 0;
+      padding: 15px 2px;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+    }
+    [aria-selected="true"] {
+      color: var(--accent);
+      border-color: currentColor;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 5%;
+      align-items: start;
+    }
+    ol {
+      counter-reset: item;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      position: relative;
+      padding: 19px 0 19px 47px;
+      border-bottom: 1px solid var(--line);
+    }
+    li:before {
+      counter-increment: item;
+      content: counter(item, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 21px;
+      background: var(--wash);
+      padding: 5px 7px;
+      border-radius: 5px;
+    }
+    li p {
+      margin-top: 5px;
+      font-size: 15px;
+    }
+    figure {
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    figure h3 {
+      margin: 6px 0 18px;
+      font-size: 21px;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 75px 1fr 46px;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      margin: 16px 0;
+    }
+    .track {
+      background: var(--wash);
+      border-radius: 3px;
+      position: relative;
+    }
+    .track:after {
+      content: "";
+      position: absolute;
+      left: 90%;
+      top: -7px;
+      bottom: -7px;
+      border-left: 2px dashed var(--ink);
+      box-shadow: 0 0 0 1px var(--surface);
+    }
+    .track div {
+      height: 15px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    .bar:last-of-type .track div {
+      background: var(--amber);
+    }
+    figcaption {
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 22px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      margin: 20px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-size: 14px;
+    }
+    td label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 14px monospace;
+    }
+    input[type="color"] {
+      width: 48px;
+      height: 35px;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    #palette,
+    #review {
+      max-width: 850px;
+      margin: auto;
+    }
+    section > p {
+      margin-top: 10px;
+    }
+    @media (max-width: 850px) {
+      .grid { display: block; }
+      figure {
+        margin-top: 20px;
+      }
+      #map {
+        opacity: 0.12;
+        width: 60%;
+      }
+    }
+    @media (max-width: 560px) {
+      header {
+        padding: 14px 0;
+      }
+      header small {
+        font-size: 10px;
+      }
+      nav button { padding: 10px 6px; font-size: 13px; }
+      nav {
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .banner {
+        padding: 24px 16px;
+      }
+      figure {
+        padding: 16px;
+      }
+      td,
+      th {
+        padding: 10px 2px;
+        font-size: 13px;
+      }
+      td label {
+        display: grid;
+        gap: 3px;
+        font-size: 12px;
+      }
+      select {
+        font-size: 12px;
+        padding: 6px 2px;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      .spread {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="flex">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="var(--accent)" stroke-width="3">
+            <path d="M2 26V13Q2 3 12 3H28M9 28V16Q9 10 15 10H28M16 28V21Q16 17 20 17H28" /></svg
+          ><small>Field notes &nbsp; / &nbsp; 04</small>
+        </div>
+        <div class="artifact-theme" role="radiogroup" aria-label="Theme">
+          <label><input type="radio" name="artifact-theme" value="light" autocomplete="off" checked><span>Light</span></label>
+          <label><input type="radio" name="artifact-theme" value="dark" autocomplete="off"><span>Dark</span></label>
+        </div>
+      </header>
+      <div class="banner">
+        <small>Service review &nbsp; / &nbsp; October 2026</small>
+        <h1>Transit reliability</h1>
+        <p>Four routes &nbsp;·&nbsp; 4,000 arrivals &nbsp;·&nbsp; Sample data</p>
+        <svg
+          id="map"
+          viewBox="0 0 440 220"
+          preserveAspectRatio="xMaxYMid slice"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
+            </pattern>
+          </defs>
+          <path fill="url(#dots)" opacity=".25" stroke="none" d="M0 0H440V220H0Z" />
+          <g stroke-width="5">
+            <path d="M15 245L160 100Q180 80 210 80H480" />
+            <path stroke="var(--amber)" d="M85 245L160 170Q180 150 210 150H280Q310 150 330 130L480 -20" />
+            <path d="M135 -20L325 170Q345 190 375 190H470" opacity=".6" />
+          </g>
+          <g fill="var(--surface)" stroke-width="4">
+            <circle cx="95" cy="165" r="8" />
+            <circle cx="235" cy="80" r="11" />
+            <circle cx="305" cy="150" r="10" stroke="var(--amber)" />
+            <circle cx="380" cy="80" r="11" />
+            <circle cx="193" cy="152" r="7" stroke="var(--amber)" />
+            <circle cx="400" cy="190" r="7" />
+          </g>
+        </svg>
+      </div>
+      <main>
+        <nav role="tablist" aria-label="Report sections">
+          <button role="tab" id="t1" aria-controls="summary" aria-selected="true">Overview</button>
+          <button role="tab" id="t2" aria-controls="review" aria-selected="false" tabindex="-1">
+            Route review
+          </button>
+          <button role="tab" id="t3" aria-controls="palette" aria-selected="false" tabindex="-1">
+            Palette
+          </button>
+        </nav>
+        <section id="summary" role="tabpanel" aria-labelledby="t1" tabindex="0">
+          <div class="grid">
+            <div>
+              <h2>Key findings</h2>
+              <ol role="list">
+                <li>
+                  <h3>Three routes met the target</h3>
+                  <p>
+                    North, River and Central each recorded at least 90% of arrivals within five minutes of
+                    schedule.
+                  </p>
+                </li>
+                <li>
+                  <h3>Harbor accounted for half the delays</h3>
+                  <p>Of the 360 late arrivals across all routes, 180 were on Harbor.</p>
+                </li>
+                <li>
+                  <h3>Start with the Harbor timetable</h3>
+                  <p>Check where delays first appear before changing the schedule.</p>
+                </li>
+              </ol>
+            </div>
+            <figure>
+              <small>Figure 01 &nbsp; / &nbsp; Punctuality</small>
+              <h3>On-time arrivals by route</h3>
+              <div id="bars"></div>
+              <figcaption>
+                The dashed line marks the 90% target. Each route had 1,000 scheduled arrivals.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section hidden id="review" role="tabpanel" aria-labelledby="t2">
+          <div class="flex spread">
+            <h2>Route review</h2>
+            <select id="filter" aria-label="Filter routes">
+              <option>All routes</option>
+              <option>Below target</option>
+              <option>Unreviewed</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>On time</th>
+                <th>Late</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="status" aria-live="polite"></p>
+          <p>Decisions last until you reload this demo.</p>
+        </section>
+        <section hidden id="palette" role="tabpanel" aria-labelledby="t3">
+          <div class="flex spread">
+            <h2>Color palette</h2>
+            <button id="reset" class="switch">Reset colors</button>
+          </div>
+          <p>Choose a swatch to edit its color throughout the report. Changes last until you reload.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Light</th>
+                <th>Dark</th>
+              </tr>
+            </thead>
+            <tbody id="colors"></tbody>
+          </table>
+          <p id="contrast" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        all = (s) => [...document.querySelectorAll(s)];
+      const tabs = all("[role=tab]");
+      tabs.forEach((t, i) => {
+        t.onclick = () =>
+          tabs.forEach((x) => {
+            x.tabIndex = x === t ? 0 : -1;
+            x.setAttribute("aria-selected", x === t);
+            document.getElementById(x.getAttribute("aria-controls")).hidden = x !== t;
+          });
+        t.onkeydown = (e) => {
+          const next = {
+            ArrowRight: i + 1,
+            ArrowLeft: i - 1,
+            ArrowUp: i - 1,
+            ArrowDown: i + 1,
+            Home: 0,
+            End: 2,
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          const x = tabs[(next + 3) % 3];
+          x.focus();
+          x.click();
+        };
+      });
+      const routes = [
+        ["North", 96],
+        ["River", 94],
+        ["Central", 92],
+        ["Harbor", 82],
+      ];
+      for (const [route, n] of routes) {
+        $("#bars").insertAdjacentHTML(
+          "beforeend",
+          '<div class="bar"><span>' +
+            route +
+            '</span><div class="track"><div style="width:' +
+            n +
+            '%"></div></div><strong>' +
+            n +
+            "%</strong></div>"
+        );
+        $("#rows").insertAdjacentHTML(
+          "beforeend",
+          "<tr><td>" +
+            route +
+            "</td><td>" +
+            n +
+            "%</td><td>" +
+            (100 - n) * 10 +
+            '</td><td><select aria-label="' +
+            route +
+            ' decision"><option>Unreviewed</option><option>Accept</option><option>Follow up</option></select></td></tr>'
+        );
+      }
+      function update() {
+        let count = 0,
+          visible = 0;
+        const f = $("#filter").selectedIndex;
+        all("#rows tr").forEach((r, i) => {
+          const done = r.querySelector("select").selectedIndex > 0;
+          count += done;
+          r.hidden = f === 1 ? routes[i][1] >= 90 : f === 2 && done;
+          visible += !r.hidden;
+        });
+        $("#status").textContent = count + " of 4 reviewed · " + visible + " shown";
+      }
+      $("#review").onchange = update;
+      update();
+      const rules = [...$("#artifact-theme").sheet.cssRules].slice(0, 2).map((r) => r.style);
+      const roles = {
+        paper: "Page",
+        surface: "Surface",
+        ink: "Text",
+        muted: "Secondary text",
+        line: "Dividers",
+        accent: "Accent",
+        wash: "Banner & bars",
+        amber: "Attention",
+        focus: "Focus ring",
+        warning: "Warning fill",
+        red: "Error",
+        danger: "Error fill",
+        blue: "Raw data",
+        raw: "Raw fill",
+        purple: "Summary",
+        summary: "Summary fill",
+      };
+      function lum(hex) {
+        return hex
+          .slice(1)
+          .match(/../g)
+          .map((v) => parseInt(v, 16) / 255)
+          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      }
+      function check() {
+        const issues = [];
+        rules.forEach((rule, i) => {
+          for (const [fg, bg] of [
+            ["amber", "warning"],
+            ["red", "danger"],
+            ["blue", "raw"],
+            ["purple", "summary"],
+          ])
+            compare(fg, bg);
+          function compare(fg, bg) {
+            const l = (k) => lum(rule.getPropertyValue("--" + k).trim()) + 0.05;
+
+            const ratio = Math.max(l(bg) / l(fg), l(fg) / l(bg));
+            if (ratio < (fg === "focus" ? 3 : 4.5))
+              issues.push(
+                ["Light", "Dark"][i] + " " + roles[fg] + " on " + roles[bg] + " (" + ratio.toFixed(2) + ":1)"
+              );
+          }
+          for (const bg of ["paper", "surface", "wash"])
+            for (const fg of ["ink", "muted", "accent", "amber", "focus"]) compare(fg, bg);
+        });
+        $("#contrast").textContent = issues.length
+          ? "Check contrast — " + issues.join(", ")
+          : "Both themes pass the sample contrast checks. Text and accents reach 4.5:1 and focus rings reach 3:1 against the page, surface and banner.";
+      }
+      for (const [key, title] of Object.entries(roles)) {
+        const tr = $("#colors").insertRow();
+        tr.insertCell().textContent = title;
+        rules.forEach((rule, i) => {
+          const name = "--" + key,
+            initial = rule.getPropertyValue(name).trim();
+          const cell = tr.insertCell();
+          cell.innerHTML =
+            '<label><input type="color" aria-label="' +
+            ["Light", "Dark"][i] +
+            " " +
+            title +
+            '" value="' +
+            initial +
+            '"><span>' +
+            initial +
+            "</span></label>";
+          const input = cell.querySelector("input");
+          input.oninput = () => {
+            rule.setProperty(name, input.value);
+            input.nextElementSibling.textContent = input.value;
+            check();
+          };
+        });
+      }
+      $("#reset").onclick = () =>
+        all("#colors input").forEach((x) => {
+          x.value = x.defaultValue;
+          x.oninput();
+        });
+      check();
+    </script>
+  </body>
+</html>

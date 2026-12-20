@@ -1,14 +1,14 @@
 <svg viewBox="0 0 720 160" style="--flow-width: 45rem" role="group" aria-label="Data flow from left to right">
   <defs>
     <marker id="audit-arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
-      <path d="M0 0L6 3L0 6Z" fill="#43675f"/>
+      <path d="M0 0L6 3L0 6Z" fill="var(--muted)"/>
     </marker>
   </defs>
   <a class="flow-node external" href="#source" data-flow-title="Survey">
     <rect x="12" y="88" width="160" height="48" rx="8"/>
     <text class="node-title" x="92" y="117" text-anchor="middle">Survey</text>
   </a>
-  <a class="flow-edge" href="#edge-1" data-flow-title="Handoff 1 · Responses" aria-label="Handoff 1, Survey to Analysis, responses">
+  <a class="flow-edge" href="#edge-1" data-flow-title="Handoff 1 · Survey to Analysis" aria-label="Handoff 1, Survey to Analysis, 1 artifact">
     <path class="edge-target" d="M172 112H280"/>
     <path class="edge-line" d="M172 112H280" marker-end="url(#audit-arrow)"/>
     <circle cx="226" cy="112" r="14"/>
@@ -18,13 +18,13 @@
     <rect x="280" y="88" width="160" height="48" rx="8"/>
     <text class="node-title" x="360" y="117" text-anchor="middle">Analysis</text>
   </a>
-  <a class="flow-edge" href="#edge-2" data-flow-title="Handoff 2 · Questions" aria-label="Handoff 2, Survey to Report, questions">
+  <a class="flow-edge" href="#edge-2" data-flow-title="Handoff 2 · Survey to Report" aria-label="Handoff 2, Survey to Report, 1 artifact">
     <path class="edge-target" d="M92 88V48Q92 32 108 32H612Q628 32 628 48V88"/>
     <path class="edge-line" d="M92 88V48Q92 32 108 32H612Q628 32 628 48V88" marker-end="url(#audit-arrow)"/>
     <circle cx="360" cy="32" r="14"/>
     <text class="edge-number" x="360" y="32">2</text>
   </a>
-  <a class="flow-edge" href="#edge-3" data-flow-title="Handoff 3 · Scores" aria-label="Handoff 3, Analysis to Report, scores">
+  <a class="flow-edge" href="#edge-3" data-flow-title="Handoff 3 · Analysis to Report" aria-label="Handoff 3, Analysis to Report, 2 artifacts">
     <path class="edge-target" d="M440 112H548"/>
     <path class="edge-line" d="M440 112H548" marker-end="url(#audit-arrow)"/>
     <circle cx="494" cy="112" r="14"/>
@@ -35,3 +35,11 @@
     <text class="node-title" x="628" y="117" text-anchor="middle">Report</text>
   </a>
 </svg>
+<template id="edge-3">
+  <dl>
+    <dt>Scores</dt>
+    <dd>One score per response, ready after validation.</dd>
+    <dt>Scoring rubric</dt>
+    <dd>Use the same rubric version that produced the scores.</dd>
+  </dl>
+</template>

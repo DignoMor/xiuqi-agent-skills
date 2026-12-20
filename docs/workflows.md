@@ -14,13 +14,13 @@ lists them all in one place. For the two version-controlled handoff documents, s
 | Simplify a scope's data flow and handoff contracts | `/improve-scope simplify <scope>` | HTML option deck, then a handoff for `/am-i-crazy` on the chosen option |
 | Clean up outdated data and stale outputs | `/improve-scope cleanup <scope>` | Keep list and batch decisions for related items |
 | Implement ready local script API contracts, integrate, and submit work | `/align-to-plan <top-level-scope>` | Delegated implementation and integration commits, submitted job IDs, a ten-minute job check, and detached audit handoff |
-| Check a run whenever ready | `/summarize-job <scope>` | Overall and per-scope status. Ask for job verdicts and evidence as needed. |
+| Check a run without generating HTML | `/audit-scope <scope> jobs only` | Overall and per-scope status with job verdicts and evidence on request. |
 | Review jobs that ended yesterday and today | `/morning-brief` | Scope discovery, parallel scope audits, and a combined brief |
 | Turn supplied material into slides | `/xiuqi-slide-deck` | Slide outline or editable offline HTML deck |
 | Create or revise native Google Slides | `/google-slide-deck` | Editable Google Slides presentation |
 | Review the results of a finished run | `/present-results <results-folder>` | Workspace-selected slide host with reproducible figures |
 
-Planning continues in one conversation through interface decisions and specification commits. Alignment accepts only a top-level scope. It delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. The ten-minute check can end with an incomplete scope. Use `/summarize-job <scope>` to monitor runs and `/align-to-plan <top-level-scope>` to resume execution when evidence or approvals arrive. Completion requires verification of every planned outcome and review. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
+Planning continues in one conversation through interface decisions and specification commits. Alignment accepts only a top-level scope. It delegates implementation from those contracts, integrates and submits independent ready branches, and checks submitted jobs after ten minutes. Demonstrated script defects go back through implementation, tests, and review before affected jobs are resubmitted. The ten-minute check can end with an incomplete scope. Use `/audit-scope <scope> jobs only` to monitor runs and `/align-to-plan <top-level-scope>` to resume execution when evidence or approvals arrive. Completion requires verification of every planned outcome and review. Once results exist, invoke `/present-results` yourself to build the results deck; no workflow starts it.
 
 ## Portable skills
 
@@ -44,7 +44,7 @@ its Hello world locator and verification outcome in its own test record.
 | Skill | Owns |
 | --- | --- |
 | `/scope-modeling` | Scope and artifact ownership, and the Git guide (one repository per top-level scope, declared in PLAN frontmatter) |
-| `/xiuqi-engineering-guide` | Analysis plan structure (contract 3), local script boundaries, CLI design, and coding guidelines |
+| `/xiuqi-engineering-guide` | Analysis plan structure (contract 3), local script boundaries, CLI design, coding guidelines, and offline HTML artifacts |
 | `/pipeline-finish` (model-invoked) | The Bash completion marker and its interpretation. A marker-absent run may be green with a warning when deliverable and file-time sanity checks pass. |
 
 ## Tool skills
