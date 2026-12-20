@@ -30,10 +30,11 @@ in the review.
 - **Aims** preserves the numbered aims and their order.
 - **Data flow** shows scopes in dependency order, with inputs and their sources,
   outputs and their consumers, and any stated readiness or version requirements.
-  Number the handoffs from 1 in dependency order, one number per
-  producer-consumer-artifact edge, so a reviewer can say "handoff 5". Show
-  that number wherever the handoff appears: the data-flow table, the graph
-  edge, and its detail title.
+  Group all artifacts from the same producer to the same consumer into one
+  handoff. A transfer in the opposite direction is a separate handoff.
+  Number handoffs from 1 in dependency order. Use the same number on the
+  graph edge, in its detail title, and for every artifact in that handoff
+  in the data-flow table.
   For older PLANs, look for the same information under Scopes, Dependency graph,
   Data flow, Per scope workflow, Input contracts, Artifacts, and Deliverables.
 - **Glossary** is the last section. Find terms under Execution notes or a
@@ -66,16 +67,17 @@ Adapt the [inline SVG example](assets/graph-example.html) for `AUDIT_GRAPH`.
 Draw each scope or external source once in a connected left-to-right flowchart.
 Branch from shared producers and join at consumers. Route long connections
 above or below the main chain, with distinct entry points and an arrowhead
-at each consumer. Give each chart a unique marker ID. Keep separate numbered
-paths for different artifacts even when the endpoints match.
+at each consumer. Give each chart a unique marker ID. Draw one numbered
+edge per handoff, regardless of how many artifacts it carries.
 
 Make each node and edge a keyboard-accessible link. Label each edge with its
-direction and artifact for screen readers. Center its `edge-number` badge on
+direction and artifact count for screen readers. Center its `edge-number` badge on
 a clear straight segment away from crossings and arrowheads.
 Node details show the scope or
 external source, its role, inputs and outputs, and the supporting PLAN.
-Edge details show the producer, consumer, artifact, and handoff contract,
-including any recorded readiness condition or unresolved decision. Preserve
+Show the producer and consumer once in the edge dialog. List every artifact
+with its own contract, including any recorded readiness condition, version
+requirement, or unresolved decision. Preserve
 the data-flow table in `AUDIT_FLOW` as a readable fallback alongside the
 detail templates.
 
@@ -87,8 +89,9 @@ Set `--flow-width` to keep labels readable as the chart scrolls horizontally.
 Inspect the rendered report at desktop and narrow widths. Check both ends
 of the chart for clipping, keep paths clear of nodes and unrelated badges,
 and widen nodes or wrap long labels to prevent overlaps.
-Check that each node and edge opens its own details, that Escape closes the
-dialog, and that keyboard focus returns to the selected graph item.
+Check that each node and edge opens its own details and that each handoff
+lists all its artifacts. Verify that Escape closes the dialog and keyboard
+focus returns to the selected graph item.
 
 ## HTML output
 
