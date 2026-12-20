@@ -46,9 +46,9 @@ wants one implementation or the scope run, ask which target they mean.
 
 | User intent | Route |
 | --- | --- |
-| Check run completion or deliverables, including detached runs | `/summarize-job` for a read-only status report. |
+| Check run completion or deliverables, including detached runs | `/audit-scope <scope> jobs only` for a read-only status report. |
 | Review PLAN aims, scope handoffs and job status together | `/audit-scope` for an HTML review. |
-| Review jobs that ended yesterday and today across scopes | `/morning-brief` discovers scopes and delegates one `/summarize-job` audit per scope. |
+| Review jobs that ended yesterday and today across scopes | `/morning-brief` discovers scopes and delegates one jobs-only `/audit-scope` audit per scope. |
 
 ### Present results or author slides
 

@@ -1,22 +1,12 @@
----
-name: summarize-job
-description: >-
-  Audit a pipeline scope: build the recursive job tree, check leaf scripts for
-  finish status and outputs, summarize overall and per-scope status.
-disable-model-invocation: true
-metadata:
-  xiuqi-requires: "scope-modeling pipeline-finish"
----
-
-# Summarize Job
+# Job audit
 
 Read-only audit of a pipeline **scope**. Load
 `/scope-modeling` for scope ownership and artifact
 contracts, and `/pipeline-finish` for completion
 evidence and run verdicts. Monitor detached runs without waiting for user
 confirmation that jobs finished. Keep the tree, verdicts and all evidence
-required by `/pipeline-finish` in the audit record. Apply the reporting
-rules below to what the user sees.
+required by `/pipeline-finish` in the audit record. Return the record to the
+calling workflow or use it for the Execution model in a full review.
 
 ## Steps
 
@@ -59,9 +49,10 @@ rules below to what the user sees.
    a matching script or verified result. A scope with outstanding work is
    incomplete even when every script is green.
 
-## Report
+## Status and evidence
 
-Show only the overall status followed by one status per audited scope,
+For a jobs-only chat reply, show the overall status followed by one
+status per audited scope,
 including the root. Identify scopes by unique scope paths. Group scripts
 under their owning scope.
 
@@ -84,8 +75,8 @@ then across all scopes for the overall status. Apply these rules in order.
   An empty script list alone cannot establish success.
 - 🟢 Green when all required checks and outcomes are verified without warnings.
 
-When the user or calling workflow asks for detail, include the requested
-part of the record. A full report includes the tree, individual jobs,
+Include requested details in a jobs-only reply. Always retain the full
+record for HTML and workflow callers. It includes the tree, individual jobs,
 run labels, job IDs, verdicts and reasons, outstanding work, warnings,
 observation times, coverage gaps and supporting evidence. Include relevant
 timestamps and caveats with each detailed verdict. For resumption guidance,

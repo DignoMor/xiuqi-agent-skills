@@ -57,8 +57,8 @@ scope and HTML output paths, mode, and any applicable run selection, job
 record snapshot, or prior job results. Give the subagent these instructions:
 
 1. Before auditing, read the complete installed `/audit-scope` skill, its
-   HTML template, and all applicable dependencies, including
-   `/summarize-job` when full mode needs additional job evidence.
+   HTML template, and all applicable dependencies. In full mode, read its
+   job audit reference.
 2. Independently discover and read the current working-tree PLANs, including
    uncommitted edits. Generate the requested report following `/audit-scope`.
 3. Reopen the saved HTML and verify every requirement for the requested mode,

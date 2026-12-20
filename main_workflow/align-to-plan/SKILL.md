@@ -229,7 +229,7 @@ Job generation also requires `/xp-pipeline-tools`.
    check permits handoff while jobs run. For each outstanding item, give its
    state, missing evidence or decision, next action, trigger and who resumes.
    Unless active follow-up is arranged, tell the user when to invoke
-   `/align-to-plan <top-level-scope>` to resume execution. Offer `/summarize-job <scope>`
+   `/align-to-plan <top-level-scope>` to resume execution. Offer `/audit-scope <scope> jobs only`
    for read-only monitoring.
 
    Group changes, job IDs and states, dependency edges, log locations, repairs

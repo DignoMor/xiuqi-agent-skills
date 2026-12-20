@@ -6,7 +6,7 @@ description: Install pipeline completion markers when creating or modifying job 
 # Pipeline Finish
 
 Own the completion marker and run verdict rules used by `/align-to-plan` and
-`/summarize-job`.
+`/audit-scope`.
 
 ## Write the marker
 

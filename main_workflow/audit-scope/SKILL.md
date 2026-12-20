@@ -1,11 +1,19 @@
 ---
 name: audit-scope
-description: Create a standalone HTML review of a scope's data flow, glossary, research proposal, and execution model with job status. Use with existing PLANs, or from am-i-crazy for plan approval and the final audit.
+description: Review PLANs and recursively audit job execution, completion evidence and deliverables, including detached runs. Generate a standalone HTML review or report job status alone.
 metadata:
-  xiuqi-optional-job-status: "summarize-job"
+  xiuqi-requires-job-audit: "scope-modeling pipeline-finish"
 ---
 
 # Audit Scope
+
+Default to a full HTML review with a recursive [job audit](references/job-audit.md).
+For an explicit plan-only review, skip the job audit and live artifact checks.
+For a jobs-only request or a workflow requesting just the audit record, run
+the same job audit and return the requested status or record without writing
+HTML. Keep job execution and data read-only in all modes.
+
+## HTML report location
 
 Save the report in the owning top-level scope's gitignored `.artifacts/`
 directory, shared by all its subscopes. Resolve the top-level scope from
@@ -108,8 +116,8 @@ artifact and script disclosures with names only and planned details inside.
 
 ### Job status
 
-For full reviews load `/summarize-job` and request its full record. Follow
-its audit and scope rollup rules independently of artifact tags. Reuse
+For full reviews follow the job audit reference through scope completeness
+and status rollup, independently of artifact tags. Reuse
 applicable caller results and job record snapshots, completing missing checks.
 In `AUDIT_JOBS` show the overall labeled color followed by one expandable
 bullet per audited scope, including the root. The summary contains only the
@@ -119,10 +127,6 @@ across the scope and its children. Use “Date unknown” if unavailable.
 Never substitute a PLAN edit, log time or audit date. Inside, show the
 unique scope path, date source and corresponding job record, including
 verdict reasons, warnings, gaps and supporting timestamps.
-
-If `/summarize-job` is unavailable, use verified caller statuses, mark
-uncovered scopes yellow and take the worst status overall (red, then
-yellow, then green). Explain unavailable checks inside the disclosures.
 
 ## Dependency graph
 
