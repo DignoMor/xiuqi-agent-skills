@@ -108,6 +108,8 @@ rendering and report that limitation.
 Review the talk in order. Fix gaps within the requested scope and report
 issues outside it without rewriting approved material.
 
+- Read every slide title in sequence. Rewrite any question as a statement
+  supported by the slide, even if the question lacks a question mark.
 - Can the presenter read the notes aloud without improvising explanations?
   Can a listener explain why each experiment follows and what it establishes?
   Can they reconstruct one value for each calculation from the notes?

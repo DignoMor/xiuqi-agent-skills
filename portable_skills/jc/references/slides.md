@@ -3,9 +3,12 @@
 Open with the biological question, why it matters, what was unknown and
 what the paper contributes. Introduce the approach in that context.
 Cover every main figure by default, adding supplementary evidence as
-needed or requested. Close with conclusions and limitations. Give each
-slide a single purpose and default to a declarative title stating its
-point. Follow the user's design preferences.
+needed or requested. Close with conclusions and limitations. Follow the
+user's design preferences.
+
+Give each slide a single purpose and a declarative title stating its point.
+Never use a question as a slide title, even on opening or discussion slides.
+Put the research question or discussion prompt in the body or speaker notes.
 
 Match each step in the argument to the panel the audience will see as
 they hear it. Moving from one example to a pattern across groups needs
