@@ -86,7 +86,8 @@ intermediate scope pass through files it does not use.
    flow already meets the goals, say so, show the evidence, and finish without
    writing a deck.
 
-4. **Present the option deck.** Copy the saved [deck template](../assets/deck.html)
+4. **Present the option deck.** Apply the HTML artifact guidance in
+   `/xiuqi-engineering-guide`. Copy the saved [deck template](../assets/deck.html)
    to `options.html` and fill it. Keep its layout, navigation, styles, and
    script.
 

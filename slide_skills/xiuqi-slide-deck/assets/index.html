@@ -2,29 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="present-results-template-version" content="9">
+<meta name="present-results-template-version" content="10">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presentation title</title>
+<style id="artifact-theme">
+  :root {
+    color-scheme: light;
+    --paper: #f7f7f2; --surface: #ffffff; --ink: #172f32; --muted: #506469;
+    --line: #ccd8d5; --accent: #006b63; --wash: #dcefea; --focus: #6043bf;
+    --amber: #91430b; --warning: #fff0d0; --red: #922e29; --danger: #f9e3e0;
+    --blue: #305f90; --raw: #e6eef8; --purple: #674893; --summary: #efe9f7;
+  }
+  :root:has(.artifact-theme input[value="dark"]:checked) {
+    color-scheme: dark;
+    --paper: #101a1e; --surface: #19292e; --ink: #eff6f5; --muted: #b0c5c8;
+    --line: #385057; --accent: #70dfc7; --wash: #1c413f; --focus: #cfb9ff;
+    --amber: #ffb876; --warning: #49301c; --red: #ffa6a0; --danger: #48262b;
+    --blue: #a3cdff; --raw: #20364d; --purple: #d7bcff; --summary: #382d4a;
+  }
+  .artifact-theme {
+    display: inline-flex; gap: 3px; padding: 4px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+    font: 600 14px/1.4 system-ui, sans-serif;
+  }
+  .artifact-theme label { position: relative; cursor: pointer; }
+  .artifact-theme input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .artifact-theme span { display: block; padding: 7px 12px; border-radius: 6px; }
+  .artifact-theme label:hover span { background: var(--wash); }
+  .artifact-theme input:checked + span { background: var(--ink); color: var(--paper); }
+  .artifact-theme input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media print { .artifact-theme { display: none; } }
+</style>
 <style id="deck-style">
 
-/* DESIGN: edit these tokens when a theme change is requested.
-   Cornell web palette: https://brand.cornell.edu/design-center/colors/
-   Primary colors dominate: accent for section backgrounds and the shared top
-   border, paper for content backgrounds, ink for text 
-   Surface supports supplementary areas; link is used sparingly for hyperlinks.
-   Cornell's approximate primary/secondary/accent proportions are guidance,
-   not quotas. Keep text contrast >= 4.5:1, or >= 3:1 for large text.
-   Preserve scientific figure color encodings and supplement them with labels
-   or symbols. Use system fonts and keep rendering dependencies embedded. */
 :root {
-  --paper: #ffffff;
-  --ink: #1f2328;
-  --muted: #4a5159;
-  --accent: #b31b1b;
-  --accent-deep: #7a1010;
-  --surface: #f5f4f2;
-  --line: #e4e1dc;
-  --link: #006699;
+  --link: var(--accent);
+  --accent-deep: var(--ink);
   --radius: 14px;
   --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
@@ -85,11 +98,10 @@ tr:last-child td { border-bottom: 0; }
 th { background: var(--surface); font-weight: 650; font-size: .9em; letter-spacing: .02em; }
 </style>
 <style id="editor-style">
-/* EDITOR CHROME: the window around the slides. It never appears on a slide and
-   is independent of the deck tokens above. Edit only when changing the editor. */
 :root {
-  --e-bg: #faf9f5; --e-panel: #f3f1ea; --e-card: #ffffff; --e-line: #e6e3d9; --e-ink: #1f1e1d; --e-muted: #6b6a68;
-  --e-accent: #c6613f; --e-accent-soft: #f6e4dc; --e-stage: #ebe8de;
+  --e-bg: var(--paper); --e-panel: var(--wash); --e-card: var(--surface); --e-line: var(--line);
+  --e-ink: var(--ink); --e-muted: var(--muted); --e-accent: var(--accent);
+  --e-accent-soft: var(--wash); --e-stage: var(--line);
   --e-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --e-serif: ui-serif, Georgia, "Times New Roman", serif;
 }
@@ -102,9 +114,9 @@ button { font: inherit; font-size: 14px; color: var(--e-ink); display: inline-fl
 button:hover:not(:disabled) { background: var(--e-panel); }
 button:disabled { opacity: .4; cursor: default; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, .thumb:focus-visible { outline: 2px solid var(--e-accent); outline-offset: 1px; }
-button.primary { background: var(--e-accent); border-color: var(--e-accent); color: #fff; font-weight: 600; }
-button.primary:hover:not(:disabled) { background: #b4553a; }
-button[aria-pressed=true] { background: var(--e-accent-soft); border-color: var(--e-accent); color: #8f3f24; }
+button.primary { background: var(--e-accent); border-color: var(--e-accent); color: var(--paper); font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--ink); }
+button[aria-pressed=true] { background: var(--e-accent-soft); border-color: var(--e-accent); color: var(--accent); }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--e-line); }
 .brand { font: 600 18px var(--e-serif); display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .brand small { font: 13px var(--e-font); color: var(--e-muted); }
@@ -129,7 +141,7 @@ button[aria-pressed=true] { background: var(--e-accent-soft); border-color: var(
 #rail { overflow-y: auto; padding: 14px 12px; background: var(--e-panel); border-right: 1px solid var(--e-line); display: flex; flex-direction: column; gap: 10px; }
 .thumb { display: grid; grid-template-columns: 22px 1fr; gap: 6px; cursor: pointer; border-radius: 10px; padding: 4px; }
 .thumb .n { color: var(--e-muted); font-size: 12px; text-align: right; padding-top: 2px; }
-.thumb .tf { position: relative; width: 168px; height: 94.5px; overflow: hidden; border: 2px solid var(--e-line); border-radius: 6px; background: #fff; }
+.thumb .tf { position: relative; width: 168px; height: 94.5px; overflow: hidden; border: 2px solid var(--e-line); border-radius: 6px; background: var(--surface); }
 .thumb .host { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale(.105); transform-origin: top left; pointer-events: none; }
 .thumb.active .tf { border-color: var(--e-accent); box-shadow: 0 0 0 3px var(--e-accent-soft); }
 .thumb.drop .tf { border-color: var(--e-ink); }
@@ -137,13 +149,13 @@ button[aria-pressed=true] { background: var(--e-accent-soft); border-color: var(
 .stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 /* Fixed 16:9 canvas, uniformly scaled to fit the available stage. */
 .viewport { --pad: 24px; position: relative; flex: 1; min-height: 0; padding: var(--pad); display: grid; place-items: center; background: var(--e-stage); overflow: hidden; }
-.frame { box-shadow: 0 6px 30px rgba(0,0,0,.16); border-radius: 4px; overflow: hidden; background: #fff; }
+.frame { box-shadow: 0 6px 30px rgba(0,0,0,.16); border-radius: 4px; overflow: hidden; background: var(--surface); }
 .slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable] { cursor: text; }
-.slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable]:hover { outline: 2px dashed rgba(198,97,63,.4); outline-offset: 6px; }
+.slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable]:hover { outline: 2px dashed var(--accent); outline-offset: 6px; }
 .slide :is(h1,h2,h3,p,li,th,td,figcaption)[contenteditable]:focus { outline: 2px solid var(--e-accent); outline-offset: 6px; border-radius: 2px; }
 .notes { padding: 10px 16px 14px; border-top: 1px solid var(--e-line); background: var(--e-bg); }
 .notes label { font-size: 12px; color: var(--e-muted); text-transform: uppercase; letter-spacing: .06em; }
-.notes #fitwarn { color: #a3361d; font-weight: 600; margin-left: 12px; text-transform: none; letter-spacing: 0; }
+.notes #fitwarn { color: var(--amber); font-weight: 600; margin-left: 12px; text-transform: none; letter-spacing: 0; }
 .notes textarea { display: block; width: 100%; height: 72px; resize: vertical; margin-top: 4px; padding: 8px 10px; font: inherit;
   background: var(--e-card); border: 1px solid var(--e-line); border-radius: 8px; color: inherit; }
 nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 8px 16px;
@@ -204,6 +216,10 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
   <input id="deck-title" aria-label="Deck title" placeholder="Deck title">
   <span class="spacer"></span>
   <span id="status" role="status"></span>
+  <div class="artifact-theme" role="radiogroup" aria-label="Theme">
+    <label><input type="radio" name="artifact-theme" value="light" autocomplete="off" checked><span>Light</span></label>
+    <label><input type="radio" name="artifact-theme" value="dark" autocomplete="off"><span>Dark</span></label>
+  </div>
   <button type="button" id="outline-toggle" aria-pressed="false">Edit slide.md</button>
   <button type="button" id="export">Export PPTX</button>
   <button type="button" id="save" class="primary">Save</button>
@@ -559,6 +575,7 @@ nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: cent
 
   // ---- save ------------------------------------------------------------------------------
   function serialize() {
+    // Radio state is transient. outerHTML keeps the Light default from the markup.
     const doc = document.documentElement.cloneNode(true);
     doc.removeAttribute('style');
     doc.querySelector('title').textContent = document.title;

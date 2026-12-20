@@ -2,6 +2,7 @@
 name: audit-scope
 description: Review PLANs and recursively audit job execution, completion evidence and deliverables, including detached runs. Generate a standalone HTML review or report job status alone.
 metadata:
+  xiuqi-requires-html: "xiuqi-engineering-guide"
   xiuqi-requires-job-audit: "scope-modeling pipeline-finish"
 ---
 
@@ -162,6 +163,7 @@ focus returns to the selected graph item.
 
 ## HTML output
 
+Apply the HTML artifact guidance in `/xiuqi-engineering-guide`.
 Generate each report from the saved [HTML template](assets/audit.html).
 Fill its title and section placeholders and retain its layout, navigation,
 styles, tab and dialog code. For plan-only reviews remove `section#jobs`.

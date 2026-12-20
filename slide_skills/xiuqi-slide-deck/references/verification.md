@@ -63,6 +63,10 @@ content structure with the bundled template and describe consequential changes
 in the working update. Use existing task authorization; ask only when a conflict
 requires a new user choice.
 
+For pre-v10 decks, add the theme control to the editor header and pair each
+custom light color with a dark equivalent. Save in Dark and reopen the saved
+HTML in Light. Confirm the original editor remains dark and on the same slide.
+
 Preserve slide content, theme tokens, local styling, and custom behavior. Replace
 only layout rules demonstrated to conflict with the required content structure
 or verified rendering. Preserve the original in version control before

@@ -118,6 +118,14 @@ names and rejects self-dependencies, repeated keys and duplicate names
 within a field. Reviewers check that declarations match the workflow.
 A subset install still contains only explicitly selected skills.
 
+## Shared HTML theme
+
+Edit the two palette rules in the engineering guide's offline example together.
+Copy the `artifact-theme` style and radio group into the audit, option deck
+and HTML slide templates so each works offline. The repository tests compare
+both blocks with the example. Follow the guide's HTML verification steps
+after changing either block.
+
 ## Checks
 
 Pull requests targeting `dev` or `main` run the following checks on Linux. Run the
