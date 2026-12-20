@@ -43,7 +43,7 @@ commit in step 8, and the specification stage without further approval.
    For a leaf's External dependencies, inspect the launcher in the job
    generator or job template to identify the configured tool environment.
    Use evidence from the specific run for claims about what actually ran or
-   succeeded. Leave execution verification to `/summarize-job`.
+   succeeded. Leave execution verification to `/audit-scope`.
    A retrospective leaf might say “The historical tool environment is
    undocumented, so its dependency versions are unknown. A rerun requires
    the Apptainer image `signal-prep-v2.sif`, selected by the

@@ -35,7 +35,6 @@
     "./main_workflow/present-results",
     "./main_workflow/scope-modeling",
     "./main_workflow/setup-xiuqi-workspace",
-    "./main_workflow/summarize-job",
     "./main_workflow/xiuqi-engineering-guide"
   ]
 }
