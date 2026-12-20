@@ -1,9 +1,9 @@
 ---
 name: align-to-plan
 description: >-
-  Implement or repair one committed local script API contract, or align a
-  scope in dependency order, submit jobs, check them after ten minutes,
-  and automatically repair and resubmit within the agreed contracts.
+  Align one top-level scope in dependency order. Implement or repair local
+  scripts, integrate workflows, submit jobs, check them after ten minutes,
+  and repair and resubmit within the agreed contracts.
 disable-model-invocation: true
 metadata:
   xiuqi-requires: "scope-modeling"
@@ -17,24 +17,27 @@ metadata:
 
 ## Invocation and authorization
 
-Resolve the target from the request and established conversation context.
+Accept only `/align-to-plan <top-level-scope>` for both initial runs and
+resumes. Resolve the requested scope from the request and established
+context. Before dispatching work, editing files or operating jobs, verify
+that its PLAN declares `scope_role: top-level` and that `top_level_scope`
+matches the scope's full abstract path.
 
-- **Contract path.** Run the [implementation procedure](references/implementation.md)
-  for that contract only. Authorization covers implementation or contract-preserving
-  repair, tests, review and the completion commit including spec metadata.
-  Report missing external prerequisites as blockers. End with the implementation
-  handoff. Workflow edits, data setup and job operations are outside this mode.
-- **Scope.** Run the scope workflow below for the working subscope and its
-  tree. Authorization covers implementation, tests, review, commits, workflow
-  integration, required data setup changes, job generation, dependency-ordered
-  submission, the ten-minute check, contract-preserving script and Bash repairs,
-  and resubmission.
+For an intermediate scope, leaf or script contract, stop. When the owning
+top-level scope is known, show its command and explain that it covers the
+entire active tree. Let the user invoke it separately. If the PLAN or its
+scope fields are missing or inconsistent, report the gap and stop.
+
+A valid invocation authorizes implementation, tests, review, commits,
+workflow integration, required data setup changes, job generation,
+dependency-ordered submission, the ten-minute check, contract-preserving
+script and Bash repairs, and resubmission.
 
 State the target and planned actions, then proceed without further confirmation.
 Pass only the authorized scope and actions to each worker and supporting skill.
 Ask only for missing information that cannot be resolved from the existing
 contracts or context. Limit destructive operations to those explicitly
-required by the PLAN within the selected mode. Preserve unrelated data and
+required by the PLAN within the top-level scope. Preserve unrelated data and
 user work. Return unresolved requirements to planning or specification.
 
 ## Coordination
@@ -55,10 +58,10 @@ Job generation also requires `/xp-pipeline-tools`.
 
 ## Scope workflow
 
-1. **Check PLANs and inventory local scripts.** Read `top_level_scope` from
-   the working subscope's PLAN frontmatter and state both scopes. Walk the
-   active PLAN tree below the working subscope, excluding sidecars, and read
-   the other PLANs under the top-level scope for the contracts they share. Compile each required script's owning scope, spec,
+1. **Check PLANs and inventory local scripts.** Walk the active PLAN tree
+   from the top-level scope, including the root and excluding sidecars.
+   Read every PLAN in the project for shared contracts and dependencies.
+   Compile each required script's owning scope, spec,
    implementation, existing tests, and runtime environment. Check PLAN contracts
    and dependencies, including external inputs. Account for local Python embedded
    in work-shell sources as a local-script gap. Require committed, clean PLANs
@@ -226,7 +229,7 @@ Job generation also requires `/xp-pipeline-tools`.
    check permits handoff while jobs run. For each outstanding item, give its
    state, missing evidence or decision, next action, trigger and who resumes.
    Unless active follow-up is arranged, tell the user when to invoke
-   `/align-to-plan <scope>` to resume execution. Offer `/summarize-job <scope>`
+   `/align-to-plan <top-level-scope>` to resume execution. Offer `/summarize-job <scope>`
    for read-only monitoring.
 
    Group changes, job IDs and states, dependency edges, log locations, repairs

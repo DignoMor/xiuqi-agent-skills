@@ -16,9 +16,9 @@ Infer the mode and whether to edit briefs or render artifacts from the request:
 
 | Request | Work |
 | --- | --- |
-| Present results from a folder; create plots and slides | Update both briefs, generate figures, then build the deck |
+| Present results from a folder; create plots and slides | Prepare the plot brief and working outline, generate figures, then build the deck |
 | Plots only | Update `plot.md` as needed, generate `plot.py` and its figures |
-| Slides only | Update `slide.md` as needed, build the deck using existing figures |
+| Slides only | Prepare the working outline, build the deck using existing figures |
 | Draft or edit either Markdown brief only | Save the requested brief edits and stop before rendering |
 | Edit briefs and regenerate | Update the requested briefs, then regenerate affected artifacts within the requested mode |
 
@@ -71,21 +71,27 @@ affected work. Ordinary presentation work can continue independently.
 
 ## Settle the briefs
 
-The coordinator owns the output manifest and both briefs and settles requested edits before dispatch.
+The coordinator owns the output manifest, plot brief and working outline.
+For revisions, read the current deck before planning changes, including
+when drafting an outline from it. Follow the host guide for readback.
+Use its live titles, order, content and figure placement as the starting
+point. If unavailable, report the gap and defer dependent edits.
 
-When editing the outline, use `slide.md`. If only a legacy `slides.md` exists, rename it.
-If both exist, ask which is authoritative, then remove the other. Existing
-Markdown need not match the templates.
-Record a legacy rename in the handoff when the mode requires one.
+Keep a working outline for assembly and verification. Save `slide.md` in
+the results folder only for requested outline delivery, edits or review.
+For pre-assembly review, wait for approval before building. Otherwise use
+a temporary directory outside the results folder for the working `slide.md`
+and clean it up after verification. Preserve existing drafts, including
+legacy `slides.md`. See [outline reconciliation](references/outline.md).
 
 For figure work, adapt [the plot brief](assets/plot.md) and read
 [the figure guide](references/figures.md). When drafting or revising the outline, follow
 [the outline drafting guide](references/outline.md).
 
 `plot.md` owns data sources, transformations, scientific figure meaning, and
-output filenames. `slide.md` owns slide order, titles, narrative, and placement
+output filenames. The working outline records planned slide order, titles, narrative, and placement
 of those figures. Each generated figure used by a slide must be referenced by
-its exact output filename. Cite underlying data or reports separately from the
+a separate `Figure: filename.png` line using its exact output filename. Cite underlying data or reports separately from the
 image filename. External existing figures can be used with their provenance
 without recreating them in `plot.md`.
 Use bare filenames in both briefs. Scripts save outputs under `figures/`.
@@ -96,7 +102,7 @@ the scientific comparison or requested presentation requires them. Preserve
 figures requested independently of the deck. Resolve contradictory scientific
 instructions with the user; infer ordinary layout and filename choices.
 
-Apply user-requested changes to the authoritative brief before regenerating.
+Apply requested changes to the working outline or plot brief before regenerating.
 Synchronize renamed figures and changed claims across both briefs when within
 the requested scope. For brief-only work, report affected generated artifacts
 as needing regeneration. Keep unresolved evidence gaps explicit; use observed
@@ -124,13 +130,15 @@ records beside the scripts.
 scripts, outputs and metadata untouched.
 
 **Slides only or combined** — Once required figures are verified, spawn one
-slide-assembly subagent. Supply the outline, final figure manifest and
+slide-assembly subagent. Supply the settled working outline, output folder, final figure manifest and
 provenance, supporting evidence, selected authoring skill, destination and
 saved `Repo credit` preference from the workspace slide rule. Have the
 worker report proposed outline or figure changes. If figures need revision,
 regenerate only in combined mode and rebuild embedded copies.
 
-The coordinator checks that final slide claims and image selections agree with
+Compare the finished deck against the plan settled before assembly. Never
+regenerate expected titles from the finished deck. Reconcile any approved
+plan changes before rebuilding. The coordinator checks that final slide claims and image selections agree with
 the briefs and verified evidence, and reviews returned screenshots as available.
 
 ## Verify and hand off
@@ -139,7 +147,8 @@ Before validating rendered work, write the sole handoff document
 `README.md` from [the template](assets/README.md). Keep its headings and
 adapt the contents to the mode.
 
-Use [the validator](scripts/validate_deck.py). Keep only permitted outputs
+Use [the validator](scripts/validate_deck.py). For deck checks pass the working
+`slide.md` path and `--results-dir <results-folder>`. Keep only permitted outputs
 at the top level. Exclude deck-builder scripts, notes files, baselines and
 deck backups. Check for stray files, missing or invalid
 [provenance](references/figures.md#plot-provenance) and missing, empty or
@@ -151,7 +160,7 @@ legacy migration and complete migration in the same task.
 | --- | --- |
 | Plots only | Run `bash render.sh --plots-only` with any plot arguments after the flag. This runs the validator with `--plots-only <results-folder>`. Check the plot brief, scripts, provenance and outputs. Leave deck evidence untouched. Report any existing local or remote deck needing a rebuild. |
 | Slides only | Pass `--slides-only` with the outline and the selected host flag. Check referenced figures and the deck. Leave plot generation and its metadata untouched. |
-| Combined | Pass the outline and host flag without a partial mode. Validate both briefs, the deck and any plot pipeline. |
+| Combined | Pass the outline and host flag without a partial mode. Validate the plot brief and working outline, the deck and any plot pipeline. |
 
 Plot completion requires a successful run, every named output and reported
 scientific and visual checks. For decks, complete the selected host guide's

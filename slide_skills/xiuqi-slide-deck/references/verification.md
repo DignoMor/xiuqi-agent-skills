@@ -3,9 +3,9 @@
 ## Run checks
 
 Run the skill's `scripts/validate_deck.py` with the selected `slide.md` as its
-positional argument, using Python 3. The script checks
-the neighboring `index.html` and creates a timestamped `verification/` subdirectory beside
-the outline. It copies the record to `verification/latest.json` and deletes
+positional argument, using Python 3. Pass `--results-dir <output-folder>`
+when using a temporary working outline. The script checks `index.html` and
+creates a timestamped `verification/` subdirectory beside the deck. It copies the record to `verification/latest.json` and deletes
 all but the newest two runs; `--keep N` changes the count and `--keep 0`
 retains everything. `--output` selects a different, new directory inside
 `verification/`; existing evidence directories are never overwritten.

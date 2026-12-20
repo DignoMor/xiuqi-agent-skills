@@ -229,8 +229,9 @@ def browser_checks(deck, output, count, executable=None):
 def main(layout_check=None, slides_only_check=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('outline', type=Path)
+    parser.add_argument('--results-dir', type=Path, help='Deck and evidence folder (defaults to outline directory)')
     parser.add_argument('--browser', action='store_true', help='Use installed Playwright and Chromium for file and HTTP checks')
-    parser.add_argument('--output', type=Path, help='New evidence directory; defaults to a timestamped directory beside slide.md')
+    parser.add_argument('--output', type=Path, help='New evidence directory; defaults to a timestamped directory beside index.html')
     parser.add_argument('--chromium-executable', type=Path, help='Chromium binary for Playwright when the default cached browser is unavailable')
     parser.add_argument('--keep', type=int, default=2, help='Verification runs to retain under verification/ after this run; 0 keeps all')
     if layout_check is not None:
@@ -240,14 +241,17 @@ def main(layout_check=None, slides_only_check=None):
         modes.add_argument('--no-layout', action='store_true', help='Skip the fixed folder layout check (migration only)')
     args = parser.parse_args()
     outline = args.outline.resolve()
-    deck = outline.with_name('index.html')
+    folder = (args.results_dir or outline.parent).resolve()
+    if not folder.is_dir():
+        parser.error(f'Missing results folder: {folder}')
+    deck = folder / 'index.html'
     stamp = datetime.now(timezone.utc)
     slides_only = getattr(args, 'slides_only', False)
     if slides_only:
         layout_check = slides_only_check
-        if args.output and args.output.resolve().is_relative_to(outline.parent / 'verification'):
+        if args.output and args.output.resolve().is_relative_to(folder / 'verification'):
             parser.error('Keep slides-only evidence outside full verification/')
-    evidence = outline.parent / ('verification-slides' if slides_only else 'verification')
+    evidence = folder / ('verification-slides' if slides_only else 'verification')
     output = args.output or evidence / stamp.strftime('%Y%m%dT%H%M%S%fZ')
     output.mkdir(parents=True, exist_ok=False)
     record = dict(schema_version=2, timestamp=stamp.isoformat(), inputs={}, errors=[], browser={'status': 'not_run'}, visual_review={'status': 'pending'}, reused_results=[])
@@ -256,11 +260,12 @@ def main(layout_check=None, slides_only_check=None):
     try:
         for name, path in [('outline', outline), ('deck', deck), ('validator', Path(__file__).resolve())]:
             record['inputs'][name] = dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-        errors, entries = structural(outline.read_text(), deck.read_text())
+        source = outline.read_text()
+        errors, entries = structural(source, deck.read_text())
         if outline.name != 'slide.md':
             errors.append('Outline must be named slide.md; legacy slides.md is no longer supported')
         if layout_check is not None and not args.no_layout:
-            errors.extend(layout_check(outline.parent, outline.read_text()))
+            errors.extend(layout_check(folder, source))
         record.update(errors=errors, slides=[dict(type=k, title=t) for k, t in entries])
         if args.browser and not errors:
             record['browser'] = {'status': 'failed'}

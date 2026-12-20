@@ -10,7 +10,7 @@ The `present-results-template-version` metadata tracks the bundled version.
 ```
 <results folder>/
 ├── plot.md                      # figure brief, one ## section per plot
-├── slide.md                     # outline; the only accepted name
+├── slide.md                     # optional requested outline
 ├── render.sh                    # entrypoint: resolve inputs, run plot.py, validate
 ├── plot.py                      # aggregate entrypoint calling each plot_<id>.py
 ├── plot_<id>.py                 # one per ## section in plot.md
@@ -46,3 +46,7 @@ structural checks against the selected outline. Follow the verification
 guide in `xiuqi-slide-deck` for browser checks, screenshots and evidence.
 For slides-only runs, keep records and screenshots under
 `verification-slides/` and use its `latest.json` for the handoff.
+
+For revisions, read `main > section.slide` in document order. Use the direct
+`h1` for title and section slides and `h2` for content slides. Inspect the
+current body and embedded visuals before matching them to local figures.

@@ -89,4 +89,5 @@ part of the record. A full report includes the tree, individual jobs,
 run labels, job IDs, verdicts and reasons, outstanding work, warnings,
 observation times, coverage gaps and supporting evidence. Include relevant
 timestamps and caveats with each detailed verdict. For resumption guidance,
-direct the user to `/align-to-plan <scope>`.
+use the PLAN’s `top_level_scope` in `/align-to-plan <top-level-scope>` even
+when monitoring a single branch.
