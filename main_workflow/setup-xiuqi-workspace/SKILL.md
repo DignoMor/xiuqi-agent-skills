@@ -196,6 +196,10 @@ Replace an existing `## Workspace rules` pointer in place, preserving
 surrounding guidance. Otherwise insert it after `## Instruction priority`
 or, if absent, right after the title.
 
+If existing instructions make paths outside the pipeline directory read-only,
+propose the alignment exception below alongside that restriction in the same
+approval diff. Keep a single copy and preserve any stricter local exceptions.
+
 ```markdown
 ## Workspace rules
 
@@ -203,6 +207,11 @@ or, if absent, right after the title.
   `.xiuqi-agent-skills/doc/environment.md`, `.xiuqi-agent-skills/doc/data.md`,
   `.xiuqi-agent-skills/doc/jobs.md`, `.xiuqi-agent-skills/doc/tmp.md`, and `.xiuqi-agent-skills/doc/slides.md`.
 - Use `/ask-xiuqi` to choose the appropriate pipeline workflow.
+- A valid `/align-to-plan <top-level-scope>` invocation authorizes required
+  data setup changes under the workspace data rule, output writes under the
+  configured data roots and per-job scratch for that scope's active tree,
+  even outside the source workspace. Proceed without asking again. Keep
+  unrelated external paths read-only. A script contract alone grants no such access.
 ```
 
 Merge the following rule into the workspace's existing behavior section,

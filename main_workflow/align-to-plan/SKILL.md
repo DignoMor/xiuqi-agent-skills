@@ -29,9 +29,15 @@ entire active tree. Let the user invoke it separately. If the PLAN or its
 scope fields are missing or inconsistent, report the gap and stop.
 
 A valid invocation authorizes implementation, tests, review, commits,
-workflow integration, required data setup changes, job generation,
+workflow integration, job generation,
 dependency-ordered submission, the ten-minute check, contract-preserving
 script and Bash repairs, and resubmission.
+
+For the active tree of the validated scope, proceed without separate approval
+for required data setup changes under the workspace data rule, output writes
+under the configured data roots, and use of each job's own scratch space.
+This authorization extends outside the source workspace. Keep all other
+external paths read-only.
 
 State the target and planned actions, then proceed without further confirmation.
 Pass only the authorized scope and actions to each worker and supporting skill.

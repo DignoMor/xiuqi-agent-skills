@@ -36,3 +36,5 @@ user to set it up and follow the YuLabDataAllocator setup guide in
 `YuLabDataAllocator allocate <path>` and `YuLabDataAllocator delete <path>`
 change the data setup. Ask for explicit confirmation before running either,
 unless the invoking skill carries that authorization.
+Authorized data setup changes include the allocator metadata updates
+required for those paths, even when stored outside the source workspace.
