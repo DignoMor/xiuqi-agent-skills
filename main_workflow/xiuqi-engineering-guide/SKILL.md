@@ -4,12 +4,14 @@ description: >-
   Formulate analysis plans and define their scope, data flow, and artifact
   contracts. Use also when deciding whether an analysis needs a local
   script or when specifying, implementing, testing, or reviewing one.
+  Use for creating, updating, or reviewing offline HTML artifacts.
 metadata:
   xiuqi-requires-analysis-scopes: "scope-modeling"
 ---
 
 # Xiuqi Engineering Guide
 
+- For HTML reports, review tools, and presentations, apply [HTML artifacts](references/html-artifacts.md).
 - For analysis plans, use [Plan writing](references/plan-writing.md) and its [canonical template](references/PLAN_TEMPLATE.md). For analysis scopes, load `/scope-modeling` for scope semantics.
 - When deciding whether a local script is needed or which values belong in Bash, use [Local program boundary](references/local-script-boundaries.md).
 - When specifying a CLI or testing its observable behavior, use [Interface design](references/interface-design.md).

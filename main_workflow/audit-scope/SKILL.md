@@ -2,6 +2,7 @@
 name: audit-scope
 description: Review PLANs and recursively audit job execution, completion evidence and deliverables, including detached runs. Generate a standalone HTML review or report job status alone.
 metadata:
+  xiuqi-optional-html: "xiuqi-engineering-guide"
   xiuqi-requires-job-audit: "scope-modeling pipeline-finish"
 ---
 
@@ -162,17 +163,19 @@ focus returns to the selected graph item.
 
 ## HTML output
 
-Generate each report from the saved [HTML template](assets/audit.html).
-Fill its title and section placeholders and retain its layout, navigation,
-styles, tab and dialog code. For plan-only reviews remove `section#jobs`.
+Fill the [HTML template](assets/audit.html), including `ARTIFACT_STYLES` and
+`THEME_SWITCH`. Use the HTML guidance in `/xiuqi-engineering-guide` when
+available. Otherwise supply inline styles for both themes and a keyboard
+switch that starts in Light and preserves the active view. Keep the layout,
+navigation, tab and dialog behavior. For plan-only reviews remove `section#jobs`.
 Write the resulting HTML to the agreed location. Keep source PLANs, job files,
 and run state untouched.
 Escape source text for HTML. Render server-side file references as plain text
 so the report works when its output directory is served over HTTP. Use
 same-page anchors for section navigation and graph details.
 Use readable status text and wrap wide tables in `class="table-scroll"`.
-Reopen the report. Verify the flowchart-only landing view, manual activation
-of all four tabs, both execution links, closed summaries and expanded details.
+Reopen offline and switch themes on a selected tab. Verify the flowchart-only
+landing view, manual activation of all four tabs, both execution links, closed summaries and expanded details.
 Check coverage, internal links, consistent handoff numbers across the fallback
 table, graph and details, and replacement of all placeholders.
 Return the absolute HTML path as plain text.
