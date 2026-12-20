@@ -16,53 +16,46 @@
     body { margin: 0; }
 
     .audit-layout {
-      display: grid;
-      grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
-      max-width: 94rem;
-      margin-inline: auto;
-      padding-inline: clamp(1rem, 3vw, 3rem);
+      max-width: 78rem;
+      margin: auto;
+      padding: clamp(1rem, 4vw, 3rem);
+      overflow-wrap: anywhere;
     }
 
     .audit-nav {
-      position: sticky;
-      top: 2rem;
-      align-self: start;
-      display: grid;
+      display: flex;
+      flex-wrap: wrap;
       gap: 0.25rem;
-      margin-top: 2rem;
-      padding: 0.45rem;
+      margin: 1.5rem 0;
+      padding: 0.3rem;
+      background: white;
       border: 1px solid #d2ddd6;
-      border-radius: 0.5rem;
-      background: #fff;
+      border-radius: 0.6rem;
     }
 
-    .audit-nav a {
-      padding: 0.5rem 0.65rem;
-      border-radius: 0.3rem;
+    .audit-nav button {
+      flex: 1 1 auto;
+      padding: 0.65rem;
+      border: none;
+      border-radius: 0.4rem;
+      background: transparent;
+      color: #075a49;
+      font: inherit;
       font-weight: 650;
-      text-decoration: none;
+      cursor: pointer;
     }
 
-    .audit-nav a:hover, .audit-nav a:focus-visible {
-      background: #edf4ee;
-      text-decoration: underline;
+    .audit-nav button:hover { background: #edf4ee; }
+    .audit-nav [aria-selected="true"] { color: white; background: #075a49; }
+    @media (max-width: 44rem) {
+      .audit-nav { display: grid; grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 48rem) {
-      .audit-layout { display: block; padding-inline: 0; }
-      .audit-nav {
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-        margin: 1rem 1rem 0;
-      }
-    }
-
-    header, main {
-      max-width: 72rem;
-      margin-inline: auto;
-      padding: 1.5rem clamp(1rem, 4vw, 3rem);
-    }
+    #proposal { max-width: 68ch; margin-inline: auto; line-height: 1.75; }
+    #execution h2 { margin-block-start: 1.5em; }
+    #execution ul { padding-inline-start: 1.4rem; }
+    #execution li:has(> details) { list-style: none; margin-inline-start: -1.2rem; }
+    #execution time { font-weight: 400; white-space: nowrap; }
 
     h1, h2, h3 { line-height: 1.2; }
     h1 { margin-block: 0 0.4rem; font-size: clamp(2rem, 5vw, 3.75rem); text-wrap: balance; }
@@ -81,16 +74,17 @@
       font-weight: 650;
     }
 
-    .state.healthy { background: #d9eee2; color: #0d532d; }
-    .state.active { background: #dcebf9; color: #15466e; }
-    .state.queued { background: #fff0d0; color: #654000; }
-    .state.failed { background: #f9e3e0; color: #752915; }
+    .state.green { background: #d9eee2; color: #0d532d; }
+    .state.yellow { background: #fff0d0; color: #654000; }
+    .state.red { background: #f9e3e0; color: #752915; }
 
     details {
-      margin-block-start: 0.8rem;
-      padding: 0.45rem 0.8rem;
-      border: 1px solid #d2ddd6;
-      border-radius: 0.4rem;
+      padding-block: 0.3rem;
+    }
+
+    details[open] {
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid #d2ddd6;
     }
 
     summary { cursor: pointer; color: #075a49; font-weight: 650; }
@@ -194,36 +188,44 @@
 </head>
 <body>
   <div class="audit-layout">
-    <nav class="audit-nav" aria-label="Audit sections">
-      <a href="#jobs">Job status</a>
-      <a href="#aims">Aims</a>
-      <a href="#flow">Data flow</a>
-      <a href="#glossary">Glossary</a>
+    <header><h1>SCOPE_TITLE</h1></header>
+    <nav class="audit-nav" role="tablist" aria-label="Audit sections">
+      <button role="tab" id="tab-flow" aria-controls="flow" aria-selected="true">Data flow</button>
+      <button role="tab" id="tab-glossary" aria-controls="glossary" aria-selected="false" tabindex="-1">Glossary</button>
+      <button role="tab" id="tab-proposal" aria-controls="proposal" aria-selected="false" tabindex="-1">Research proposal</button>
+      <button role="tab" id="tab-execution" aria-controls="execution" aria-selected="false" tabindex="-1">Execution model</button>
     </nav>
-    <div>
-      <header>
-        <h1>SCOPE_TITLE</h1>
-      </header>
-      <main>
-        <section id="jobs" aria-labelledby="jobs-title">
-          <h2 id="jobs-title">Job status</h2>
+    <main>
+      <section id="flow" role="tabpanel" aria-labelledby="tab-flow" tabindex="0">
+        <div class="flow-graph"><!-- AUDIT_GRAPH --></div>
+        <!-- AUDIT_FLOW -->
+      </section>
+      <section id="glossary" role="tabpanel" aria-labelledby="tab-glossary" tabindex="0" hidden>
+        <!-- AUDIT_GLOSSARY -->
+      </section>
+      <section id="proposal" role="tabpanel" aria-labelledby="tab-proposal" tabindex="0" hidden>
+        <!-- AUDIT_PROPOSAL -->
+      </section>
+      <section id="execution" role="tabpanel" aria-labelledby="tab-execution" tabindex="0" hidden>
+        <h2><a data-tab-link href="#flow">Workflow and data flow</a></h2>
+        <h2>Artifacts</h2>
+        <!-- AUDIT_ARTIFACTS -->
+        <h2>Execution notes</h2>
+        <h3>Local Scripts</h3>
+        <!-- AUDIT_SCRIPTS -->
+        <h3>External dependencies</h3>
+        <!-- AUDIT_DEPENDENCIES -->
+        <h3>Boundaries</h3>
+        <!-- AUDIT_BOUNDARIES -->
+        <h3><a data-tab-link href="#glossary">Glossary</a></h3>
+        <h3>Open questions</h3>
+        <!-- AUDIT_QUESTIONS -->
+        <section id="jobs">
+          <h2>Job status</h2>
           <!-- AUDIT_JOBS -->
         </section>
-        <section id="aims" aria-labelledby="aims-title">
-          <h2 id="aims-title">Aims</h2>
-          <!-- AUDIT_AIMS -->
-        </section>
-        <section id="flow" aria-labelledby="flow-title">
-          <h2 id="flow-title">Data flow</h2>
-          <div class="flow-graph"><!-- AUDIT_GRAPH --></div>
-          <!-- AUDIT_FLOW -->
-        </section>
-        <section id="glossary" aria-labelledby="glossary-title">
-          <h2 id="glossary-title">Glossary</h2>
-          <!-- AUDIT_GLOSSARY -->
-        </section>
-      </main>
-    </div>
+      </section>
+    </main>
   </div>
   <dialog class="flow-dialog" id="flow-dialog" aria-labelledby="flow-dialog-title">
     <h3 id="flow-dialog-title" tabindex="-1" autofocus></h3>
@@ -231,6 +233,40 @@
     <form method="dialog"><button>Close</button></form>
   </dialog>
   <script>
+    const tabs = [...document.querySelectorAll('.audit-nav button')];
+
+    function selectTab(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+      selected.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        const destinations = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        tabs[destinations[event.key]].focus();
+      });
+    });
+
+    for (const link of document.querySelectorAll('[data-tab-link]')) {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        selectTab(document.getElementById('tab-' + link.hash.slice(1)));
+      });
+    }
+
     const flowDialog = document.getElementById('flow-dialog');
     let flowTrigger;
 
