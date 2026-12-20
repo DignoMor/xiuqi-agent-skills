@@ -28,6 +28,9 @@ require visual inspection. Leave labeled spaces for missing images in a deck.
 - Do not convert presentations to PDF unless the user explicitly requests
   PDF conversion. This includes temporary files, previews, verification
   and final deliverables.
+- Keep screenshots private unless the user explicitly asks for them. This
+  applies to progress updates, previews and final replies, including inline
+  images, attachments and links.
 - For a reading question, answer it first. For a section summary, follow the
   paper's organization. Neither request implies a new deck.
 - For rehearsal edits, locate the current slides by title and content before
