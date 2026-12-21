@@ -9,6 +9,12 @@ Use [PLAN_TEMPLATE.md](PLAN_TEMPLATE.md) as the canonical plan structure.
 When the plan describes analysis scopes, load `/scope-modeling` and apply
 its domain semantics.
 
+Define required outputs, dependencies and validation criteria so the same
+PLAN supports both reuse and a clean rerun. Keep job IDs and decisions to
+reuse or rerun previous attempts in execution records. A pinned analysis
+run identifies a required input (see [Analysis runs](#analysis-runs)).
+It does not prescribe which scheduler attempt to reuse.
+
 ## Two readers
 
 A PLAN has two parts with different readers.

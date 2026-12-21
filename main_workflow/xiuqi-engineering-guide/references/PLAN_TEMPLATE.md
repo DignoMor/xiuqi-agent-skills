@@ -9,7 +9,9 @@ plan_contract: 3
 the science but not the pipeline: prose only, no scope paths, file formats,
 tool parameters, or thresholds. **Execution model** is written for an agent
 that must run the work without reconstructing context. Every section in both
-parts is required; write `None` or `OPEN:` rather than omitting a section.>
+parts is required; write `None` or `OPEN:` rather than omitting a section.
+Specify required outputs, dependencies and validation criteria. Leave job
+IDs and decisions to reuse or rerun jobs out of the PLAN.>
 
 # Proposal
 
