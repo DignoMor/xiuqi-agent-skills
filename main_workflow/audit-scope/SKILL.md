@@ -26,6 +26,9 @@ directory name and the local audit date, for example `5-MRE_audit_20261209.html`
 Use the requested scope directory or PLAN file. For a directory, read its PLAN
 and active descendant PLANs, skipping `.archive/`, `.artifacts/`, and
 `.scratch/`. For a file, review that PLAN and use its parent as the job scope.
+For a subscope review, also read the top-level PLAN for project context
+and follow referenced leaf contracts as needed. Keep the requested scope
+for job checks and deliverables. In mixed trees resolve each PLAN by its version.
 Read older PLAN layouts and plans without frontmatter as written.
 Read PLANs from the working tree, so uncommitted edits awaiting approval
 appear on the page.
@@ -48,25 +51,23 @@ link. Hover, focus and arrow keys alone must never switch panels.
   in the fallback table.
   For older PLANs, look for the same information under Scopes, Dependency graph,
   Data flow, Per scope workflow, Input contracts, Artifacts, and Deliverables.
-- **Glossary** (`AUDIT_GLOSSARY`) collects terms from Execution notes or a
-  standalone Glossary. Put identical term-definition pairs from multiple scopes
-  in one numbered shared list. Keep scope-specific definitions in numbered
-  lists under their owning scope and indent child scopes under their parents.
-  For each scope, use compact references to the relevant shared term numbers.
-  Preserve differing definitions under their own scopes and preserve explicit
-  `None`. Keep aims and contracts in their own sections.
-- **Research proposal** (`AUDIT_PROPOSAL`) renders the full Proposal for
-  each reviewed PLAN, parent first. Use a titled `article` per scope with
-  Rationale, numbered Aims and Approaches in aim order. Preserve the prose,
-  scientific reasoning, tradeoffs, qualifications and aim numbering. Use
-  short paragraphs and descriptive headings. Keep legacy aims even when
-  other proposal sections are undocumented.
+- **Glossary** (`AUDIT_GLOSSARY`) shows the top-level terms once with their
+  original numbers. For legacy plans include additional terms from Execution
+  notes or standalone glossaries, group identical definitions and attribute
+  conflicting definitions to their scopes.
+- **Research proposal** (`AUDIT_PROPOSAL`) shows the top-level Proposal once,
+  including Rationale, numbered Aims and Approaches in aim order. Preserve
+  prose, tradeoffs and qualifications. Include legacy proposals or partial
+  aims under their own scope headings when present.
 - **Execution model** keeps Workflow and data flow and Glossary as inline
   links to their tabs. Fill the remaining sections below. Group entries
   under scope headings when reviewing multiple PLANs.
 
-Preserve explicit `None`, label missing information as undocumented and
-attribute conflicting claims to their sources. Keep relevant `OPEN:` items.
+For contract 4, read Boundaries from the project and Artifacts, Local Scripts
+and External dependencies from leaves. Match parent handoffs to child flows
+without counting a transfer twice. Collect open questions from their owners.
+Show an empty tab as having no entries. Only flag missing required information
+as undocumented. Preserve legacy `None`, source conflicts and relevant `OPEN:` items.
 
 ## Execution model
 

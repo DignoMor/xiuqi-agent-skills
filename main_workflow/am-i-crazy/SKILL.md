@@ -17,7 +17,7 @@ scope-modeling disciplines throughout the interview: challenge the plan,
 sharpen boundaries and contracts, stress-test dependencies, and cross-reference
 scripts. Defer edits until the plan-writing stage.
 If `PLAN.md` exists in the scope or child scopes, use it to guide the session.
-Test each change the user proposes to existing plans against their Aims and
+Test each change the user proposes to existing plans against the top-level Aims and
 contracts before grilling it: say whether it is applicable, conditionally
 applicable, contradictory, or outside the scope, cite the plan evidence, and
 name every scope, contract, and dependency it affects.
@@ -38,7 +38,7 @@ proposing workflow steps and deciding which choices are routine.
 
 Continue in this conversation with [plan writing](references/plan-writing.md).
 Carry the interview decisions into the written PLANs, then get approval of
-their Aims, scope handoffs, and Glossaries on the `/audit-scope` review page
+the project Aims, scope handoffs, and project Glossary on the `/audit-scope` review page
 before the PLAN commit. Resume from existing plans or scratch
 handoffs when possible. After the PLAN commit, resolve consequential interface
 decisions and commit the required local script API contracts using the linked procedures.

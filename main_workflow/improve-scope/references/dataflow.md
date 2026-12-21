@@ -55,7 +55,7 @@ intermediate scope pass through files it does not use.
 
 2. **Confirm the final deliverables.** List the deliverables the PLANs name
    as the scope's end products: the figures, tables, reports, and datasets that
-   answer its aims or that scopes outside the tree consume. For each, give the
+   answer the top-level PLAN’s aims or that scopes outside the tree consume. For each, give the
    producing scope and the aim or outside consumer it serves. List separately
    the outputs that look intermediate. Ask the user to confirm or correct the
    final list, and wait. The confirmed deliverables, with their meaning and

@@ -67,7 +67,10 @@ Job generation also requires `/xp-pipeline-tools`.
 1. **Check PLANs and inventory local scripts.** Walk the active PLAN tree
    from the top-level scope, including the root and excluding sidecars.
    Read every PLAN in the project for shared contracts and dependencies.
-   Compile each required script's owning scope, spec,
+   For contract 4, check immediate-child handoffs at each parent against
+   leaf artifact contracts. Resolve project decisions at the top level and
+   follow consumer references to owning leaves. Read legacy layouts as written.
+   Compile each required script's owner (a leaf in contract 4), spec,
    implementation, existing tests, and runtime environment. Check PLAN contracts
    and dependencies, including external inputs. Account for local Python embedded
    in work-shell sources as a local-script gap. Require committed, clean PLANs
