@@ -61,7 +61,8 @@ requirements.
 
    ## PLAN contract
    <Link to the owning PLAN and identify the Local Scripts entry and named
-   artifacts this script consumes and produces.>
+   artifacts this script consumes and produces. Use links for traceability.
+   Leave run settings, dataset inventories and approved counts in the PLAN.>
 
    ## Interface
    <State what one invocation covers, which inputs belong together and why, and
@@ -70,7 +71,8 @@ requirements.
    say when the complete set is consistent. Use a sentence or two for a simple
    contract or a compact outcome table when the caller must distinguish cases.
 
-   Follow with a runnable example showing the entrypoint and grouped inputs.
+   Follow with a runnable example using illustrative paths and grouped inputs
+   independent of the current analysis.
 
    Define the arguments, error diagnostics, side effects, and runtime dependencies.
    Inputs: Link each input to its authoritative definition, using upstream format
@@ -82,10 +84,12 @@ requirements.
    Link to the authoritative definition for outputs owned elsewhere.>
 
    ## Required behavior
-   <observable behavior and invariants>
+   <Define results in terms of supplied inputs and arguments. State intrinsic
+   constraints and how violations are handled.>
 
    ## Acceptance criteria
-   <Check behavior through the confirmed public seam. For a failure guarantee,
+   <Check behavior through the confirmed public seam with independent fixtures.
+   Prefer small synthetic examples with known results. For a failure guarantee,
    start from the relevant output state, reach the failure point the guarantee
    covers, and check the exit status and promised output state.>
 
@@ -93,6 +97,13 @@ requirements.
    - <YYYY-MM-DD>: Specified the local script interface.
    ```
 
+   Apply “Reuse across analyses” from the Local program boundary in
+   `/xiuqi-engineering-guide` to new and revised specs. Check that changing
+   only the dataset would leave the examples, defaults, validation rules and
+   acceptance criteria valid. If an existing spec enforces a run-specific
+   choice, confirm any required check is covered by the PLAN. Return missing
+   analysis decisions to plan writing. Treat removal of an enforced constraint
+   as a behavior revision under the status rules below.
    Follow the "Python and Bash responsibilities" section of `/xiuqi-engineering-guide`.
    Specify explicit input/output paths and parameters for intended reuse, leaving
    run-specific values and runtime path resolution to Bash. Keep computation

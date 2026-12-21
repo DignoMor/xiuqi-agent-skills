@@ -33,8 +33,10 @@ implementation and review.
      Small supporting modules must follow the local program boundary in
      `/xiuqi-engineering-guide` and respect planned ownership and dependencies.
    - **Read-only inputs.** Use the committed PLAN, spec and upstream contracts
-     as fixed requirements. Return conflicting interfaces and contract gaps
-     to the coordinator for classification.
+     as fixed requirements for their respective roles. Implement and test the
+     reusable behavior in the spec. Leave checks against the actual dataset's
+     approved counts and selections to the workflow. Return conflicting
+     interfaces and contract gaps to the coordinator for classification.
    - **Checks.** Follow [test-first](test-first.md) in red-green slices at
      the seam named by the committed acceptance criteria. Apply the coding
      guidelines in `/xiuqi-engineering-guide` and test observable behavior

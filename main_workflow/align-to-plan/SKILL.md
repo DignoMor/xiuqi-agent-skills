@@ -75,6 +75,9 @@ Job generation also requires `/xp-pipeline-tools`.
    and dependencies, including external inputs. Account for local Python embedded
    in work-shell sources as a local-script gap. Require committed, clean PLANs
    and consistent local script API contracts with status `Ready` or `Implemented`.
+   Check that each interface supports the planned use. Track dataset-specific
+   requirements such as approved counts as workflow checks. Their absence from
+   a spec is expected. Route a spec that hard-codes them for upstream revision.
    Missing implementations and tests for `Ready` local script API contracts are work to
    delegate. Missing, `Draft`, contradictory, or uncommitted requirements need
    upstream resolution. Preserve uncommitted implementation and test changes;

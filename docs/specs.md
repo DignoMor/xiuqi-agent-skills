@@ -14,4 +14,9 @@ and dependencies. Each scope tracks its own unresolved questions.
 
 The owning leaf's **Local Scripts** entry names the capability and points to the local script API contract. The local script API contract identifies the PLAN entry it fulfills. A change to the analysis belongs in the PLAN. A change to the script's public interface belongs in its local script API contract.
 
+For example, a leaf PLAN may require a selection of 37 elements. The workflow
+checks that count. The summarizer’s contract promises one row per supplied
+element, and its tests verify that rule on synthetic selections. Changing the
+approved selection leaves the script, contract and tests unchanged.
+
 Slide briefs are mutable presentation materials and currently fall outside the version-controlled specs.
