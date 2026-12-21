@@ -296,7 +296,7 @@ def scan_tree(ws, runner, stale_days, tracked):
             if fields.get('scope_role') == 'top-level':
                 top_level.add(fields.get('top_level_scope', ''))
             contract = fields.get('plan_contract', '1')
-            if contract in ('1', '2'):
+            if contract in ('1', '2', '3'):
                 emit('plan-contract-' + contract, 'route:improve-scope', rel(os.path.join(root, 'PLAN.md')),
                      'earlier PLAN layout, use /improve-scope migrate')
             if '.git' in os.listdir(root) and fields.get('scope_role') not in (None, 'top-level'):

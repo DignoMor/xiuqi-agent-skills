@@ -20,7 +20,7 @@ requirements.
 
 ## Steps
 
-1. **Pin the script.** Pin the owning scope under
+1. **Pin the script.** Pin the owning leaf under
    the "Pin the scope" section of `/scope-modeling`.
    Then identify the PLAN, Local Scripts entry,
    `.scratch/handoffs/<script_name>.md`, intended spec, implementation path,

@@ -44,7 +44,7 @@ its Hello world locator and verification outcome in its own test record.
 | Skill | Owns |
 | --- | --- |
 | `/scope-modeling` | Scope and artifact ownership, and the Git guide (one repository per top-level scope, declared in PLAN frontmatter) |
-| `/xiuqi-engineering-guide` | Analysis plan structure (contract 3), local script boundaries, CLI design, coding guidelines, and offline HTML artifacts |
+| `/xiuqi-engineering-guide` | Analysis plan structure (contract 4), local script boundaries, CLI design, coding guidelines, and offline HTML artifacts |
 | `/pipeline-finish` (model-invoked) | The Bash completion marker and its interpretation. A marker-absent run may be green with a warning when deliverable and file-time sanity checks pass. |
 
 ## Tool skills

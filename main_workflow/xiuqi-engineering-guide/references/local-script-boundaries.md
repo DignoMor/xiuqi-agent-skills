@@ -26,7 +26,7 @@ integrating it into the pipeline.
 Keep each local program's public interface focused. Allow small supporting
 modules when they separate computation from the command-line interface or share
 logic across identified callers. Specify and test observable behavior through
-the public interface. Shared code has one explicit owning scope; record its
+the public interface. Shared code has one explicit owning leaf; record its
 callers and any cross-scope dependency in the relevant plans. Choose an external
 tool when the capability warrants an independently maintained package; file
 count or session length alone does not determine that boundary. Introduce

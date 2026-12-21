@@ -94,7 +94,9 @@ Report repairs, commits, retained storage and unresolved paths.
 
 For a full upgrade, pass the inventory to the planning workflow. Compare
 each active scope in the requested tree with the current engineering guide
-template and migration table. Include missing, malformed and legacy plans
+template and migration table by role. For contract 4, reconcile project
+content at the root and artifact and script contracts at owning leaves before
+removing duplicate sections. Preserve original plans for blocked transfers. Include missing, malformed and legacy plans
 even when scientific aims are unchanged. Repair evidence-backed omissions,
 preserve decisions, dependencies and deliverables, and record unsupported
 requirements as `OPEN:`. Update the contract version only with the matching

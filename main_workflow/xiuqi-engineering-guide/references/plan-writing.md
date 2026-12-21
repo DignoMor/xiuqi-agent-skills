@@ -1,9 +1,7 @@
 # Plan writing
 
-The PLAN is the scope-level spec. As a self-contained execution model, it states the question,
-the evidence available, the decisions already made, the ordered work, and the
-contracts connecting that work. It separates known facts from unresolved
-questions so another agent can execute it without reconstructing its context.
+The PLAN tree is the execution model for a project. Each scope records its
+own decisions and references the contracts it relies on.
 
 Use [PLAN_TEMPLATE.md](PLAN_TEMPLATE.md) as the canonical plan structure.
 When the plan describes analysis scopes, load `/scope-modeling` and apply
@@ -15,42 +13,50 @@ reuse or rerun previous attempts in execution records. A pinned analysis
 run identifies a required input (see [Analysis runs](#analysis-runs)).
 It does not prescribe which scheduler attempt to reuse.
 
-## Two readers
+## Contract 4 by role
 
-A PLAN has two parts with different readers.
+| Role | Workflow and data flow | Other sections |
+| --- | --- | --- |
+| Top-level | Immediate children and handoffs | Proposal (Rationale, Aims, Approaches), project Boundaries and numbered Glossary |
+| Intermediate | Immediate children and handoffs | None by default |
+| Leaf | Its own ordered operations and validation | Artifacts, Local Scripts when needed, External dependencies including the job environment |
 
-- **Proposal** (`Rationale`, `Aims`, `Approaches`) is for a human who knows
-  the science but not the pipeline. Write prose. Do not cite scope paths, file
-  formats, tool parameters, thresholds, or script names; refer to data and
-  products in scientific terms. `Approaches` has one subsection per aim, in
-  aim order, and holds the consequential design choices and their
-  justification.
-- **Execution model** has three sections. **Workflow and data flow** describes
-  the scopes and their handoffs. **Artifacts** defines what the workflow reads
-  and writes. **Execution notes** records the supporting details. Presentation
-  of results belongs to `/present-results`.
+Use **Execution notes** for Local Scripts, External dependencies, Boundaries,
+Glossary and Open questions as applicable. Track an open question once at
+the deciding scope with its owner and any blocked step. Omit empty labels
+and headings. Missing requirements still need an explicit `OPEN:`.
 
-## Migration to contract 3
+## Migration to contract 4
 
-Write `plan_contract: 3` for new and revised plans. Migrate a plan when it
-is next written. Preserve settled requirements, including explicitly requested
-outputs, during migration.
+Write `plan_contract: 4` for new and revised plans. Read unchanged plans in
+their existing layout. When revising a legacy PLAN, migrate its content and
+any affected owners together. Preserve settled requirements, deliverables,
+reviews and unresolved decisions. Verify the destination before removing a
+source entry. If ownership conflicts or edits would exceed the authorized
+scope, report the blocker and retain the original content and version.
 
-| Earlier content (contract 1 or 2) | Contract 3 location |
+| Earlier content (unversioned or contracts 1–3) | Contract 4 destination |
 | --- | --- |
-| Human Notes or Rationale | Proposal / Rationale |
-| Aims, Input prose, Design choices, Approaches | Proposal / Aims and Approaches. Retain the scientific questions and rationale for the approach. Mark an unsupported aim `OPEN:`. |
-| Scopes, Dependency graph, Data flow, Per scope workflow | Workflow and data flow, one ordered entry per scope |
-| Input contracts, Artifacts, Deliverables (all categories) | Artifacts, one entry per item the workflow consumes or produces |
-| Local Scripts, External dependencies, Out of scope or Boundaries, Glossary, Open questions | Execution notes, under the corresponding label |
+| Human Notes, Rationale, Aims, Input prose, Design choices, Approaches | Consolidate scientific content under the corresponding top-level Proposal aim. Preserve rationale and flag unsupported aims `OPEN:`. Move operational choices to leaf workflows. |
+| Out of scope, Boundaries, Glossary | Top-level Execution notes. Merge equivalent terms, preserve existing project numbers, update references and flag conflicting definitions. Keep field definitions with their artifacts. |
+| Scopes, Dependency graph, Data flow, Per scope workflow | Immediate child handoffs at each parent and executable actions at leaves |
+| Input contracts, Artifacts, Deliverables | Owning leaf's Artifacts, with references from consumers |
+| Local Scripts, External dependencies | Owning leaf's Execution notes. Identify one leaf per shared script and link callers. Preserve existing code paths during PLAN migration. |
+| Open questions | Deciding scope's Execution notes, only while unresolved |
 
 ## Data flow
 
-Describe each scope once, in dependency order. Name its purpose, inputs and
-their producers, ordered actions, outputs, and downstream consumers where
-they exist. Identify external sources directly. Add a graph if it clarifies
-branches or joins. Reference artifact names consistently and keep format
-contracts in **Artifacts**. Mark unresolved handoffs `OPEN:`.
+Each parent describes only its immediate children in dependency order. Name
+their purposes, input sources, outputs, consumers and readiness conditions.
+For a handoff between subtrees, name the two children at their common parent
+and carry the input or output through the relevant child boundaries. Link to
+child PLANs for details. Add a graph when it clarifies branches or joins.
+
+Each leaf describes its own actions, tools, parameters, cutoffs and validation.
+Name the inputs, producers, outputs, consumers and version selection rules.
+The producing leaf defines each output contract once. Designate one introducing
+leaf for each external input. Other leaves reference that definition, even
+when they read the external source directly. Mark unresolved handoffs `OPEN:`.
 
 ### Worked example: cortex overlap
 
@@ -95,8 +101,8 @@ to describe it.
 
 ## Mutual understanding
 
-Present the numbered Aims, each scope's inputs and outputs with their handoffs,
-and the numbered Glossary (or `None`). A disagreement, an unresolved aim or
+Present the top-level numbered Aims and Glossary once alongside the reviewed
+scopes’ inputs, outputs and handoffs. A disagreement, an unresolved aim or
 handoff, or a missing glossary term blocks agreement until resolved or
 explicitly accepted as open. During plan writing, `/am-i-crazy` asks once
 for agreement on anything a confirmed handoff does not already cover, then
@@ -110,20 +116,16 @@ code. An **analysis run** is used only when the user indicates that an old
 analysis should be kept for reference. `/scope-modeling` owns what an analysis
 run is and where its folders live; this skill owns how the PLAN records it.
 
-When a scope opts in:
+When the user requests retained runs:
 
-- State the opt-in in **Approaches**, under the aim the scope serves: that it
-  keeps analysis runs, and why the earlier analysis must remain available. A per-project
-  request applies the opt-in to every leaf the user names, each recorded in its
-  own PLAN.
-- Write the location rule in **Artifacts** as
-  `<resolved scope path>/<run>/…`, where `<run>` is the run identifier defined
-  in `/scope-modeling`.
+- Explain why under the relevant top-level **Approaches** aim.
+- Record the opt-in for each selected leaf in its **Artifacts** location rule
+  `<resolved scope path>/<run>/…`. Apply a project request to the named leaves.
 - Make every consumer of a run-keeping producer name the run it reads as a
   pinned run identifier in its Bash substitution lists, resolved alongside the
   abstract path at runtime. A consumer that reads an unnamed "latest" run has
   an `OPEN:` contract.
-- Define any run label in the **Glossary**.
+- Define any run label in the top-level **Glossary**.
 
 Scopes that do not opt in keep the default single live output; do not add run
 folders, symlinks, or run manifests to them.
@@ -132,31 +134,16 @@ For scope-owned code, apply the [local program boundary](local-script-boundaries
 
 ## Formulation
 
-1. **Write the Proposal.** State the rationale, numbered testable aims, and
-   one approach per aim with the consequential choices and their justification.
-2. **Describe the workflow.** Follow [Data flow](#data-flow). Account for
-   every scope and every handoff. When downstream work depends on completion,
-   describe readiness and how the consumer selects the completed output.
-3. **Define the artifacts.** Describe each input and output once with its
-   meaning, location rule, and authoritative format contract. Link to the
-   owning spec or tool documentation, or define the format when the PLAN owns it.
-
-4. **Make execution unambiguous.** Record the per-scope workflow, tools,
-   external dependencies including each leaf's tool environment, required
-   local capabilities and spec paths, boundaries, glossary terms, and open questions.
-   Identify who owns each question and which step must wait, if any. Link to
-   the owning child PLAN when applicable. The
-   **Glossary** defines non-obvious scope-specific terms, labels, and
-   identifiers, including any analysis run label, as a numbered list the user
-   can refer to by number, or states `None`; it is
-   presented at the mutual understanding gate. When the user asked to keep an
-   old analysis for reference, record the analysis run as described under
-   [Analysis runs](#analysis-runs).
-   Done when: every applicable template section is non-empty; **Local Scripts**
-   is either `None` or names every required local script, capability, artifact
-   contract, runtime constraint, and intended spec; every Python operation
-   within the local program boundary maps to one of those entries; known facts are evidence-backed;
-   and unknowns are visibly marked rather than invented.
+1. At the top level, write the scientific rationale, numbered testable aims
+   and one approach per aim. Justify consequential choices. Define the project
+   boundary and append new glossary terms without renumbering existing ones.
+2. Apply [Data flow](#data-flow) at every level. Verify handoffs against the
+   owning leaf contracts, including [retained runs](#analysis-runs).
+3. At each leaf, document artifact meanings, locations and formats. Check
+   the tool environment and map every in-scope Python operation to a Local
+   Scripts entry with capability, artifact references, runtime constraints
+   and intended spec.
+4. Check applicable sections against evidence and mark unknowns `OPEN:`.
 
 Formulation does not itself authorize editing files. When `/am-i-crazy`
 invokes this skill, return the formulated content to that workflow for writing.

@@ -28,7 +28,7 @@ rule. Edit job-generation sources only, never generated jobs.
 
 | User intent | Route |
 | --- | --- |
-| Stress-test a question or turn settled analysis into trustworthy plans | `/am-i-crazy`. Resume settled decisions from the conversation or scope handoff. Agree on Aims, data flow and Glossaries, write the PLAN tree and commit local script API contracts. |
+| Stress-test a question or turn settled analysis into trustworthy plans | `/am-i-crazy`. Resume settled decisions from the conversation or scope handoff. Agree on project Aims, data flow and the project Glossary, write the PLAN tree and commit local script API contracts. |
 | Revise an existing PLAN or change a local script API contract | Start a fresh `/am-i-crazy` session on the scope. |
 | Explore simpler data flow for crowded scopes or too many dependency edges | Use the `/improve-scope simplify` review, then its `/am-i-crazy` handoff for the chosen option. |
 | Review outdated data and stale outputs for cleanup | Use the `/improve-scope cleanup` review. |

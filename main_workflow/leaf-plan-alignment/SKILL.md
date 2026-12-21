@@ -50,7 +50,8 @@ completion-marker checks.
 
 ## Align the leaf
 
-1. Compare workflow sources and data setup with the PLAN, documented script
+1. Resolve referenced input contracts from their owning leaves and terms from
+   the project Glossary. Compare workflow sources and data setup with the PLAN, documented script
    interfaces, and upstream contracts. Inspect the data setup per the
    workspace data rule; check resolved paths exist separately.
    Distinguish future outputs of scheduled producers from missing external inputs.

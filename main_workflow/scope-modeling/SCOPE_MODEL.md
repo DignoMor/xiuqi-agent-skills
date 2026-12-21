@@ -81,8 +81,8 @@ local program logic.
 By default a scope has one live output, the resolved data path of the scope,
 and rerunning overwrites it. An **analysis run** is one dated execution of a
 scope whose results are kept for reference. Use it only when the user indicates
-that an old analysis should be kept; the owning PLAN records the opt-in under
-**Approaches** following the "Analysis runs" section of `/xiuqi-engineering-guide`.
+that an old analysis should be kept; the top-level **Approaches** explains why and
+each selected leaf records the opt-in in **Artifacts** following the "Analysis runs" section of `/xiuqi-engineering-guide`.
 
 A run has one identifier, `<run>`, shared by its two sides:
 
@@ -98,7 +98,7 @@ A run has one identifier, `<run>`, shared by its two sides:
 
 The identifier is `YYYYMMDD`, with an optional `_<label>` suffix when more than
 one run shares a date or a run needs a name. Every label is defined in the
-PLAN **Glossary**.
+top-level PLAN **Glossary**.
 
 A run folder is not a subscope. Exclude `<run>` segments from the recursive
 scope tree and from scope-path resolution, like sidecars. A consumer of a
@@ -122,19 +122,26 @@ Every active scope carries a `PLAN.md`. It begins with YAML frontmatter:
 ---
 top_level_scope: 8-Reporter/Alex_TRECC01_QUASARR_202609
 scope_role: leaf
+plan_contract: 4
 ---
 ```
 
 `top_level_scope` is the full abstract path of the owning top-level scope; a
 top-level PLAN names itself. `scope_role` is `top-level`, `intermediate`, or
-`leaf`; `plan_contract` names the template layout. The body has a
-human-facing **Proposal** (rationale, aims, approaches) and an agent-facing
-**Execution model** that owns the analysis boundary, inputs and outputs with
-artifact contracts, scope order and handoffs, and runtime
-environments. It names each required local capability, its runtime
-constraints, and links to the specification intended to supply it. That
-specification owns the script interface and records current implementation
-status in its Status section.
+`leaf`; `plan_contract` names the template layout. For contract 4:
+
+- Only the top-level PLAN owns the Proposal (Rationale, Aims, Approaches),
+  Boundaries and project Glossary.
+- Every PLAN has an Execution model with Workflow and data flow. Parents
+  describe only immediate children and their handoffs. Leaves describe
+  their own execution and validation.
+- Only leaves own Artifacts, Local Scripts and External dependencies.
+  Producers define outputs and one introducing leaf defines each external
+  input. Consumers reference the owning contracts. Each local capability
+  names its runtime constraints and intended spec, which owns interface and status.
+- Keep Open questions at the deciding scope while unresolved. Omit empty
+  sections. Follow the plan writing reference in `/xiuqi-engineering-guide`
+  for migration and the full template.
 
 Every **leaf** PLAN.md documents under **External dependencies** the
 **tool environment** that runs the leaf's jobs — the environment name as wired in

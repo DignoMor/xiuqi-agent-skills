@@ -74,12 +74,12 @@ commit in step 8, and the specification stage without further approval.
    `/xiuqi-engineering-guide`: record run-specific configuration
    in the workflow and describe local Python capabilities independently of the
    scope directory layout. Leave exact interface arguments to local script API contracts.
-   Formulate each scope from its own point of view and keep shared artifact
+   Apply the contract 4 role table to each scope and keep shared artifact
    contracts, dependency edges, and open questions consistent with every plan
    under the top-level scope, including siblings outside the working subscope. For revisions, use the evidence inventory to identify affected plans,
    follow changed contracts to their producers and consumers, and include any
    parent summaries or dependency edges that must change. Edit plans outside
-   the working subscope only to keep a shared contract consistent, and report
+   the working subscope only to keep shared contracts and project-level decisions consistent, and report
    those edits explicitly. Preserve settled content elsewhere. Continue checking consistency across the complete tree,
    expanding the affected set when those checks reveal another required change.
    Done when: every known fact has one owning plan location, every missing fact
@@ -90,39 +90,37 @@ commit in step 8, and the specification stage without further approval.
    Revisit the `OPEN:` questions affected by the revision. When the evidence
    shows the responsible person settled a question, write the decision into
    the relevant contract in the owning PLAN and remove the resolved question.
-   Write `None` under **Open questions** when the last question closes.
+   Remove **Open questions** when the last question closes and drop empty headings.
    Implementation behavior alone cannot establish human approval. For each
    affected question still open, retain its owner and any step that must wait.
    Put agreed decision rules and required reviews in the owning workflow.
    PLAN approval leaves those reviews pending. Leave edits uncommitted until step 8.
    Write only plans whose content changes; preserve unchanged files. Give every
    plan the frontmatter naming the top-level scope, its role, and
-   `plan_contract: 3`. When a plan to be written still uses the earlier layout,
+   `plan_contract: 4`. When a plan to be written still uses the earlier layout,
    rewrite the whole plan into the current layout following the migration
    table in `/xiuqi-engineering-guide`, and report that migration explicitly. Every
    discovered scope must still have a complete plan. Mark unknowns as `OPEN:`
-   under the relevant section.
-   Done when: every template section is non-empty (`OPEN:` counts), Local
-   Scripts is `None` or contains every required capability entry, and every
-   discovered scope has one self-contained `PLAN.md`.
+   at the owning scope. During migration include affected owners before
+   removing legacy content. Report any blocked transfers and preserve the
+   original version until resolved.
+   Done when: each PLAN covers its role, parents describe immediate children,
+   and each required script and artifact contract has one owning leaf.
 
 6. **Get approval on the review page.** This is the one human approval gate
    and the last human revision point. Follow **Audit delegation** in `/am-i-crazy`
    in plan-only mode. Set the output path to
    `<top-level scope>/.artifacts/<working scope name>_audit_<YYYYMMDD>.html`.
-   Keep this path for the final audit. The page carries, for every
-   plan under the working scope:
-
-   - its numbered, testable Aims;
-   - each scope's inputs, outputs, and numbered handoffs from Workflow and
-     data flow; and
-   - its Glossary, either its numbered term list or an explicit `None`.
+   Keep this path for the final audit. Show the top-level numbered Aims
+   and project Glossary once, even for a subscope review. Show inputs,
+   outputs and numbered handoffs for each reviewed scope. Preserve relevant
+   legacy terms and aims until migrated.
 
    If the audit is incomplete, report the gaps, leave PLAN edits uncommitted,
    and stop before requesting approval. Otherwise, present the review yourself.
    In chat, give the page's absolute path, name the plans that changed and
-   the handoff numbers they touch, and present the same three items directly
-   for any changed plan outside the working scope. Refer to handoffs by their
+   the handoff numbers they touch, and present any additional changes directly
+   for plans outside the working scope. Refer to handoffs by their
    page numbers from here on, as the user will.
 
    Ask once and wait for approval; `/xiuqi-engineering-guide` does not ask on its
@@ -134,7 +132,7 @@ commit in step 8, and the specification stage without further approval.
    and the Glossary. If the user stops without approving, leave the PLAN
    edits uncommitted and report their paths.
    Done when: the user has approved the Aims, scope handoffs, and
-   Glossaries on the page.
+   project Glossary on the page.
 
 7. **Reconcile local handoffs.** For each Local Scripts entry, derive the script
    stem and inspect its intended spec plus the top-level repository's state.
@@ -180,8 +178,8 @@ commit in step 8, and the specification stage without further approval.
 8. **Check and commit.** Re-read every written plan and refresh its
    inventory entries. Verify contracts and dependencies across the complete
    scope tree using that inventory; reread other sources only when changed,
-   incomplete, or needed to resolve a contradiction. Confirm that each written
-   plan's Aims, scope handoffs, and Glossary still match what the user approved
+   incomplete, or needed to resolve a contradiction. Confirm that the project
+   Aims, Glossary and affected handoffs still match what the user approved
    in step 6; a plan edited since then returns to step 6 for a new approval
    instead of being committed.
    Then make one PLAN commit in the top-level repository following the Git
@@ -190,7 +188,7 @@ commit in step 8, and the specification stage without further approval.
    diff summary with the commit; do not wait for approval of it. Keep
    `.scratch/handoffs/` ignored and out of commits. Preserve unrelated staged
    and unstaged changes; include only this run's plans.
-   Done when: the changed plans match the approved Aims, data flow, and Glossaries
+   Done when: the changed plans match the approved Aims, data flow, and project Glossary
    and are committed, pushed, and clean.
 
 9. **Report and run the specification stage.** Report PLAN paths and commits,

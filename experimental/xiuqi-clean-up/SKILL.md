@@ -104,7 +104,7 @@ something else, add a class to the scanner and a row here.
 | `old-runner` | the generated-job folder of the runner the leaf no longer uses, once the current generator exists; kept as a record of what ran | job rule (v0.6.0) | route `/align-to-plan` |
 | `old-runner` | `gen_<old runner>.sh` | job rule (v0.6.0) | route `/align-to-plan` |
 | `retired-entrypoint` | templates, lists, or Bash calling `YuLabDataAllocator.py` | data rule | route `/align-to-plan` |
-| `plan-contract-1`, `plan-contract-2` | Earlier PLAN layout (missing version, 1, or 2) | `plan_contract: 3` | route `/improve-scope migrate` |
+| `plan-contract-1`, `plan-contract-2`, `plan-contract-3` | Earlier PLAN layout (missing version, 1, 2, or 3) | `plan_contract: 4` | route `/improve-scope migrate` |
 | `nested-git` | nested `.git` in a non-top-level scope, `.gitmodules`, a bare repository no top-level PLAN names | one repository per top-level scope | route `/improve-scope migrate` |
 | `gitignore` | a top-level `.gitignore` missing Git guide lines for sidecars, caches, or the current runner | job rule (v0.6.0) | fix |
 | `present-results` | legacy `slides.md` | fixed results layout | route `/present-results` |

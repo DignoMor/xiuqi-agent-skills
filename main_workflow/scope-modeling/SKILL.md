@@ -112,7 +112,7 @@ the PLAN and lists declare it.
 
 ### Record design choices sparingly
 
-Only record a choice under **Approaches** in the Proposal when all three hold:
+Only record a choice under **Approaches** in the top-level Proposal when all three hold:
 
 1. **Hard to reverse** — changing your mind later costs meaningfully
 2. **Surprising without context** — a future reader will wonder why

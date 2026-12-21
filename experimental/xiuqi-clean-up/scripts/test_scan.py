@@ -42,6 +42,15 @@ class ScannerTests(unittest.TestCase):
         self.assertIn(('plan-contract-1', 'route:improve-scope', 'scope/PLAN.md'), findings)
         self.assertIn(('nested-git', 'route:improve-scope', 'scope/.gitmodules'), findings)
 
+    def test_only_earlier_numbered_plans_route_to_migration(self):
+        for version in (1, 2, 3, 4):
+            self.write(f'v{version}/PLAN.md', f'---\nplan_contract: {version}\n---\n')
+        findings = {row for row in self.scan() if row[0].startswith('plan-contract-')}
+        self.assertEqual(findings, {
+            (f'plan-contract-{v}', 'route:improve-scope', f'v{v}/PLAN.md')
+            for v in (1, 2, 3)
+        })
+
     def test_presentation_layout_and_stray_material(self):
         for name in ('index.html', 'slide.md', 'serve.py', 'verification-slides/latest.json',
                      'plot_a.py', 'plot_a.provenance.json', 'notes.txt', 'slides.md'):
