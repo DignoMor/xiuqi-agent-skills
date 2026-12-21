@@ -42,7 +42,8 @@
     documentation for externally defined formats. Identify the fields, keys,
     ordering, or other guarantees this consumer needs. Put its decisions about
     how to use those inputs under Required behavior.
-  - **Outputs**: state the output location and exact names. Give each artifact
+  - **Outputs**: define how arguments determine output paths and which filenames
+    the script fixes within a requested directory. Give each artifact
     this script owns a heading consumers can link to directly and define its
     format and meaning there.
   - **Missing values**: how a missing value differs from zero or empty, in

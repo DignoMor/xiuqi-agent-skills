@@ -30,7 +30,9 @@ optional hardening instead of treating it as a routine choice.
 Apply the "Python and Bash responsibilities" section of `/xiuqi-engineering-guide`
 when settling the interface. Expose explicit paths and parameters for intended
 reuse; keep run-specific values and data path resolution in the Bash caller.
-Distinguish intrinsic algorithm constants from values that vary by analysis.
+Apply “Reuse across analyses” in the guide’s Local program boundary before
+classifying requirements. A settled PLAN value can determine how Bash calls
+or checks the script without imposing any requirement on its interface.
 Shape the interface with the interface design rules in
 `/xiuqi-engineering-guide`.
 

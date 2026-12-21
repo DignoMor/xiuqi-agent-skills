@@ -72,7 +72,9 @@ substitution lists. Local specs own reusable Python interfaces.>
 <Leaf only. Reference upstream contracts by name and link. Define each
 output and each external input introduced here once. Give
 its name, meaning (including record units and population where relevant),
-location rule, and format contract. Link to the owning spec or tool documentation,
+location rule, and format contract. Record dataset-specific expectations
+such as an approved element count here and describe the check in the workflow.
+Link to the owning spec or tool documentation,
 or define the format here when the PLAN owns it. For retained runs, use
 `<resolved scope path>/<run>/…` and name the pinned run in the consuming
 workflow entry. Presentation of results belongs to `/present-results`.>

@@ -40,6 +40,24 @@ the later local-script grill and spec own its interface. If the required
 capability or artifact contract is unknown, record that PLAN gap as a blocking
 `OPEN:` item.
 
+## Reuse across analyses
+
+Keep the PLAN link for traceability. For each proposed script requirement,
+try another valid dataset or selection for the same operation. The contract
+should still hold unchanged.
+
+- The leaf PLAN owns the chosen inputs, settings and checks on this run.
+  Distinguish observed counts from approved requirements. An observation
+  alone creates no validation rule.
+- The script contract owns the operation, accepted formats and relationships
+  that hold across runs. Keep fixed sizes required by a format or algorithm.
+  Expose a parameter only when the operation needs a caller choice.
+- For example, if the PLAN requires 37 selected elements, the workflow checks
+  the selection against 37. A script summarizing the selection promises one
+  row per supplied element. Test that relationship with small synthetic
+  selections of different sizes. Adding an `--expected-count` argument just
+  to repeat the workflow check would couple the script to the analysis.
+
 ## Python and Bash responsibilities
 
 Local Python programs expose reusable interfaces through explicit input paths,

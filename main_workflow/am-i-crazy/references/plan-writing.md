@@ -137,7 +137,11 @@ commit in step 8, and the specification stage without further approval.
 7. **Reconcile local handoffs.** For each Local Scripts entry, derive the script
    stem and inspect its intended spec plus the top-level repository's state.
    Handle uncommitted spec changes first; for committed specs, check agreement
-   with the PLAN before routing by status. Reuse unchanged evidence from the
+   with the PLAN before routing by status. Check whether the reusable interface
+   supports the planned invocation. A different selection or expected count
+   alone needs no spec revision. Route a spec that imposes a run-specific
+   constraint through the contradictory-spec procedure below.
+   Reuse unchanged evidence from the
    inventory. Create missing handoffs, refresh those whose launch context has
    changed, and remove stale handoffs under the rules below; preserve handoffs
    already current. An unchanged plan does not exempt a missing or stale
