@@ -82,9 +82,11 @@ Job generation also requires `/xp-pipeline-tools`.
    List each required outcome from the requested PLAN tree, including parent
    handoffs, reviews and independent checks. For each, track its prerequisites,
    required evidence and current state in the session. Keep distinct outcomes
-   separate even when they share a leaf or job. Distinguish work that must
-   preserve existing results from work that requires a fresh run. On resume,
-   rebuild this list from current contracts, records and outputs. Revisit
+   separate even when they share a leaf or job. Record the user's rerun
+   request in the session. Honor pinned analysis inputs, but ignore any
+   PLAN instructions to reuse specific job attempts. On resume, recover
+   the request and its attempts from execution records and rebuild the
+   outcome list from current contracts, records and outputs. Revisit
    pending decisions immediately using step 5.
 
 2. **Coordinate implementation and verify readiness.** For each `Ready`
@@ -160,12 +162,23 @@ Job generation also requires `/xp-pipeline-tools`.
    then regenerate and recheck affected jobs before proceeding. Make one
    alignment commit per ready batch in the top-level repository holding its workflow-source
    and data-setup changes, separate from the implementation commits, and push.
-   Use
-   `/pipeline-finish` to determine the fresh-run set
-   independently of structural alignment. Reuse green results only when still
-   valid; include consumers invalidated by planned upstream reruns. Account for
-   queued/running attempts before creating duplicate submissions. Map jobs
-   back to the outcome list. For any uncovered requirement, perform authorized
+   Use `/pipeline-finish` to evaluate run evidence independently of structural
+   alignment. Choose jobs from the current request and that evidence without
+   editing the PLAN:
+
+   - By default, reuse still-valid green results and run jobs that lack them.
+   - For a targeted rerun, require fresh attempts for the requested jobs.
+   - For a clean rerun, require fresh attempts for every required job in the
+     active tree. Continue to verify external inputs without rerunning their
+     producers outside the authorized scope.
+
+   In all cases include consumers invalidated by planned upstream reruns.
+   Only attempts made for this request can satisfy its freshness requirement,
+   including on resume. Check queued and running jobs before submitting.
+   Hold conflicting submissions until earlier writers finish. Continue independent work.
+   Record each run or reuse decision, its reason and relevant job IDs in
+   the session handoff. Map jobs back to the outcome list.
+   For any uncovered requirement, perform authorized
    work or identify the blocker, even on structurally aligned leaves.
 
    Report exact data setup changes, jobs, and dependency edges as a progress update
