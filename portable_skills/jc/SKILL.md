@@ -19,7 +19,7 @@ require visual inspection. Leave labeled spaces for missing images in a deck.
 
 - When the user invokes JC with papers and gives no narrower request, create
   **one complete slide deck per paper**. A combined talk or a selected subset
-  takes precedence when requested. Pause for review only if asked.
+  takes precedence when requested. Pause for user review only if asked.
 - For new decks, honor the user's requested format. Otherwise, prefer a
   downloadable PowerPoint (.pptx) when you can reopen it and edit individual
   slides and their speaker notes without changing other slides. If that
@@ -98,7 +98,65 @@ pending edits across turns so that a request to save all includes each one.
 For timing estimates, count only spoken notes, state the assumed pace and
 estimate discussion separately.
 
-## Deliver and verify
+## Review before delivery
+
+Run this cycle internally on each complete deck, including inline drafts,
+before the first handoff. For scoped edits, read surrounding material for
+context and limit changes to the requested scope. Use a separate reviewer
+agent when available and permitted. Otherwise perform the same roles in
+separate passes. Keep comments and decisions outside slides and notes.
+Show the thread only on request.
+
+### Reviewer — request changes
+
+Read the actual slides and spoken notes together in presentation order.
+At each claim, use only the intended audience's background and what they
+have seen or heard up to that point. Check accuracy against the paper.
+Neither the paper nor a later explanation fills an earlier gap. Accept
+context established on a preceding slide without asking for repetition.
+
+For each gap, send the author a **Changes requested** comment with the
+slide number, location (such as opening notes or figure label), exact
+quote, what the listener still needs to know and what the fix must
+establish. For a gap spanning slides, identify both slides and locations.
+Flag missing reasoning only when the context leaves a question unanswered.
+
+- **Assumed context.** At “the main statistical problem,” can listeners name
+  the analysis and what is being compared?
+- **Ambiguous subject.** At “we want to identify,” can they distinguish a
+  routine goal from the authors' aim or the presenter's own proposal?
+- **Missing motivation.** Before hearing that an estimate is unreliable,
+  do they know the task and why it needs that estimate? For example, explain
+  how within-group variation helps assess a difference between groups
+  before explaining why few replicates make that variation hard to estimate.
+- **Rhetorical transition.** If “so how do we solve this?” leaves the link
+  implicit, request a direct statement explaining how the next method
+  addresses the specific limitation.
+
+Include these checks in the same review.
+
+- Read every slide title in sequence. Flag any question, even without a
+  question mark. Require a statement supported by the slide.
+- Can the presenter read the notes aloud without improvising explanations?
+  Can a listener explain why each experiment follows and what it establishes?
+  Can they reconstruct one value for each calculation from the notes?
+- Does each transition lead to the analysis actually shown next? Can the
+  audience see the evidence for each inference when it is made?
+- Can you trace every personal judgment to something the user explicitly
+  said or wrote? Request removal of unsupported judgments.
+- Does each visual cue match the actual slide crop, including panel position,
+  labels and colors? Inspect rendered slides for legibility and clipping.
+- Do the Methods and captions support the stated design, controls, units
+  and comparisons? Does the visible evidence support the interpretation?
+
+### Author — revise and save
+
+Address every comment in the slides and notes as applicable. Check the
+whole talk for the same reasoning gap in different words and fix every
+affected occurrence in scope. Preserve scientific meaning, uncertainty
+and user-approved material. Report out-of-scope issues separately. If a
+fix requires changing approved wording or choosing between conflicting
+interpretations, preserve the passage and ask the user for that decision.
 
 Use the available presentation tools. For edits, compare the revised notes
 with the starting version before saving and again on reopening. Verify each
@@ -106,25 +164,22 @@ requested change on its intended slide and restore any unintended changes
 to surrounding passages. Check saved notes and slide placement for new decks
 too. Render slides directly where possible. If rendering
 requires PDF conversion and the user did not explicitly request it, skip
-rendering and report that limitation.
+rendering and report that limitation. Return the current deck and the
+locations changed for each comment to the reviewer.
 
-Review the talk in order. Fix gaps within the requested scope and report
-issues outside it without rewriting approved material.
+### Reviewer — verify and resolve
 
-- Read every slide title in sequence. Rewrite any question as a statement
-  supported by the slide, even if the question lacks a question mark.
-- Can the presenter read the notes aloud without improvising explanations?
-  Can a listener explain why each experiment follows and what it establishes?
-  Can they reconstruct one value for each calculation from the notes?
-- Does each transition lead to the analysis actually shown next? Can the
-  audience see the evidence for each inference when it is made?
-- Can you trace every personal judgment to something the user explicitly
-  said or wrote? Remove any you cannot trace.
-- Does each visual cue match the actual slide crop, including panel position,
-  labels and colors? Inspect rendered slides for legibility and clipping.
-- Do the Methods and captions support the stated design, controls, units
-  and comparisons? Does the visible evidence support the interpretation?
+Reopen the saved revision and check each comment against the actual
+slides and notes, including equivalent occurrences and transitions into
+and out of every edit. Repeat affected evidence and visual checks. Mark
+**Resolved** only when the listener has the missing context where needed.
+Return remaining or new gaps to the author and repeat until all in-scope
+comments are resolved. If export or readback is unavailable, review the
+latest accessible draft and report which saved changes remain unverified.
 
+## Deliver
+
+Check that the deliverable contains no review markup.
 Return a working link or file for each deck. Report what you verified,
 distinguishing saved content from rendered appearance, and identify any
 checks you could not perform.
