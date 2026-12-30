@@ -19,7 +19,7 @@ require visual inspection. Leave labeled spaces for missing images in a deck.
 
 - When the user invokes JC with papers and gives no narrower request, create
   **one complete slide deck per paper**. A combined talk or a selected subset
-  takes precedence when requested. Pause for review only if asked.
+  takes precedence when requested. Pause for user review only if asked.
 - For new decks, honor the user's requested format. Otherwise, prefer a
   downloadable PowerPoint (.pptx) when you can reopen it and edit individual
   slides and their speaker notes without changing other slides. If that
@@ -35,6 +35,9 @@ require visual inspection. Leave labeled spaces for missing images in a deck.
   paper's organization. Neither request implies a new deck.
 - For rehearsal edits, locate the current slides by title and content before
   using slide numbers. Preserve approved visuals unless asked to change them.
+  Separate takes, instructions and side questions. Answer asides in chat.
+  If asked to wait, collect takes until the presenter requests edits.
+  Track pending edits across turns and include each one when asked to save all.
 
 ## Read the evidence
 
@@ -59,72 +62,35 @@ Verify figure numbers and panel letters against the source. If a supplement
 or panel is missing, say which conclusion remains uncertain. Carry corrections
 into both slides and notes.
 
-## Draft or revise the presentation
+## Coordinate presentation work
 
-For a new deck or an inline deck draft, follow both guides in order.
-For revisions, read the guide for each part being changed and apply it
-only within the requested scope.
+For each deck, inline draft or presentation edit, dispatch two distinct
+subagents. You coordinate the work and handle user decisions. Only the
+author edits the presentation. Only the reviewer can approve it.
 
-1. Before planning or revising slides, read the [slide guide](references/slides.md).
-   Choose the evidence for each slide and check that it will be legible.
-2. Before writing or revising notes, including rehearsal edits, read the
-   [speaker-note guide](references/speaker-notes.md). Write against the
-   actual slides or the planned panels in an inline draft.
+Give both subagents the audience, request, scope, approved material,
+accessible source evidence, format constraints and evidence checks above.
+Include the current presentation and rehearsal instructions when relevant.
+Send each subagent its own guide and any resources it needs.
 
-## Edit a rehearsal
+1. Dispatch the [author](references/author.md) to create or edit the slides
+   and notes. Wait for the complete saved deck or inline draft.
+2. Dispatch a different [reviewer](references/reviewer.md) to inspect that
+   version in presentation order. Supply the actual slides and notes, using
+   a fresh readback if the reviewer cannot open the deck directly.
+3. Relay all comments to the author. Return each revised version and the
+   changed locations to the reviewer with the open comments. Repeat until
+   the reviewer approves the version to deliver. Keep the thread private
+   unless requested. Surface conflicts requiring user judgment and report
+   out-of-scope issues separately.
 
-If the presenter asks you to wait, collect the takes until they ask for edits.
-Start from the current notes plus pending approved edits. Separate spoken
-takes, editing instructions and side questions. Answer asides in chat and
-include them in the talk only on request. “I'll skip the first paragraph”
-sets the starting point for this take. Keep that paragraph verbatim.
-Remove a passage only when explicitly asked. If intent is ambiguous, preserve
-the passage and ask about just that edit.
+If the host cannot run two distinct subagents, provide the best available
+draft using the author guide. Check it against the reviewer guide and
+disclose that independent review remains incomplete. Never count self-review as approval.
 
-Use the latest complete take only for the passage it covers. Keep all
-untouched wording and paragraph order verbatim. Remove false starts and
-transcription errors, preserving the presenter's order, emphasis, intentional
-cuts and explicitly stated opinions. Preserve the speaker's degree of
-certainty. Never infer a stance from tone, emphasis or a question.
-Check numerical slips against the paper.
-Keep proposed extensions distinct from published findings and preserve open
-questions as questions.
+## Deliver
 
-Apply deck-wide instructions wherever they fit. For local feedback, flag
-similar issues elsewhere separately and leave approved text intact.
-
-Apply requested changes directly to the presentation when possible. Track
-pending edits across turns so that a request to save all includes each one.
-For timing estimates, count only spoken notes, state the assumed pace and
-estimate discussion separately.
-
-## Deliver and verify
-
-Use the available presentation tools. For edits, compare the revised notes
-with the starting version before saving and again on reopening. Verify each
-requested change on its intended slide and restore any unintended changes
-to surrounding passages. Check saved notes and slide placement for new decks
-too. Render slides directly where possible. If rendering
-requires PDF conversion and the user did not explicitly request it, skip
-rendering and report that limitation.
-
-Review the talk in order. Fix gaps within the requested scope and report
-issues outside it without rewriting approved material.
-
-- Read every slide title in sequence. Rewrite any question as a statement
-  supported by the slide, even if the question lacks a question mark.
-- Can the presenter read the notes aloud without improvising explanations?
-  Can a listener explain why each experiment follows and what it establishes?
-  Can they reconstruct one value for each calculation from the notes?
-- Does each transition lead to the analysis actually shown next? Can the
-  audience see the evidence for each inference when it is made?
-- Can you trace every personal judgment to something the user explicitly
-  said or wrote? Remove any you cannot trace.
-- Does each visual cue match the actual slide crop, including panel position,
-  labels and colors? Inspect rendered slides for legibility and clipping.
-- Do the Methods and captions support the stated design, controls, units
-  and comparisons? Does the visible evidence support the interpretation?
-
+Check that the deliverable contains no review markup.
 Return a working link or file for each deck. Report what you verified,
 distinguishing saved content from rendered appearance, and identify any
 checks you could not perform.
