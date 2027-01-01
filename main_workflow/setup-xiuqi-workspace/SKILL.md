@@ -44,7 +44,7 @@ approval for each install and recheck availability before proposing defaults.
 Show current and proposed settings together. On refresh, summarize unchanged
 settings in one block and highlight changes. Include availability, both
 defaults, shipped assignments grouped by manager, local and unavailable
-rows, data settings, runner and slide preferences. Reuse decisions already
+rows, data settings, runner, interface and slide preferences. Reuse decisions already
 made during this run.
 
 Ask for confirmation of routine settings as a group and collect unresolved
@@ -89,6 +89,13 @@ When `.xiuqi-agent-skills/doc/jobs.md` is already installed, read its
 is recorded, propose `slurm`. When switching
 runners, explain that each leaf keeps its old generator and generated-job
 folder until its next `/align-to-plan` pass.
+
+#### Choose the interface
+
+Ask “Do you prefer the CLI or the app?” in the setup proposal, including
+on refresh. Explain that the CLI choice adds a plain-text file path rule
+and the app choice leaves file links to the app. Wait for an explicit choice
+before proposing changes to file references.
 
 #### Confirm slide preferences
 
@@ -214,16 +221,19 @@ approval diff. Keep a single copy and preserve any stricter local exceptions.
   unrelated external paths read-only. A script contract alone grants no such access.
 ```
 
-Merge the following rule into the workspace's existing behavior section,
-matching its heading and list style. If the rule is already present, keep
-it. If there is no behavior section, add one after the workspace rules.
-Preserve the workspace's other instructions.
+Only for **CLI**, merge the following rule into the workspace's behavior
+section, matching its heading and list style. Keep a single copy. If the
+section is missing, add it after the workspace rules.
 
 ```markdown
 ## Behavior
 
 - When referring to a file, always write its full absolute path as plain text. Never hyperlink it.
 ```
+
+For **app**, skip this rule and its heading. If the exact rule already
+exists, offer to remove it in the review and require explicit approval.
+Preserve custom wording and all other workspace instructions.
 
 Apply only cleanup hunks selected during comparison, using installed rules
 as the source of truth. Skip hunks whose rule was declined or changed
